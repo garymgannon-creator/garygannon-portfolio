@@ -664,6 +664,7 @@
   </div>
 
   <!-- Mandatory Footer Area -->
+<div class="client-line" style="max-width:68ch;margin:24px auto;padding:14px 18px;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;color:#1F2937;font-size:0.92rem;line-height:1.5;">These are the current rules and the proposals under discussion, with citations, for you to review yourself or with your attorney. Penalties depend on facts and are not certain. If you would like help organizing your records and documenting the steps you have already taken, I can assist. Gary M. Gannon does not guarantee eligibility, funding, reimbursement, or approval.</div>
   <footer class="app-footer">
     <div class="release-review-box">
       Version 2026-12-04 (preview template). Released for the portfolio after owner review by Gary M. Gannon. Before any client use: attorney review of limitation wording; facilities and security specialist review of any engineering-related prompts; source check of every Source Register entry; operator input on zone types, time windows and practice patterns.
@@ -2252,6 +2253,22 @@ Strategic Intelligence - Not Legal Counsel (CA B&P Sections 6125-6126)</div>
 
       return `
         ${renderModuleHeaderBlock("6. Parties Roster, Coordination Map and Training/Reporting Routes", "Organizations and generic roles only. Holds no individual-person data and no incident narratives.")}
+
+        <div class="card" id="vendor-rows-card">
+          <h3 class="card-title">Contract Security and Janitorial Vendors: Logging, Copies and Routes (as of December 4, 2026)</h3>
+          <p style="margin:0 0 10px 0;">Contract security and janitorial staff often work across every zone, after hours, for an employer that does not control the site. These rows show what each vendor's coordination record should be able to answer. Route references are fictional placeholders.</p>
+          <div class="table-container">
+            <table aria-label="Vendor coordination rows">
+              <thead><tr><th>Vendor role</th><th>Who logs an incident involving its employees</th><th>Who gets a copy</th><th>Post order and after-hours route (fictional)</th><th>Question for counsel</th></tr></thead>
+              <tbody>
+                <tr><td>Contract Security Provider</td><td>The security company, in its own violent incident log, because its employees experienced the incident</td><td>The controlling employer at the site (copy of the log)</td><td>Post order PO-S1; overnight route to the Property Operations Desk; after-hours supervisor by radio</td><td>Which employer category (exposing, creating, controlling, correcting) each party fills at this site</td></tr>
+                <tr><td>Janitorial Contractor</td><td>The janitorial company, in its own log, for incidents its employees experienced</td><td>The controlling employer at the site (copy of the log)</td><td>Night route J-N2 (21:00 to 05:00); report to the shift supervisor dispatch desk, then the Property Operations Desk</td><td>Whether the contract gives the property operator control over scheduling or information flow that affects safety</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:10px 0 0 0;"><span class="badge">In force</span> Labor Code 6401.9(d)(1)(C): at a multi-employer worksite, the employer or employers whose employees experienced the incident record it and give a copy of the log to the controlling employer. <span class="badge">Official Guidance</span> Cal/OSHA Compliance Manual, Chapter 14-B (multi-employer worksites): four employer categories (exposing, creating, controlling, correcting); control is shown by explicit contract terms, contract authority that affects safety (such as scheduling or the flow of essential information), or actual practice. This record does not decide which category any party fills.</p>
+          <p style="margin:10px 0 0 0;"><span class="badge badge-accent">Proposed, not in force</span> The September 2026 discussion draft of Title 8 section 3343 would keep security services and janitorial services covered regardless of site size (they could not use the small-site exception), list "dedicated security personnel" as a work practice control and "lack of or inadequate security staffing" as a hazard factor, and log "whether security or law enforcement was contacted and their response." Draft text may change and is not a requirement.</p>
+        </div>
 
         ${r10Prompts.length > 0 ? `
           <div class="card">
