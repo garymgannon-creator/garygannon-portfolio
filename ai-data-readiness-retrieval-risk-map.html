@@ -420,12 +420,9 @@
             color: var(--text-secondary);
             font-size: 0.7rem;
             padding: 20px;
-            position: fixed;
-            bottom: 0;
-            left: var(--nav-width);
-            right: 0;
-            text-align: justify;
-            z-index: 100;
+            position: static;
+            margin-top: 40px;
+            text-align: left;
         }
         
         .footer-link {
@@ -455,6 +452,15 @@
             table td { color: black; border-color: #eee; }
         }
     </style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Data Readiness &amp; Retrieval-Risk Map">
+<meta property="og:description" content="Maps document source status, ownership and retrieval eligibility before an AI assistant is connected to an organization&#x27;s own document repository.">
+<meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/ai-data-readiness-retrieval-risk-map.html">
+<meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/ai-data-readiness-retrieval-risk-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/review-status.js" defer></script>
 </head>
 <body>
 
@@ -524,4 +530,314 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-4">
                 <div class="summary-card"><div class="val">4</div><div class="label">Repository Areas Logged</div></div>
                 <div class="summary-card"><div class="val">12</div><div class="label">Source-Status Questions Open</div></div>
-                <div
+                <div class="summary-card"><div class="val" id="metric-elig">0</div><div class="label">Sources Marked Eligible for Retrieval</div></div>
+            </div>
+            <p class="text-small text-muted">Counts come from the fictional register in Module 5 and update as you change it.</p>
+        </div>
+
+        <!-- 2 -->
+        <div id="mod-exposure" class="module-container">
+            <h2 class="module-title">Repository Retrieval Exposure Review</h2>
+            <p class="text-muted mb-4">Check each statement that is true for the fictional repository. Unchecked items are the exposure an AI assistant would inherit on day one.</p>
+            <div id="exposure-list"></div>
+            <div class="panel exposure-summary-panel mt-4"><h3 class="panel-title">Exposure summary</h3><p id="exposure-summary"></p></div>
+        </div>
+
+        <!-- 3 -->
+        <div id="mod-studio" class="module-container">
+            <h2 class="module-title">3-Tier Information Lifecycle Mapping Studio</h2>
+            <p class="text-muted mb-4">Move each fictional document to the tier where it belongs. Tier 1 holds current governing documents, Tier 2 active work, and Tier 3 archive or quarantine. Use the buttons on each card (drag also works on a desktop).</p>
+            <div class="studio-grid grid grid-cols-1 lg:grid-cols-4 gap-4" id="studio"></div>
+        </div>
+
+        <!-- 4 -->
+        <div id="mod-demo" class="module-container">
+            <h2 class="module-title">Retrieval Integrity Demonstration</h2>
+            <p class="text-muted mb-4">Pick a question. See what an assistant might answer from an unsorted repository, and from the Tier 1 layer only. Illustrative text; no AI model runs on this page.</p>
+            <div id="demo-scenarios" class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="panel"><div class="demo-output-label">Unsorted repository</div><div class="demo-output" id="demo-before">Select a question above.</div></div>
+                <div class="panel"><div class="demo-output-label">Tier 1 retrieval boundary</div><div class="demo-output" id="demo-after">Select a question above.</div></div>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div id="mod-canonical" class="module-container">
+            <h2 class="module-title">Canonical Source Candidate Register</h2>
+            <p class="text-muted mb-4">Each candidate needs an owner, a status and a retrieval decision. "Needs human review" keeps a source out of retrieval until a person decides.</p>
+            <div class="table-responsive"><table><thead><tr><th>Source (fictional)</th><th>Tier</th><th>Owner (role)</th><th>Last reviewed</th><th>Retrieval decision</th></tr></thead><tbody id="canonical-body"></tbody></table></div>
+        </div>
+
+        <!-- 6 -->
+        <div id="mod-ownership" class="module-container">
+            <h2 class="module-title">Document-Control &amp; Ownership Review</h2>
+            <p class="text-muted mb-4">Document-control practices that make retrieval trustworthy. Check what the fictional organization already does.</p>
+            <div id="ownership-list"></div>
+            <p class="text-small mt-4" id="ownership-score"></p>
+        </div>
+
+        <!-- 7 -->
+        <div id="mod-eligibility" class="module-container">
+            <h2 class="module-title">Retrieval Eligibility &amp; Human Review Map</h2>
+            <p class="text-muted mb-4">Built from the register in Module 5. Only "Eligible" sources would sit inside the assistant's retrieval boundary.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="eligibility-map"></div>
+        </div>
+
+        <!-- 8 -->
+        <div id="mod-action" class="module-container">
+            <h2 class="module-title">Specialist Review &amp; Action Register</h2>
+            <p class="text-muted mb-4">Questions this prototype does not answer go to the right specialist. Add an action for anything still open.</p>
+            <div class="table-responsive"><table><thead><tr><th>Question</th><th>Route to</th><th>Owner (role)</th><th>Status</th></tr></thead><tbody id="action-body"></tbody></table></div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-4">
+                <input type="text" id="act-q" placeholder="Question (fictional)" aria-label="Question">
+                <select id="act-route" aria-label="Route to"><option>Records counsel</option><option>Privacy counsel</option><option>IT / security specialist</option><option>Employment counsel</option><option>Document owner</option></select>
+                <button class="primary" type="button" id="act-add">Add action</button>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div id="mod-evidence" class="module-container">
+            <h2 class="module-title">Evidence Register</h2>
+            <p class="text-muted mb-4">What a reviewer can point to for each decision. Evidence labels describe the fictional record, not a finding.</p>
+            <div class="table-responsive"><table><thead><tr><th>ID</th><th>Evidence item (fictional)</th><th>Supports</th><th>Label</th></tr></thead><tbody id="evidence-body"></tbody></table></div>
+        </div>
+
+        <!-- 10 -->
+        <div id="mod-export" class="module-container">
+            <h2 class="module-title">Review &amp; Export</h2>
+            <p class="text-muted mb-4">A plain-text summary of the session for a human reviewer. Nothing leaves this browser unless you copy or download it.</p>
+            <textarea id="export-text" rows="16" readonly aria-label="Export summary" style="width:100%;font-family:Consolas,monospace;font-size:12px;"></textarea>
+            <div class="mt-4"><button type="button" id="export-copy">Copy summary</button> <button type="button" class="primary" id="export-dl">Download .txt</button></div>
+        </div>
+
+        <footer>
+            <p><strong>Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential</strong> — Gannon Compliance Group (launching)</p>
+            <p class="text-small">Gary M. Gannon provides non-legal operational-readiness, documentation, workflow-design and training-support services. This illustrative prototype uses fictional data. It is not legal advice, a technical AI audit, a cybersecurity or privacy assessment, a records-retention determination or a compliance certification, and it does not scan systems or test permissions. A qualified human reviews every real decision.</p>
+            <p class="text-small">Contact: gary.m.gannon@gmail.com · Version 2026-12-04 · <a class="footer-link" href="index.html">Back to the portfolio</a></p>
+            <p class="text-small"><em>Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126)</em></p>
+        </footer>
+    </main>
+
+    <div class="modal-overlay" id="how-to-modal" role="dialog" aria-modal="true" aria-labelledby="how-to-title" style="display:none;">
+        <div class="modal-content">
+            <button class="modal-close" type="button" onclick="closeModal('how-to-modal')" aria-label="Close">×</button>
+            <h3 class="panel-title" id="how-to-title">How to use</h3>
+            <ol class="text-small" style="padding-left:18px;">
+                <li>Review the exposure checklist (Module 2).</li>
+                <li>Sort the fictional documents into three tiers (Module 3).</li>
+                <li>See why the boundary matters (Module 4).</li>
+                <li>Set owners and retrieval decisions (Module 5), then review document control (Module 6).</li>
+                <li>Check the eligibility map (Module 7), route open questions (Module 8) and note evidence (Module 9).</li>
+                <li>Export the summary for a human reviewer (Module 10).</li>
+            </ol>
+        </div>
+    </div>
+    <div class="modal-overlay" id="boundaries-modal" role="dialog" aria-modal="true" aria-labelledby="bound-title" style="display:none;">
+        <div class="modal-content">
+            <button class="modal-close" type="button" onclick="closeModal('boundaries-modal')" aria-label="Close">×</button>
+            <h3 class="panel-title" id="bound-title">Claim boundaries</h3>
+            <p class="text-small">This prototype organizes planning questions on fictional data. It does not determine source authority, legal status, records-retention periods, privacy obligations or technical system behavior. It does not scan networks, evaluate permissions, test AI models or guarantee accurate retrieval or data security. Those decisions belong to the organization and its qualified specialists.</p>
+        </div>
+    </div>
+
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  var exposure = [
+    'Current and superseded versions of the handbook are stored in separate folders.',
+    'Each shared folder has a named owner.',
+    'Draft documents are marked as drafts in the file name or a status field.',
+    'Old pay-rate and benefits tables are archived, not left beside current ones.',
+    'Personnel, medical and payroll files sit outside the folders an assistant could reach.',
+    'Someone reviews the repository on a set schedule.'
+  ];
+  var exposureState = {};
+
+  var docs = [
+    { id: 'D1', title: 'Employee Handbook 2026 (approved)', tier: 0 },
+    { id: 'D2', title: 'Employee Handbook 2019', tier: 0 },
+    { id: 'D3', title: 'Pay Rate Table, Jan 2027 (draft)', tier: 0 },
+    { id: 'D4', title: 'Workplace Violence Prevention Plan (current)', tier: 0 },
+    { id: 'D5', title: 'Meeting notes, policy committee', tier: 0 },
+    { id: 'D6', title: 'Pay Rate Table, 2025', tier: 0 }
+  ];
+  var tierNames = ['Unsorted', 'Tier 1: Canonical', 'Tier 2: Active work', 'Tier 3: Archive / quarantine'];
+
+  var scenarios = [
+    { q: 'How many vacation days do new hires get?', before: 'Two answers come back: one from the 2019 handbook and one from the 2026 handbook. The assistant blends them and states the older number with confidence.', after: 'Only the approved 2026 handbook is in the retrieval boundary. The answer cites it, and a person can check the page.' },
+    { q: 'What is our hourly rate for new security officers in 2027?', before: 'The assistant quotes the draft January 2027 pay table as if it were approved.', after: 'The draft sits in Tier 2 and is not eligible. The assistant says no approved 2027 table exists and routes the question to the payroll owner.' },
+    { q: 'Who do I report a threat to on the night shift?', before: 'The assistant summarizes committee meeting notes that describe a reporting route that was never adopted.', after: 'The current workplace violence prevention plan is Tier 1. The answer quotes its reporting route word for word.' }
+  ];
+
+  var register = [
+    { src: 'Employee Handbook 2026 (approved)', tier: 'Tier 1', owner: 'HR manager', reviewed: '2026-11-15', decision: 'Eligible' },
+    { src: 'Workplace Violence Prevention Plan (current)', tier: 'Tier 1', owner: 'Plan administrator', reviewed: '2026-10-30', decision: 'Eligible' },
+    { src: 'Pay Rate Table, Jan 2027 (draft)', tier: 'Tier 2', owner: 'Payroll lead', reviewed: '2026-11-20', decision: 'Needs human review' },
+    { src: 'Policy committee meeting notes', tier: 'Tier 2', owner: 'Operations manager', reviewed: '2026-11-05', decision: 'Excluded' },
+    { src: 'Employee Handbook 2019', tier: 'Tier 3', owner: 'HR manager', reviewed: '2026-09-01', decision: 'Excluded' },
+    { src: 'Pay Rate Table, 2025', tier: 'Tier 3', owner: 'Payroll lead', reviewed: '2026-09-01', decision: 'Excluded' }
+  ];
+  var decisions = ['Eligible', 'Needs human review', 'Excluded'];
+
+  var ownership = [
+    'Current files carry a status in the name (for example, _CURRENT or _APPROVED).',
+    'A replaced file is renamed as superseded and moved out of the active folder the same day.',
+    'Each Tier 1 document has one named owner and a review date.',
+    'A list of Tier 1 documents is kept and updated when one changes.',
+    'Drafts never sit in the Tier 1 folder.'
+  ];
+  var ownershipState = {};
+
+  var actions = [
+    { q: 'How long must the 2019 handbook be kept?', route: 'Records counsel', owner: 'HR manager', status: 'Open' },
+    { q: 'Can the assistant reach folders holding medical leave files?', route: 'IT / security specialist', owner: 'IT lead', status: 'Open' }
+  ];
+
+  var evidence = [
+    { id: 'EV-01', item: 'Approval memo for the 2026 handbook', supports: 'Handbook 2026 is Tier 1', label: 'Documented' },
+    { id: 'EV-02', item: 'Payroll lead email: 2027 table not yet approved', supports: 'Draft stays out of retrieval', label: 'Documented' },
+    { id: 'EV-03', item: 'Folder listing showing 2019 and 2026 handbooks side by side', supports: 'Exposure item 1 unchecked', label: 'Observed' },
+    { id: 'EV-04', item: 'Verbal note that committee notes were never adopted', supports: 'Notes excluded', label: 'Needs confirmation' }
+  ];
+
+  function checklist(container, items, state, onChange) {
+    $(container).innerHTML = items.map(function (t, i) {
+      return '<label class="checklist-item"><input type="checkbox" data-i="' + i + '"' + (state[i] ? ' checked' : '') + '><span class="checklist-label">' + esc(t) + '</span></label>';
+    }).join('');
+    Array.prototype.forEach.call($(container).querySelectorAll('input'), function (c) {
+      c.addEventListener('change', function () { state[c.getAttribute('data-i')] = c.checked; onChange(); });
+    });
+  }
+  function count(state) { return Object.keys(state).filter(function (k) { return state[k]; }).length; }
+
+  function renderExposure() {
+    var n = count(exposureState);
+    $('exposure-summary').textContent = n + ' of ' + exposure.length + ' safeguards in place. ' + (exposure.length - n) + ' exposure item(s) would carry into an AI assistant connected today.';
+    renderMetrics(); renderExport();
+  }
+  function renderOwnership() {
+    $('ownership-score').textContent = count(ownershipState) + ' of ' + ownership.length + ' document-control practices in place (self-assessed, illustrative).';
+    renderExport();
+  }
+
+  function renderStudio() {
+    $('studio').innerHTML = tierNames.map(function (name, t) {
+      var cards = docs.filter(function (d) { return d.tier === t; }).map(function (d) {
+        var btns = [1, 2, 3].filter(function (x) { return x !== t; }).map(function (x) {
+          return '<button type="button" data-doc="' + d.id + '" data-tier="' + x + '" style="padding:2px 6px;font-size:11px;margin:2px;">T' + x + '</button>';
+        }).join('');
+        return '<div class="doc-card" draggable="true" data-doc="' + d.id + '"><div class="title">' + esc(d.title) + '</div><div class="meta">Move to: ' + btns + '</div></div>';
+      }).join('');
+      return '<div class="tier-column" data-tier="' + t + '"><div class="tier-header">' + esc(name) + '</div><div class="tier-body">' + (cards || '<p class="text-small text-muted">Empty</p>') + '</div></div>';
+    }).join('');
+    Array.prototype.forEach.call($('studio').querySelectorAll('button[data-doc]'), function (b) {
+      b.addEventListener('click', function () { move(b.getAttribute('data-doc'), +b.getAttribute('data-tier')); });
+    });
+    Array.prototype.forEach.call($('studio').querySelectorAll('.doc-card'), function (c) {
+      c.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', c.getAttribute('data-doc')); });
+    });
+    Array.prototype.forEach.call($('studio').querySelectorAll('.tier-column'), function (col) {
+      col.addEventListener('dragover', function (e) { e.preventDefault(); });
+      col.addEventListener('drop', function (e) { e.preventDefault(); move(e.dataTransfer.getData('text/plain'), +col.getAttribute('data-tier')); });
+    });
+  }
+  function move(id, tier) { docs.forEach(function (d) { if (d.id === id) d.tier = tier; }); renderStudio(); renderExport(); }
+
+  function renderDemo() {
+    $('demo-scenarios').innerHTML = scenarios.map(function (s, i) {
+      return '<div class="demo-scenario panel" tabindex="0" role="button" data-i="' + i + '">' + esc(s.q) + '</div>';
+    }).join('');
+    Array.prototype.forEach.call($('demo-scenarios').querySelectorAll('.demo-scenario'), function (el) {
+      function pick() {
+        Array.prototype.forEach.call($('demo-scenarios').children, function (x) { x.classList.remove('selected'); });
+        el.classList.add('selected');
+        var s = scenarios[+el.getAttribute('data-i')];
+        $('demo-before').textContent = s.before; $('demo-after').textContent = s.after;
+      }
+      el.addEventListener('click', pick);
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    });
+  }
+
+  function renderRegister() {
+    $('canonical-body').innerHTML = register.map(function (r, i) {
+      var sel = '<select data-i="' + i + '" aria-label="Retrieval decision for ' + esc(r.src) + '">' + decisions.map(function (d) { return '<option' + (d === r.decision ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select>';
+      return '<tr><td>' + esc(r.src) + '</td><td>' + esc(r.tier) + '</td><td>' + esc(r.owner) + '</td><td>' + esc(r.reviewed) + '</td><td>' + sel + '</td></tr>';
+    }).join('');
+    Array.prototype.forEach.call($('canonical-body').querySelectorAll('select'), function (s) {
+      s.addEventListener('change', function () { register[+s.getAttribute('data-i')].decision = s.value; renderEligibility(); renderMetrics(); renderExport(); });
+    });
+  }
+  function renderEligibility() {
+    $('eligibility-map').innerHTML = decisions.map(function (d) {
+      var items = register.filter(function (r) { return r.decision === d; }).map(function (r) { return '<li>' + esc(r.src) + ' <span class="text-muted">(' + esc(r.owner) + ')</span></li>'; }).join('');
+      return '<div class="panel"><h3 class="panel-title">' + d + '</h3><ul class="text-small" style="padding-left:16px;">' + (items || '<li class="text-muted">None</li>') + '</ul></div>';
+    }).join('');
+  }
+  function renderActions() {
+    $('action-body').innerHTML = actions.map(function (a) {
+      return '<tr><td>' + esc(a.q) + '</td><td>' + esc(a.route) + '</td><td>' + esc(a.owner) + '</td><td>' + esc(a.status) + '</td></tr>';
+    }).join('');
+    renderMetrics(); renderExport();
+  }
+  function renderEvidence() {
+    $('evidence-body').innerHTML = evidence.map(function (e) {
+      return '<tr><td>' + esc(e.id) + '</td><td>' + esc(e.item) + '</td><td>' + esc(e.supports) + '</td><td><span class="badge">' + esc(e.label) + '</span></td></tr>';
+    }).join('');
+  }
+  function renderMetrics() {
+    var open = (exposure.length - count(exposureState)) + register.filter(function (r) { return r.decision === 'Needs human review'; }).length + actions.filter(function (a) { return a.status === 'Open'; }).length;
+    var cards = document.querySelectorAll('#mod-home .summary-card .val');
+    if (cards[1]) cards[1].textContent = open;
+    $('metric-elig').textContent = register.filter(function (r) { return r.decision === 'Eligible'; }).length;
+  }
+  function renderExport() {
+    var lines = ['AI DATA READINESS AND RETRIEVAL-RISK MAP — SESSION SUMMARY (FICTIONAL DATA)', ''];
+    lines.push('Exposure safeguards in place: ' + count(exposureState) + ' of ' + exposure.length);
+    lines.push('Document-control practices in place: ' + count(ownershipState) + ' of ' + ownership.length, '', 'Tier mapping:');
+    docs.forEach(function (d) { lines.push('  - ' + d.title + ': ' + tierNames[d.tier]); });
+    lines.push('', 'Retrieval decisions:');
+    register.forEach(function (r) { lines.push('  - ' + r.src + ' [' + r.tier + ', owner: ' + r.owner + ']: ' + r.decision); });
+    lines.push('', 'Open specialist questions:');
+    actions.forEach(function (a) { lines.push('  - ' + a.q + ' -> ' + a.route + ' (' + a.status + ')'); });
+    lines.push('', 'Human review required before any real decision. Not legal advice, a technical AI audit, or a security, privacy or records-retention determination.');
+    $('export-text').value = lines.join('\n');
+  }
+
+  // Navigation
+  var navItems = document.querySelectorAll('.nav-item');
+  Array.prototype.forEach.call(navItems, function (item) {
+    function go() {
+      Array.prototype.forEach.call(navItems, function (n) { n.classList.remove('active'); });
+      Array.prototype.forEach.call(document.querySelectorAll('.module-container'), function (m) { m.classList.remove('active'); });
+      item.classList.add('active');
+      $(item.getAttribute('data-target')).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+    item.addEventListener('click', go);
+    item.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  window.openModal = function (id) { $(id).style.display = 'flex'; };
+  window.closeModal = function (id) { $(id).style.display = 'none'; };
+
+  $('act-add').addEventListener('click', function () {
+    var q = $('act-q').value.trim(); if (!q) return;
+    actions.push({ q: q, route: $('act-route').value, owner: 'To be assigned', status: 'Open' });
+    $('act-q').value = ''; renderActions();
+  });
+  $('export-copy').addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText($('export-text').value).catch(function () {}); });
+  $('export-dl').addEventListener('click', function () {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('export-text').value], { type: 'text/plain' }));
+    a.download = 'ai-data-readiness-summary-demo.txt'; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  checklist('exposure-list', exposure, exposureState, renderExposure);
+  checklist('ownership-list', ownership, ownershipState, renderOwnership);
+  renderStudio(); renderDemo(); renderRegister(); renderEligibility(); renderActions(); renderEvidence(); renderOwnership(); renderExposure();
+})();
+</script>
+</body>
+</html>
