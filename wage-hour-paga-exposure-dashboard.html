@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wage &amp; Hour / PAGA Exposure Tracker — Gannon Compliance Group</title>
+<title>Wage &amp; Hour / PAGA Exposure Screening Tracker — Gary M. Gannon</title>
 <style>
   :root{
     --bg:#F1F5F9;
@@ -193,26 +193,26 @@ ILLUSTRATIVE PROTOTYPE — FICTIONAL / REDACTED DATA ONLY<br>
 </div>
 <div class="topbar">
   <div>
-    <p class="eyebrow">Gannon Compliance Group — Applied Compliance Command Center · Module 3</p>
-    <h1>Wage &amp; Hour / PAGA Exposure Tracker</h1>
+    <p class="eyebrow">Gary M. Gannon — Illustrative Prototype (Gannon Compliance Group, launching)</p>
+    <h1>Wage &amp; Hour / PAGA Exposure Screening Tracker</h1>
   </div>
-  <span class="badge">Client Working Copy</span>
+  <span class="badge">Fictional data</span>
 </div>
 
 <div class="wrap">
-  <p class="tagline">Four working checks against the meal-and-rest-break, classification, and PAGA-penalty rules.</p>
+  <p class="tagline">Four screening checks that organize questions for employment counsel. Not a legal determination.</p>
 
   <nav class="module-nav">
-    <a href="#breaks">1 · Meal &amp; rest break compliance</a>
+    <a href="#breaks">1 · Meal &amp; rest break screening</a>
     <a href="#premium">2 · Missed-break premium calculator</a>
     <a href="#classify">3 · Exempt/non-exempt classification screener</a>
-    <a href="#paga">4 · PAGA penalty exposure estimator</a>
+    <a href="#paga">4 · PAGA questions for counsel</a>
   </nav>
 
   <hr class="hair-rule">
 
   <section id="breaks">
-    <h2>1 · Meal &amp; rest break compliance check</h2>
+    <h2>1 · Meal &amp; rest break screening check</h2>
     <p class="context"><em>Brinker v. Superior Court</em> (2012) sets the meal-break timing rule; <em>Augustus v. ABM Security Services</em> (2016) requires rest breaks to be fully duty-free — an employer cannot keep a guard on-call, radio-on, or reachable during the break. Enter a shift length to see what's required.</p>
 
     <div class="calc-grid">
@@ -292,7 +292,7 @@ ILLUSTRATIVE PROTOTYPE — FICTIONAL / REDACTED DATA ONLY<br>
       <div class="result-row"><span class="result-label">Rest-break premium hours (per employee, per year)</span><span class="result-value" id="premRestHrs">—</span></div>
       <div class="result-row"><span class="result-label">Total estimated premium liability (all employees, full lookback)</span><span class="result-value big" id="premTotal">—</span></div>
     </div>
-    <p class="cite">This estimates the direct §226.7 premium only — it does not include PAGA civil penalties (Module 4), waiting-time penalties, or attorneys' fees, which stack on top of this figure. Model assumes one missed meal break and/or one missed rest break per flagged workday, not multiple violations of the same type per day.</p>
+    <p class="cite">This estimates the direct §226.7 premium only. It does not include PAGA civil penalties, waiting-time penalties or attorneys' fees (see Module 4 for the questions to bring to counsel). Model assumes one missed meal break and/or one missed rest break per flagged workday, not multiple violations of the same type per day.</p>
   </section>
 
   <hr class="hair-rule">
@@ -341,72 +341,31 @@ ILLUSTRATIVE PROTOTYPE — FICTIONAL / REDACTED DATA ONLY<br>
       <div class="verdict-title" id="classVerdictTitle">—</div>
       <div class="verdict-body" id="classVerdictBody"></div>
     </div>
-    <p class="cite">2027 figures (effective Jan 1, 2027; DIR Release 2026-66): state minimum wage $17.40/hr and general exempt threshold $72,384/yr. 2026 CA figures: general exempt threshold $70,304/yr (2x the $16.90/hr state minimum wage, 40-hr week); computer professional $58.85/hr / $122,573.13/yr; licensed physician/surgeon $107.17/hr. Only guaranteed base salary counts toward the threshold — bonuses and commissions do not. Higher local or industry-specific minimum wages (fast food, health care) will raise the effective threshold further and are not reflected in this screener.</p>
+    <p class="cite">2027 figures (effective Jan 1, 2027; DIR Release 2026-66): state minimum wage $17.40/hr and general exempt threshold $72,384/yr. 2026 CA figures: general exempt threshold $70,304/yr (2x the $16.90/hr state minimum wage, 40-hr week); computer professional $58.85/hr / $122,573.13/yr; licensed physician/surgeon $107.17/hr. Only guaranteed base salary counts toward the threshold — bonuses and commissions do not. Higher local or industry-specific minimum wages (fast food, health care) will raise the effective threshold further and are not reflected in this screener. 2027 computer-professional and physician figures: not loaded; check DIR before use.</p>
   </section>
 
   <hr class="hair-rule">
 
   <section id="paga">
-    <h2>4 · PAGA penalty exposure estimator</h2>
-    <p class="context">The 2024 PAGA reform (AB 2288 / SB 92, effective for claims filed or noticed on or after June 19, 2024) replaced the old $100-initial/$200-subsequent structure. The default penalty is now $100 per aggrieved employee per pay period, with a $200 tier reserved for specific aggravating circumstances, and new caps for employers who took proactive compliance steps.</p>
-
-    <div class="calc-grid three">
-      <div class="group-card">
-        <div class="field">
-          <label for="pagaEmployees">Aggrieved employees</label>
-          <input type="number" id="pagaEmployees" min="0" value="25">
-        </div>
-      </div>
-      <div class="group-card">
-        <div class="field">
-          <label for="pagaPeriods">Pay periods in the claim window</label>
-          <input type="number" id="pagaPeriods" min="0" value="26">
-          <div class="hint">e.g., biweekly x 1 yr ≈ 26</div>
-        </div>
-      </div>
-      <div class="group-card">
-        <div class="field">
-          <label for="pagaTier">Penalty tier</label>
-          <select id="pagaTier">
-            <option value="100">Standard — $100/employee/pay period</option>
-            <option value="200">Enhanced — $200 (prior 5-yr agency/court finding, or malicious/fraudulent/oppressive conduct)</option>
-            <option value="50">Isolated &amp; cured — $50 (≤30 consecutive days or 4 pay periods, cured)</option>
-          </select>
-        </div>
-      </div>
-    </div>
-    <div class="calc-grid" style="margin-top:0;">
-      <div class="group-card">
-        <div class="field">
-          <label for="pagaReasonable">Did the employer take "all reasonable steps" to comply before any PAGA notice?</label>
-          <select id="pagaReasonable">
-            <option value="no">No / unconfirmed</option>
-            <option value="yes">Yes — 15% cap applies</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <div class="result-panel">
-      <div class="result-row"><span class="result-label">Uncapped exposure (employees × pay periods × penalty rate)</span><span class="result-value" id="pagaUncapped">—</span></div>
-      <div class="result-row"><span class="result-label">Exposure after reasonable-steps cap (if applicable)</span><span class="result-value big" id="pagaCapped">—</span></div>
-    </div>
-
-    <table class="table" id="pagaSplitTable">
-      <tr><th>Distribution</th><th>Share</th><th>Amount</th></tr>
-      <tr><td>Aggrieved employees (collectively)</td><td class="num">35%</td><td class="num" id="pagaEmployeeShare">—</td></tr>
-      <tr><td>Labor &amp; Workforce Development Agency (LWDA)</td><td class="num">65%</td><td class="num" id="pagaLwdaShare">—</td></tr>
+    <h2>4 · PAGA questions to bring to counsel</h2>
+    <p class="context">The Private Attorneys General Act (Labor Code §2699) was reformed in 2024 (AB 2288 / SB 92, signed July 1, 2024). Penalty amounts, caps and cure options depend on facts and on the current statute, so this prototype does not estimate penalties. Verify the current text with employment counsel. Instead, gather the facts below before the first meeting.</p>
+    <table class="table" id="pagaQuestions">
+      <tr><th>#</th><th>Fact to gather (fictional practice only)</th><th>Why counsel asks</th></tr>
+      <tr><td class="num">1</td><td>How many current and former employees worked the affected schedule, and over what dates?</td><td>Sets the group and the time window</td></tr>
+      <tr><td class="num">2</td><td>How often are employees paid (weekly, biweekly, semi-monthly), and how many pay periods fall in the window?</td><td>Penalties are counted by pay period</td></tr>
+      <tr><td class="num">3</td><td>Has any agency or court made a finding against the employer on these issues in the last five years?</td><td>Prior findings change the analysis</td></tr>
+      <tr><td class="num">4</td><td>What steps did the employer take before any notice: written policies, timekeeping prompts, premium payments, audits of time records, training?</td><td>The 2024 reform gives weight to reasonable steps taken in advance</td></tr>
+      <tr><td class="num">5</td><td>Was the issue isolated or short-lived, and has it been fixed? When?</td><td>Duration and cure matter</td></tr>
+      <tr><td class="num">6</td><td>Have meal and rest premiums owed under §226.7 already been paid on wage statements?</td><td>Shows whether the premium (Module 2) was paid</td></tr>
     </table>
-
     <div class="verdict warn" style="margin-top:28px;">
-      <div class="verdict-title">Not a substitute for counsel's exposure model</div>
-      <div class="verdict-body">This is a scoping-level estimate for identifying and prioritizing risk, not a litigation damages model. It does not include stacked Labor Code §226 wage-statement penalties, waiting-time penalties (§203), attorneys' fees (routinely ~33% of settlement value), or the separate cure/isolated-violation procedures now available to employers with fewer than 100 employees.</div>
+      <div class="verdict-title">Screening only</div>
+      <div class="verdict-body">This list organizes facts for employment counsel. It is not a damages model, a legal determination or a wage-and-hour audit, and it does not say whether any violation occurred.</div>
     </div>
-    <p class="cite">Labor Code §2699, as amended by AB 2288/SB 92 (signed July 1, 2024; applies to PAGA notices/claims filed on or after June 19, 2024). Employee/LWDA split increased from 25%/75% to 35%/65% under the reform.</p>
   </section>
 
   <footer>
-    Strategic Intelligence — Not Legal Counsel (CA B&amp;P §§6125–6126). This tool applies published Labor Code, IWC Wage Order, and case-law standards (Brinker v. Superior Court; Augustus v. ABM Security Services; Labor Code §§226.7, 515, 2699) as screening references current to the 2026 wage figures cited above. It is not a substitute for a formal wage-and-hour audit or PAGA exposure analysis conducted with employment counsel, and does not constitute legal advice or a compliance determination. Gannon Compliance Group.
+    Strategic Intelligence — Not Legal Counsel (CA B&amp;P §§6125–6126). This tool applies published Labor Code, IWC Wage Order, and case-law standards (Brinker v. Superior Court; Augustus v. ABM Security Services; Labor Code §§226.7, 515, 2699) as screening references current to the 2026 and 2027 wage figures cited above. It is not a substitute for a wage-and-hour review or PAGA exposure analysis conducted with employment counsel, and does not constitute legal advice or a compliance determination. Gary M. Gannon (Gannon Compliance Group, launching).
   </footer>
 
 </div>
@@ -508,35 +467,16 @@ function computeClass(){
   } else {
     verdict.className = 'verdict warn';
     vt.textContent = 'Salary clears the bar — duties test is the open question';
-    vb.innerHTML = 'Salary meets the ' + thresholdLabel + ' threshold, but the duties test is flagged as not clearly met. <strong>Misclassification risk if actual day-to-day work is more than 50% non-exempt tasks</strong> — this is the single most common basis for a wage-and-hour PAGA claim.';
+    vb.innerHTML = 'Salary meets the ' + thresholdLabel + ' threshold, but the duties test is flagged as not clearly met. <strong>Misclassification risk if actual day-to-day work is more than 50% non-exempt tasks</strong> — a question for employment counsel.';
   }
 }
 ['classSalary','classYear','classCategory','classDuties'].forEach(id=>document.getElementById(id).addEventListener('input', computeClass));
 computeClass();
 
-/* Module 4: PAGA penalty exposure estimator */
-function computePaga(){
-  const employees = parseFloat(document.getElementById('pagaEmployees').value) || 0;
-  const periods = parseFloat(document.getElementById('pagaPeriods').value) || 0;
-  const rate = parseFloat(document.getElementById('pagaTier').value) || 0;
-  const reasonableSteps = document.getElementById('pagaReasonable').value === 'yes';
 
-  const uncapped = employees * periods * rate;
-  const capped = reasonableSteps ? uncapped * 0.15 : uncapped;
-
-  document.getElementById('pagaUncapped').textContent = fmtMoney(uncapped);
-  document.getElementById('pagaCapped').textContent = fmtMoney(capped);
-
-  const empShare = capped * 0.35;
-  const lwdaShare = capped * 0.65;
-  document.getElementById('pagaEmployeeShare').textContent = fmtMoney(empShare);
-  document.getElementById('pagaLwdaShare').textContent = fmtMoney(lwdaShare);
-}
-['pagaEmployees','pagaPeriods','pagaTier','pagaReasonable'].forEach(id=>document.getElementById(id).addEventListener('input', computePaga));
-computePaga();
 </script>
 <div style="background:#F1F5F9;color:#2E3550;text-align:center;padding:14px 16px;font-size:0.72rem;border-top:1px solid #E2E8F0;">
-Gannon Compliance Group provides non-legal operational-readiness, documentation, workflow-design, training, and implementation-support services. This illustrative prototype is not legal advice, a legal opinion, legal-compliance certification, an AI-system audit, a cybersecurity assessment, a behavioral threat assessment, safety-engineering advice, an employment-decision system, or a guarantee of outcomes.
+Gary M. Gannon provides non-legal operational-readiness, documentation, workflow-design, training, and implementation-support services. This illustrative prototype is not legal advice, a legal opinion, legal-compliance certification, a technical AI audit, a cybersecurity assessment, a behavioral threat assessment, safety-engineering advice, an employment-decision system, or a guarantee of outcomes.
 </div>
 </body>
 </html>
