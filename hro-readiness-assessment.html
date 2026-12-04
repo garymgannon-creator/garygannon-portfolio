@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HRO-Based AI Implementation Readiness Assessment — Illustrative Prototype</title>
+<title>AI Good-Catch and Near-Miss Register — Gary M. Gannon</title>
+<meta name="description" content="Illustrative prototype on fictional data: a team register that logs, thanks and learns from every AI-generated error caught before it goes out. Built on flight-deck high-reliability practice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -15,590 +16,353 @@
     --text-primary: #14202B;
     --text-secondary: #4A5A68;
     --brand-navy: #1B3A5C;
-    --brand-navy-hover: #234A73;
     --accent: #C9701A;
-    --accent-hover: #DB8330;
-    --status-critical: #B3261E;
-    --status-critical-bg: #FBEAE9;
-    --status-warning: #A15C00;
-    --status-warning-bg: #FDF1E0;
-    --status-ok: #1E6B3A;
-    --status-ok-bg: #E9F5EC;
-    --radius: 3px;
+    --ok: #1E6B3A;
+    --ok-bg: #E9F5EC;
+    --warn: #A15C00;
+    --warn-bg: #FDF1E0;
+    --crit: #B3261E;
+    --crit-bg: #FBEAE9;
+    --radius: 4px;
   }
   * { box-sizing: border-box; }
-  html, body {
-    margin: 0; padding: 0;
-    background: var(--bg-canvas);
-    color: var(--text-primary);
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 17px;
-    line-height: 1.55;
-  }
-  h1, h2, h3 {
-    font-family: 'Source Serif 4', serif;
-    font-weight: 600;
-    margin: 0 0 0.3em 0;
-  }
-  .layout {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    min-height: 100vh;
-  }
-  /* ---- Left rail: control panel ---- */
-  .rail {
-    background: var(--bg-panel);
-    border-right: 1px solid var(--border);
-    padding: 28px 20px;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow-y: auto;
-  }
-  .rail-brand {
-    font-family: 'Source Serif 4', serif;
-    font-size: 1.05rem;
-    line-height: 1.3;
-    color: var(--text-primary);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 16px;
-    margin-bottom: 20px;
-  }
-  .rail-brand small {
-    display: block;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.78rem;
-    color: var(--accent);
-    letter-spacing: 0.02em;
-    margin-top: 6px;
-  }
-  .module-list { list-style: none; margin: 0; padding: 0; }
-  .module-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 12px 10px;
-    margin-bottom: 4px;
-    border-radius: var(--radius);
-    cursor: pointer;
-    border-left: 2px solid transparent;
-    transition: background 0.15s ease, border-color 0.15s ease;
-  }
-  .module-item:hover { background: rgba(27,58,92,0.05); }
-  .module-item.active {
-    background: rgba(201,112,26,0.10);
-    border-left: 2px solid var(--accent);
-  }
-  .module-dot {
-    width: 9px; height: 9px;
-    border-radius: 50%;
-    margin-top: 5px;
-    flex-shrink: 0;
-    background: var(--brand-navy);
-    border: 1px solid var(--text-secondary);
-  }
-  .module-item.complete .module-dot { background: var(--status-ok); border-color: var(--status-ok); }
-  .module-item.active .module-dot { background: var(--accent); border-color: var(--accent); }
-  .module-label {
-    font-size: 1rem;
-    color: var(--text-secondary);
-  }
-  .module-item.active .module-label, .module-item.complete .module-label { color: var(--text-primary); }
-  .rail-footer {
-    margin-top: 28px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    font-family: 'IBM Plex Mono', monospace;
-    line-height: 1.6;
-  }
-
-  /* ---- Main deck ---- */
-  .deck { padding: 32px 48px 80px; max-width: 900px; }
-  .banner {
-    background: var(--status-critical-bg);
-    border: 1px solid var(--status-critical);
-    color: var(--text-primary);
-    padding: 14px 18px;
-    border-radius: var(--radius);
-    font-size: 1rem;
-    margin-bottom: 32px;
-    line-height: 1.5;
-  }
-  .banner strong { color: var(--status-critical); }
-
-  .header-block { margin-bottom: 36px; }
-  .header-block .kicker {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-  .header-block h1 { font-size: 1.9rem; max-width: 640px; }
-  .header-block p { color: var(--text-secondary); max-width: 620px; margin-top: 10px; }
-
-  .section { display: none; }
-  .section.active { display: block; animation: reveal 0.28s ease; }
-  @keyframes reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-  .card {
-    background: var(--bg-panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px 26px;
-    margin-bottom: 20px;
-  }
-  .card h3 { font-size: 1.15rem; margin-bottom: 12px; }
-  .card .desc { color: var(--text-secondary); font-size: 1rem; margin-bottom: 18px; max-width: 560px; }
-
-  label { display: block; font-size: 1rem; color: var(--text-secondary); margin-bottom: 6px; }
-  input[type="text"], textarea, select {
-    width: 100%;
-    background: var(--bg-canvas);
-    border: 1px solid var(--border);
-    color: var(--text-primary);
-    padding: 10px 12px;
-    border-radius: var(--radius);
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 1.02rem;
-    margin-bottom: 16px;
-  }
+  html, body { margin: 0; padding: 0; background: var(--bg-canvas); color: var(--text-primary); font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 1.55; }
+  h1, h2, h3 { font-family: 'Source Serif 4', serif; font-weight: 600; margin: 0 0 0.35em; line-height: 1.25; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.35rem; }
+  h3 { font-size: 1.08rem; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+  .proto-banner { background: var(--brand-navy); color: #fff; text-align: center; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.03em; padding: 8px 16px; }
+  header.top { padding: 28px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+  .lede { color: var(--text-secondary); max-width: 820px; margin: 6px 0 0; }
+  .notice { background: var(--warn-bg); border-left: 4px solid var(--warn); padding: 10px 14px; font-size: 0.9rem; margin: 14px 0; border-radius: var(--radius); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0; }
+  .stat { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+  .stat .n { font-family: 'Source Serif 4', serif; font-size: 1.7rem; font-weight: 700; color: var(--brand-navy); }
+  .stat .l { font-size: 0.82rem; color: var(--text-secondary); }
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; }
+  nav.tabs button { font: inherit; font-size: 0.9rem; border: 1px solid var(--border); background: var(--bg-panel); color: var(--text-primary); padding: 8px 12px; border-radius: var(--radius); cursor: pointer; }
+  nav.tabs button[aria-selected="true"] { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+  section.panel { display: none; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  section.panel.active { display: block; }
+  .desc { color: var(--text-secondary); font-size: 0.93rem; max-width: 860px; }
+  form.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 16px; margin: 14px 0; }
+  label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 0.92rem; padding: 7px 9px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; color: var(--text-primary); }
   textarea { min-height: 64px; resize: vertical; }
-  input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-
-  .task-row {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr auto;
-    gap: 12px;
-    align-items: end;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .task-row:last-child { border-bottom: none; }
-  .remove-btn {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text-secondary);
-    width: 34px; height: 38px;
-    border-radius: var(--radius);
-    cursor: pointer;
-    font-size: 1rem;
-  }
-  .remove-btn:hover { border-color: var(--status-critical); color: var(--status-critical); }
-
-  button.action {
-    background: var(--accent);
-    color: var(--bg-canvas);
-    border: none;
-    padding: 11px 20px;
-    border-radius: var(--radius);
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-weight: 600;
-    font-size: 1rem;
-    cursor: pointer;
-  }
-  button.action:hover { background: var(--accent-hover); }
-  button.secondary {
-    background: transparent;
-    border: 1px solid var(--brand-navy);
-    color: var(--text-primary);
-    padding: 11px 20px;
-    border-radius: var(--radius);
-    font-size: 1rem;
-    cursor: pointer;
-    margin-right: 10px;
-  }
-  button.secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-  .row-actions { display: flex; margin-top: 4px; }
-
-  /* Gap map */
-  .gap-list { list-style: none; margin: 0; padding: 0; }
-  .gap-entry {
-    display: grid;
-    grid-template-columns: 22px 1.4fr 1fr 1fr;
-    gap: 14px;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 1rem;
-  }
-  .gap-entry:last-child { border-bottom: none; }
-  .status-flag {
-    width: 12px; height: 12px; border-radius: 50%;
-  }
-  .status-flag.gap { background: var(--status-critical); }
-  .status-flag.ok { background: var(--status-ok); }
-  .tag {
-    display: inline-block;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.8rem;
-    padding: 3px 8px;
-    border-radius: var(--radius);
-  }
-  .tag.gap { background: var(--status-critical-bg); color: #E8B4B0; border: 1px solid var(--status-critical); }
-  .tag.ok { background: var(--status-ok-bg); color: #B7CBB4; border: 1px solid var(--status-ok); }
-
-  .checklist-item {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .checklist-item:last-child { border-bottom: none; }
-  .checklist-item input[type="checkbox"] {
-    margin-top: 3px;
-    width: 16px; height: 16px;
-    accent-color: var(--accent);
-  }
-  .checklist-item .ci-text { font-size: 1.02rem; }
-  .checklist-item .ci-sub { font-size: 0.85rem; color: var(--text-secondary); margin-top: 2px; }
-
-  /* Output */
-  .matrix-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
-  .matrix-table th {
-    text-align: left;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--accent);
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  .matrix-table td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  .empty-state {
-    color: var(--text-secondary);
-    font-size: 1rem;
-    padding: 20px 0;
-    text-align: left;
-  }
-
-  .stat-row { display: flex; gap: 28px; margin-bottom: 6px; }
-  .stat { }
-  .stat .num { font-family: 'Source Serif 4', serif; font-size: 1.9rem; color: var(--text-primary); }
-  .stat .lbl { font-size: 0.82rem; color: var(--text-secondary); font-family: 'IBM Plex Mono', monospace; }
-
-  .footer-block {
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    max-width: 640px;
-    line-height: 1.7;
-  }
-  .footer-block .cred { color: var(--text-primary); font-weight: 600; margin-bottom: 6px; }
-
-  @media (max-width: 820px) {
-    .layout { grid-template-columns: 1fr; }
-    .rail { position: static; height: auto; }
-    .deck { padding: 24px 20px 60px; }
-    .task-row { grid-template-columns: 1fr; }
-    .gap-entry { grid-template-columns: 18px 1fr; }
-    .gap-entry .tag { grid-column: 2; }
+  .full { grid-column: 1 / -1; }
+  button.primary, button.secondary { font: inherit; font-size: 0.92rem; padding: 8px 14px; border-radius: var(--radius); cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  button.secondary { background: #fff; color: var(--brand-navy); border: 1px solid var(--brand-navy); }
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--bg-panel-2); font-weight: 600; white-space: nowrap; }
+  .pill { display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+  .sev-High { background: var(--crit-bg); color: var(--crit); }
+  .sev-Medium { background: var(--warn-bg); color: var(--warn); }
+  .sev-Low { background: var(--ok-bg); color: var(--ok); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+  .card { border: 1px solid var(--border); border-left: 4px solid var(--ok); border-radius: var(--radius); padding: 12px 14px; background: #fff; }
+  .card .who { font-weight: 600; }
+  .card .what { font-size: 0.88rem; color: var(--text-secondary); margin: 4px 0 8px; }
+  .card .thanks { font-style: italic; font-size: 0.9rem; }
+  .bar-row { display: grid; grid-template-columns: 200px 1fr 40px; gap: 10px; align-items: center; margin: 8px 0; font-size: 0.88rem; }
+  .bar { background: var(--bg-panel-2); border-radius: var(--radius); height: 18px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--brand-navy); }
+  .bar.cause span { background: var(--accent); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .protocol ol { padding-left: 20px; }
+  .protocol li { margin-bottom: 8px; }
+  .check-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+  .check-item input { width: auto; margin-top: 4px; }
+  pre.summary { white-space: pre-wrap; background: var(--bg-panel-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  footer.foot { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-secondary); }
+  footer.foot .cred { font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+  @media (max-width: 760px) {
+    .two-col { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 120px 1fr 32px; }
+    h1 { font-size: 1.5rem; }
   }
 </style>
 </head>
 <body>
+<div class="proto-banner">ILLUSTRATIVE PROTOTYPE — FICTIONAL / REDACTED DATA ONLY.</div>
+<div class="wrap">
 
-<div class="layout">
+<header class="top">
+  <div class="eyebrow">Gary M. Gannon — Human-in-Command AI</div>
+  <h1>AI Good-Catch and Near-Miss Register</h1>
+  <p class="lede">A team register for the moments when someone catches an AI-generated error before it goes out. Each catch is logged, thanked, traced to a cause and fixed, so the same error does not come back. It applies the flight-deck rule that anyone, of any rank, can stop the line for a piece of debris.</p>
+  <div class="notice"><strong>Fictional data.</strong> Every entry below is invented for demonstration. Data stays in this browser tab and resets on refresh unless you export it. Entries describe AI outputs and processes, never a person's performance. Do not enter client-identifiable or employee-identifiable information.</div>
+</header>
 
-  <nav class="rail" aria-label="Assessment modules">
-    <div class="rail-brand">
-      HRO-Based AI Implementation Readiness Assessment
-      <small>ILLUSTRATIVE PROTOTYPE</small>
+<div class="stats" id="stats"></div>
+
+<nav class="tabs" role="tablist" aria-label="Register modules">
+  <button role="tab" aria-selected="true" data-tab="log">1. Log a catch</button>
+  <button role="tab" aria-selected="false" data-tab="thanks">2. Thank the catcher</button>
+  <button role="tab" aria-selected="false" data-tab="cause">3. Cause and fix</button>
+  <button role="tab" aria-selected="false" data-tab="trend">4. Trend by workflow</button>
+  <button role="tab" aria-selected="false" data-tab="protocol">5. Right to stop</button>
+  <button role="tab" aria-selected="false" data-tab="report">6. Monthly report</button>
+</nav>
+
+<!-- 1. LOG -->
+<section class="panel active" id="tab-log" role="tabpanel">
+  <h2>Log the catch</h2>
+  <p class="desc">Record what the AI produced, what was wrong, who caught it (by role) and where it would have gone. A near miss is an error caught before release. An escape is one that reached its audience; log those too, because they show where a reviewer is missing.</p>
+  <form class="grid" id="catchForm" autocomplete="off">
+    <div><label for="fDate">Date</label><input type="date" id="fDate" required></div>
+    <div><label for="fWorkflow">Workflow</label>
+      <select id="fWorkflow" required>
+        <option>Policy and handbook summaries</option>
+        <option>Payroll and pay notes</option>
+        <option>Customer email and proposals</option>
+        <option>Incident and shift reports</option>
+        <option>Hiring and HR letters</option>
+        <option>Safety and training materials</option>
+      </select></div>
+    <div><label for="fRole">Caught by (role, not name)</label><input type="text" id="fRole" placeholder="e.g., Payroll specialist" required></div>
+    <div><label for="fType">Error type</label>
+      <select id="fType" required>
+        <option>Invented fact or citation</option>
+        <option>Outdated rule or figure</option>
+        <option>Wrong number or calculation</option>
+        <option>False promise or commitment</option>
+        <option>Missing material fact</option>
+        <option>Tone or privacy problem</option>
+      </select></div>
+    <div><label for="fSev">Potential impact</label>
+      <select id="fSev" required><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+    <div><label for="fStage">Caught at</label>
+      <select id="fStage" required><option>Near miss (before release)</option><option>Escape (after release)</option></select></div>
+    <div class="full"><label for="fWhat">What the AI produced and what was wrong</label><textarea id="fWhat" required placeholder="e.g., Draft overtime note used last year's rate."></textarea></div>
+    <div class="full"><label for="fWhere">Where it would have gone</label><input type="text" id="fWhere" placeholder="e.g., All hourly staff by email"></div>
+    <div class="full actions"><button class="primary" type="submit">Add to register</button><button class="secondary" type="reset">Clear</button></div>
+  </form>
+  <div class="table-wrap">
+    <table aria-label="Catch register">
+      <thead><tr><th>ID</th><th>Date</th><th>Workflow</th><th>Error type</th><th>Impact</th><th>Caught at</th><th>Caught by</th><th>What was wrong</th></tr></thead>
+      <tbody id="registerBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 2. THANKS -->
+<section class="panel" id="tab-thanks" role="tabpanel">
+  <h2>Thank the catcher</h2>
+  <p class="desc">A good catch is said out loud. Each entry gets a short recognition note from the supervisor or manager, so catching an AI error is counted as a win and never hidden. Recognition is for the catch, not a performance rating.</p>
+  <div class="cards" id="thanksCards"></div>
+</section>
+
+<!-- 3. CAUSE AND FIX -->
+<section class="panel" id="tab-cause" role="tabpanel">
+  <h2>Find the cause and fix the process</h2>
+  <p class="desc">Ask what let the error through: the prompt, an outdated source document, a missing review step, or time pressure. Assign an owner to the corrective step and mark it verified only after a later check shows it worked. The question is "what failed," never "who failed."</p>
+  <div class="table-wrap">
+    <table aria-label="Cause and corrective action">
+      <thead><tr><th>ID</th><th>Cause</th><th>Corrective step</th><th>Owner (role)</th><th>Status</th></tr></thead>
+      <tbody id="causeBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4. TREND -->
+<section class="panel" id="tab-trend" role="tabpanel">
+  <h2>Watch the trend</h2>
+  <p class="desc">Catches by workflow show where AI drafts are most often wrong and where a second reviewer belongs. Escapes show where review is missing. Rising catch counts after training usually mean people feel safe reporting; read them that way before reading them as a problem.</p>
+  <div class="two-col">
+    <div><h3>Catches by workflow</h3><div id="byWorkflow"></div></div>
+    <div><h3>Causes found</h3><div id="byCause"></div></div>
+  </div>
+</section>
+
+<!-- 5. PROTOCOL -->
+<section class="panel protocol" id="tab-protocol" role="tabpanel">
+  <h2>Protect the right to stop</h2>
+  <p class="desc">An override-and-dissent protocol, modeled on the flight-deck practice that rank does not override a safety-critical observation. A sample for discussion; the employer adapts it with its own HR and employment counsel.</p>
+  <div class="two-col">
+    <div>
+      <h3>Sample protocol</h3>
+      <ol>
+        <li>Anyone may pause an AI-assisted output they believe is wrong, at any level, without first asking permission.</li>
+        <li>Rejecting or correcting an AI output never reduces performance credit, productivity measures or bonus eligibility.</li>
+        <li>A pause is logged in this register within the same shift and acknowledged by a supervisor.</li>
+        <li>Disagreement with a supervisor about an AI output goes to a named second reviewer, not to the person who approved the draft.</li>
+        <li>Leaders thank the catcher in the team's normal channel, by role or by name if the person agrees.</li>
+        <li>Any concern about a reprisal for raising a catch goes through the employer's existing reporting and anti-retaliation channels.</li>
+        <li>Where a decision about discipline or termination relies primarily on an automated decision system, the human reviewer's independent view is recorded. From July 1, 2027, SB 947 requires that human corroboration in California.</li>
+      </ol>
     </div>
-    <ul class="module-list" id="moduleList">
-      <li class="module-item active" data-module="intake"><span class="module-dot"></span><span class="module-label">1. Workflow Intake</span></li>
-      <li class="module-item" data-module="gapmap"><span class="module-dot"></span><span class="module-label">2. Deference-to-Expertise Gap Map</span></li>
-      <li class="module-item" data-module="controls"><span class="module-dot"></span><span class="module-label">3. Engineered-Control Checklist</span></li>
-      <li class="module-item" data-module="output"><span class="module-dot"></span><span class="module-label">4. Role Authorization Output</span></li>
-    </ul>
-    <div class="rail-footer">
-      Gannon Compliance Group<br>
-      Synthetic demonstration data only.<br>
-      Not a deployment authorization.
+    <div>
+      <h3>Readiness check</h3>
+      <div id="protocolChecks"></div>
+      <p class="desc" id="protocolScore" style="margin-top:10px;"></p>
     </div>
-  </nav>
+  </div>
+</section>
 
-  <main class="deck">
+<!-- 6. REPORT -->
+<section class="panel" id="tab-report" role="tabpanel">
+  <h2>Monthly report for leadership</h2>
+  <p class="desc">A one-screen summary generated from the register. It reports counts, causes and open fixes. It does not rank people.</p>
+  <pre class="summary" id="summaryText"></pre>
+  <div class="actions">
+    <button class="secondary" type="button" id="copyBtn">Copy summary</button>
+    <button class="secondary" type="button" id="exportBtn">Export register (JSON)</button>
+  </div>
+</section>
 
-    <div class="banner">
-      <strong>Demonstration only. Synthetic data.</strong> This tool is not legal, payroll, insurance, tax, or employment advice, and does not constitute a technical AI audit, cybersecurity assessment, or compliance certification. Human review and verified source data are required before any operational decision. No client-identifiable information should be entered into this prototype.
-    </div>
-
-    <div class="header-block">
-      <div class="kicker">GCG — AI IMPLEMENTATION READINESS</div>
-      <h1>Who is qualified to act on this AI output — and how would you know?</h1>
-      <p>A frontline operation adopting AI carries the same risk shape as a flight deck: one unqualified action can turn a small error into a large failure. This assessment maps whether your AI-adoption plan has a named, qualified human behind every point where AI output could drive a real decision — informed by high-reliability-organizing (HRO) practice and the deference-to-expertise principle.</p>
-    </div>
-
-    <!-- MODULE 1: INTAKE -->
-    <section class="section active" id="intake">
-      <div class="card">
-        <h3>Workflow Intake</h3>
-        <p class="desc">List each workflow where AI currently assists, or is planned to assist. Add as many as apply.</p>
-
-        <div id="taskRows"></div>
-
-        <div class="row-actions">
-          <button class="secondary" type="button" onclick="addTaskRow()">+ Add workflow</button>
-        </div>
-      </div>
-      <div class="row-actions">
-        <button class="action" type="button" onclick="goTo('gapmap')">Continue to Gap Map →</button>
-      </div>
-    </section>
-
-    <!-- MODULE 2: GAP MAP -->
-    <section class="section" id="gapmap">
-      <div class="card">
-        <h3>Deference-to-Expertise Gap Map</h3>
-        <p class="desc">Every workflow you entered is checked for one thing: is a specific, named, qualified reviewer attached to it? A workflow with no reviewer is flagged, regardless of how low-stakes it may seem.</p>
-
-        <div class="stat-row" id="gapStats"></div>
-
-        <ul class="gap-list" id="gapList"></ul>
-        <div class="empty-state" id="gapEmpty" style="display:none;">No workflows entered yet. Return to Workflow Intake to add at least one.</div>
-      </div>
-      <div class="row-actions">
-        <button class="secondary" type="button" onclick="goTo('intake')">← Back</button>
-        <button class="action" type="button" onclick="goTo('controls')">Continue to Controls →</button>
-      </div>
-    </section>
-
-    <!-- MODULE 3: CONTROLS -->
-    <section class="section" id="controls">
-      <div class="card">
-        <h3>Engineered-Control Checklist</h3>
-        <p class="desc">HRO environments don't rely on good intentions alone — they build visible, physical controls (a locked panel, a color-coded role) that make the correct behavior the easy behavior. Check off which of these your organization currently has in place, in general, independent of any single workflow.</p>
-
-        <div id="controlChecklist"></div>
-      </div>
-      <div class="row-actions">
-        <button class="secondary" type="button" onclick="goTo('gapmap')">← Back</button>
-        <button class="action" type="button" onclick="renderOutput(); goTo('output')">Generate Authorization Output →</button>
-      </div>
-    </section>
-
-    <!-- MODULE 4: OUTPUT -->
-    <section class="section" id="output">
-      <div class="card">
-        <h3>Role Authorization Matrix — Draft</h3>
-        <p class="desc">A starting draft only. A named, qualified human must review and approve this matrix before it governs any real workflow.</p>
-        <table class="matrix-table" id="outputTable">
-          <thead>
-            <tr><th>Workflow</th><th>AI Role</th><th>Named Reviewer</th><th>Status</th></tr>
-          </thead>
-          <tbody id="outputBody"></tbody>
-        </table>
-        <div class="empty-state" id="outputEmpty" style="display:none;">Enter at least one workflow in Module 1 to generate a draft matrix.</div>
-      </div>
-
-      <div class="card">
-        <h3>Control Coverage Summary</h3>
-        <div class="stat-row" id="controlStats"></div>
-        <p class="desc" style="margin-top:12px;">Unchecked controls above represent engineered safeguards not yet in place — worth addressing before, not after, a workflow is flagged as a gap in Module 2.</p>
-      </div>
-
-      <div class="row-actions">
-        <button class="secondary" type="button" onclick="goTo('controls')">← Back to Controls</button>
-      </div>
-    </section>
-
-    <div class="footer-block">
-      <div class="cred">Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Gannon Compliance Group</div>
-      This assessment is an illustrative prototype built with synthetic/placeholder data for demonstration purposes. It does not constitute legal advice, a compliance certification, a technical AI audit, a cybersecurity assessment, or a guarantee of any outcome. AI may draft, organize, or flag information; a qualified human is required to validate, approve, and act on any resulting decision. Client remains responsible for its own legal, technical, and operational decisions; specialists should be retained separately for those functions.
-      <br><br>
-      <em>Strategic Intelligence — Not Legal Counsel (CA B&P Sections 6125-6126)</em>
-    </div>
-
-  </main>
+<footer class="foot">
+  <div class="cred">Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Gannon Compliance Group (launching)</div>
+  <p>Built on high-reliability organizing and the flight-deck practice of a foreign-object-debris walkdown, where any crew member can stop operations for a hazard. Gary served aboard USS John F. Kennedy (CV-67), 1992 to 1994.</p>
+  <p>Gary M. Gannon provides non-legal operational-readiness, documentation, workflow-design, training-support and human-review design services. This illustrative prototype uses fictional data. It is not legal advice, a legal opinion, a compliance certification, a technical AI audit, model validation, a bias audit, an employee-evaluation tool or a guarantee of any outcome. AI may draft, organize or flag information; a qualified human validates, approves and acts on any decision. The employer remains responsible for its own legal, HR and operational decisions, and retains qualified specialists separately.</p>
+  <p>Contact: gary.m.gannon@gmail.com · Availability: scheduled calls and project work by appointment. Remote nationwide; in person across California; open to travel assignments.</p>
+  <p>Version 2026-12-04 · <a href="index.html">Back to the portfolio</a></p>
+  <p><em>Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126)</em></p>
+</footer>
 </div>
 
 <script>
-  let taskCount = 0;
-  const controlItems = [
-    { key: 'visibleRoles', text: 'Visible role identification for who is authorized to act on AI output', sub: 'e.g., a badge, a system permission tag, a listed name on a workflow doc — something visible, not assumed' },
-    { key: 'stopAuthority', text: 'A clear, known way for any employee to pause or flag an AI-assisted process they believe is wrong', sub: 'Modeled on the flight-deck principle that rank does not override a safety-critical observation' },
-    { key: 'reviewCadence', text: 'A defined, recurring cadence for reviewing AI output quality, not just a one-time setup check', sub: '' },
-    { key: 'escalationPath', text: 'A named escalation path when an AI-flagged issue needs a decision above the frontline reviewer', sub: '' },
-    { key: 'noAutoAction', text: 'Confirmation that no AI system independently takes a consequential action without human approval', sub: 'Employment, payroll, financial, safety, or client-commitment actions specifically' },
-    { key: 'trainingRecord', text: 'Documented training for every person granted reviewer authority under this matrix', sub: '' }
+(function () {
+  'use strict';
+  // Fictional seed data. No real people, employers or events.
+  var entries = [
+    { id: 'GC-001', date: '2026-11-03', workflow: 'Payroll and pay notes', role: 'Payroll specialist', type: 'Outdated rule or figure', sev: 'High', stage: 'Near miss (before release)', what: 'Draft overtime reminder used the prior year\'s minimum wage figure.', where: 'All hourly staff by email', cause: 'Outdated source document', fix: 'Replace the wage-figure source file each January; add a date check to the prompt.', owner: 'Payroll lead', status: 'Verified', thanks: 'Caught the old rate before 140 people saw it. Exactly the check we want.' },
+    { id: 'GC-002', date: '2026-11-06', workflow: 'Policy and handbook summaries', role: 'HR generalist', type: 'Invented fact or citation', sev: 'High', stage: 'Near miss (before release)', what: 'AI summary cited a code section that does not exist.', where: 'Supervisor handbook update', cause: 'No source requirement in prompt', fix: 'Prompt now requires a pasted source for every citation; reviewer checks each one.', owner: 'HR manager', status: 'In progress', thanks: 'Checked the citation instead of trusting it. Thank you.' },
+    { id: 'GC-003', date: '2026-11-10', workflow: 'Customer email and proposals', role: 'Account coordinator', type: 'False promise or commitment', sev: 'Medium', stage: 'Near miss (before release)', what: 'Draft reply promised a same-day response time the company does not offer.', where: 'Prospective customer', cause: 'Missing review step', fix: 'Add a "commitments" line to the customer-email checklist.', owner: 'Operations manager', status: 'Verified', thanks: 'Stopped a promise we could not keep. Good catch.' },
+    { id: 'GC-004', date: '2026-11-14', workflow: 'Incident and shift reports', role: 'Shift supervisor', type: 'Missing material fact', sev: 'High', stage: 'Near miss (before release)', what: 'AI summary of a shift log dropped a reported safety concern.', where: 'Weekly site report to client', cause: 'Summary length limit', fix: 'Safety concerns are copied verbatim, never summarized; the WVPP reporting route applies.', owner: 'Site manager', status: 'In progress', thanks: 'Read the full log before signing. That is the job done right.' },
+    { id: 'GC-005', date: '2026-11-18', workflow: 'Hiring and HR letters', role: 'Recruiter', type: 'Tone or privacy problem', sev: 'Medium', stage: 'Near miss (before release)', what: 'Rejection letter draft referred to a candidate\'s medical leave.', where: 'Applicant', cause: 'Prompt included unneeded file notes', fix: 'Strip file notes before drafting; template-only inputs.', owner: 'HR manager', status: 'Open', thanks: 'Protected the applicant and us. Thank you for slowing down.' },
+    { id: 'GC-006', date: '2026-11-21', workflow: 'Payroll and pay notes', role: 'Office administrator', type: 'Wrong number or calculation', sev: 'Medium', stage: 'Escape (after release)', what: 'Mileage reimbursement table had a rounding error; corrected the next day.', where: 'Field staff', cause: 'Missing review step', fix: 'Second-person check on any table with dollar figures.', owner: 'Payroll lead', status: 'Verified', thanks: 'Flagged our own mistake fast and fixed it. That counts too.' },
+    { id: 'GC-007', date: '2026-11-25', workflow: 'Safety and training materials', role: 'Training coordinator', type: 'Outdated rule or figure', sev: 'Low', stage: 'Near miss (before release)', what: 'Quiz answer key referenced a superseded procedure.', where: 'New-hire orientation', cause: 'Outdated source document', fix: 'Training sources listed with a review date.', owner: 'Training coordinator', status: 'Open', thanks: 'Caught it before new hires learned the old way.' }
   ];
+  var protocolItems = [
+    'The right-to-stop rule is written and shared with every AI user.',
+    'Rejecting an AI output is excluded from productivity and performance measures.',
+    'A named second reviewer exists for disputed outputs in each workflow.',
+    'Leaders thank catches in the team\'s normal channel.',
+    'Catches are reviewed monthly for cause, not blame.',
+    'Reprisal concerns route to existing anti-retaliation channels.',
+    'Discipline or termination decisions that rely primarily on automated decision systems have a recorded human corroboration step (SB 947, from July 1, 2027).'
+  ];
+  var checked = {};
 
-  function addTaskRow(prefill) {
-    taskCount++;
-    const id = 'task_' + taskCount;
-    const wrap = document.createElement('div');
-    wrap.className = 'task-row';
-    wrap.id = 'row_' + id;
-    wrap.innerHTML = `
-      <div>
-        <label>Workflow / Task</label>
-        <input type="text" id="${id}_name" placeholder="e.g., Draft candidate screening summaries" value="${prefill ? prefill.name : ''}">
-      </div>
-      <div>
-        <label>What AI does here</label>
-        <select id="${id}_role">
-          <option value="Draft/Summarize" ${prefill && prefill.role==='Draft/Summarize' ? 'selected':''}>Draft / Summarize</option>
-          <option value="Flag/Classify" ${prefill && prefill.role==='Flag/Classify' ? 'selected':''}>Flag / Classify</option>
-          <option value="Recommend" ${prefill && prefill.role==='Recommend' ? 'selected':''}>Recommend an action</option>
-          <option value="Decide/Act" ${prefill && prefill.role==='Decide/Act' ? 'selected':''}>Decide or act autonomously</option>
-        </select>
-      </div>
-      <div>
-        <label>Named human reviewer</label>
-        <input type="text" id="${id}_reviewer" placeholder="Name or role title, or leave blank" value="${prefill ? prefill.reviewer : ''}">
-      </div>
-      <div>
-        <button class="remove-btn" type="button" onclick="removeRow('${id}')" aria-label="Remove workflow">&times;</button>
-      </div>
-    `;
-    document.getElementById('taskRows').appendChild(wrap);
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(id) { return document.getElementById(id); }
+  function countBy(key) { var m = {}; entries.forEach(function (e) { m[e[key]] = (m[e[key]] || 0) + 1; }); return m; }
+
+  function renderStats() {
+    var near = entries.filter(function (e) { return e.stage.indexOf('Near') === 0; }).length;
+    var high = entries.filter(function (e) { return e.sev === 'High'; }).length;
+    var open = entries.filter(function (e) { return e.status !== 'Verified'; }).length;
+    var s = [[entries.length, 'Catches logged'], [near, 'Caught before release'], [high, 'High-impact catches'], [open, 'Fixes not yet verified']];
+    $('stats').innerHTML = s.map(function (x) { return '<div class="stat"><div class="n">' + x[0] + '</div><div class="l">' + x[1] + '</div></div>'; }).join('');
   }
-
-  function removeRow(id) {
-    const el = document.getElementById('row_' + id);
-    if (el) el.remove();
+  function renderRegister() {
+    $('registerBody').innerHTML = entries.map(function (e) {
+      return '<tr><td>' + esc(e.id) + '</td><td>' + esc(e.date) + '</td><td>' + esc(e.workflow) + '</td><td>' + esc(e.type) + '</td><td><span class="pill sev-' + esc(e.sev) + '">' + esc(e.sev) + '</span></td><td>' + esc(e.stage) + '</td><td>' + esc(e.role) + '</td><td>' + esc(e.what) + '</td></tr>';
+    }).join('');
   }
-
-  function getTasks() {
-    const rows = document.querySelectorAll('#taskRows .task-row');
-    const tasks = [];
-    rows.forEach(row => {
-      const idBase = row.id.replace('row_', '');
-      const name = document.getElementById(idBase + '_name').value.trim();
-      const role = document.getElementById(idBase + '_role').value;
-      const reviewer = document.getElementById(idBase + '_reviewer').value.trim();
-      if (name) tasks.push({ name, role, reviewer });
+  function renderThanks() {
+    $('thanksCards').innerHTML = entries.map(function (e) {
+      return '<div class="card"><div class="who">' + esc(e.role) + ' · ' + esc(e.id) + '</div><div class="what">' + esc(e.what) + '</div><div class="thanks">"' + esc(e.thanks || 'Recognition note pending from the supervisor.') + '"</div></div>';
+    }).join('');
+  }
+  function renderCause() {
+    var opts = ['Open', 'In progress', 'Verified'];
+    $('causeBody').innerHTML = entries.map(function (e, i) {
+      var sel = '<select data-i="' + i + '" aria-label="Status for ' + esc(e.id) + '">' + opts.map(function (o) { return '<option' + (o === e.status ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>';
+      return '<tr><td>' + esc(e.id) + '</td><td>' + esc(e.cause || 'To be found') + '</td><td>' + esc(e.fix || 'To be assigned') + '</td><td>' + esc(e.owner || 'To be assigned') + '</td><td>' + sel + '</td></tr>';
+    }).join('');
+    Array.prototype.forEach.call($('causeBody').querySelectorAll('select'), function (s) {
+      s.addEventListener('change', function () { entries[+s.getAttribute('data-i')].status = s.value; renderAll(); });
     });
-    return tasks;
   }
-
-  function goTo(moduleName) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.getElementById(moduleName).classList.add('active');
-    document.querySelectorAll('.module-item').forEach(m => m.classList.remove('active'));
-    const navItem = document.querySelector(`.module-item[data-module="${moduleName}"]`);
-    if (navItem) navItem.classList.add('active');
-    if (moduleName === 'gapmap') renderGapMap();
-    if (moduleName === 'controls') { /* checklist is static, rendered once on load */ }
-    if (moduleName === 'output') renderOutput();
+  function bars(map, cls) {
+    var keys = Object.keys(map).sort(function (a, b) { return map[b] - map[a]; });
+    var max = keys.length ? map[keys[0]] : 1;
+    return keys.map(function (k) {
+      return '<div class="bar-row"><div>' + esc(k) + '</div><div class="bar ' + cls + '"><span style="width:' + Math.round(map[k] / max * 100) + '%"></span></div><div>' + map[k] + '</div></div>';
+    }).join('');
   }
+  function renderTrend() {
+    $('byWorkflow').innerHTML = bars(countBy('workflow'), '');
+    var causes = {}; entries.forEach(function (e) { var c = e.cause || 'To be found'; causes[c] = (causes[c] || 0) + 1; });
+    $('byCause').innerHTML = bars(causes, 'cause');
+  }
+  function renderProtocol() {
+    $('protocolChecks').innerHTML = protocolItems.map(function (t, i) {
+      return '<label class="check-item"><input type="checkbox" data-p="' + i + '"' + (checked[i] ? ' checked' : '') + '><span>' + esc(t) + '</span></label>';
+    }).join('');
+    Array.prototype.forEach.call($('protocolChecks').querySelectorAll('input'), function (c) {
+      c.addEventListener('change', function () { checked[c.getAttribute('data-p')] = c.checked; updateScore(); renderSummary(); });
+    });
+    updateScore();
+  }
+  function protoCount() { return Object.keys(checked).filter(function (k) { return checked[k]; }).length; }
+  function updateScore() { $('protocolScore').textContent = protoCount() + ' of ' + protocolItems.length + ' protocol elements in place (self-assessed, illustrative).'; }
+  function renderSummary() {
+    var near = entries.filter(function (e) { return e.stage.indexOf('Near') === 0; }).length;
+    var esc_ = entries.length - near;
+    var wf = countBy('workflow'); var top = Object.keys(wf).sort(function (a, b) { return wf[b] - wf[a]; })[0] || 'n/a';
+    var open = entries.filter(function (e) { return e.status !== 'Verified'; });
+    var lines = [
+      'AI GOOD-CATCH AND NEAR-MISS REGISTER — MONTHLY SUMMARY (FICTIONAL DATA)',
+      '',
+      'Catches logged: ' + entries.length + ' (' + near + ' before release, ' + esc_ + ' after release)',
+      'High-impact catches: ' + entries.filter(function (e) { return e.sev === 'High'; }).length,
+      'Workflow with the most catches: ' + top + ' (' + (wf[top] || 0) + ')',
+      'Fixes verified: ' + (entries.length - open.length) + ' of ' + entries.length,
+      'Right-to-stop protocol elements in place: ' + protoCount() + ' of ' + protocolItems.length,
+      '',
+      'Open fixes:'
+    ];
+    open.forEach(function (e) { lines.push('  - ' + e.id + ' (' + e.workflow + '): ' + (e.fix || 'corrective step to be assigned') + ' [' + e.status + ']'); });
+    if (!open.length) lines.push('  - none');
+    lines.push('', 'Recognition: every catch above was thanked by role. Counts describe outputs and processes, not individual performance.', 'Human review required before any decision. Not legal advice.');
+    $('summaryText').textContent = lines.join('\n');
+  }
+  function renderAll() { renderStats(); renderRegister(); renderThanks(); renderCause(); renderTrend(); renderSummary(); }
 
-  document.querySelectorAll('.module-item').forEach(item => {
-    item.addEventListener('click', () => goTo(item.dataset.module));
+  // Tabs
+  Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'), function (b) {
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'), function (x) { x.setAttribute('aria-selected', 'false'); });
+      Array.prototype.forEach.call(document.querySelectorAll('section.panel'), function (p) { p.classList.remove('active'); });
+      b.setAttribute('aria-selected', 'true');
+      $('tab-' + b.getAttribute('data-tab')).classList.add('active');
+    });
   });
 
-  function renderGapMap() {
-    const tasks = getTasks();
-    const list = document.getElementById('gapList');
-    const empty = document.getElementById('gapEmpty');
-    const statsWrap = document.getElementById('gapStats');
-    list.innerHTML = '';
-    if (tasks.length === 0) {
-      empty.style.display = 'block';
-      statsWrap.innerHTML = '';
-      markModuleComplete('gapmap', false);
-      return;
-    }
-    empty.style.display = 'none';
-    let gapCount = 0;
-    tasks.forEach(t => {
-      const hasReviewer = t.reviewer.length > 0;
-      if (!hasReviewer) gapCount++;
-      const li = document.createElement('li');
-      li.className = 'gap-entry';
-      li.innerHTML = `
-        <span class="status-flag ${hasReviewer ? 'ok' : 'gap'}"></span>
-        <span>${escapeHtml(t.name)}</span>
-        <span style="color:var(--text-secondary); font-size: 1rem;">${t.role}</span>
-        <span class="tag ${hasReviewer ? 'ok' : 'gap'}">${hasReviewer ? 'Reviewer named' : 'No named reviewer'}</span>
-      `;
-      list.appendChild(li);
+  // Form
+  $('fDate').value = '2026-12-01';
+  $('catchForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var n = entries.length + 1;
+    entries.push({
+      id: 'GC-' + String(n).padStart(3, '0'), date: $('fDate').value, workflow: $('fWorkflow').value, role: $('fRole').value.trim(),
+      type: $('fType').value, sev: $('fSev').value, stage: $('fStage').value, what: $('fWhat').value.trim(), where: $('fWhere').value.trim(),
+      cause: '', fix: '', owner: '', status: 'Open', thanks: ''
     });
-    statsWrap.innerHTML = `
-      <div class="stat"><div class="num">${tasks.length}</div><div class="lbl">WORKFLOWS ENTERED</div></div>
-      <div class="stat"><div class="num">${gapCount}</div><div class="lbl">MISSING A NAMED REVIEWER</div></div>
-    `;
-    markModuleComplete('intake', true);
-    markModuleComplete('gapmap', gapCount === 0 && tasks.length > 0);
-  }
+    $('catchForm').reset(); $('fDate').value = '2026-12-01';
+    renderAll();
+  });
 
-  function renderControlChecklist() {
-    const wrap = document.getElementById('controlChecklist');
-    wrap.innerHTML = '';
-    controlItems.forEach(c => {
-      const div = document.createElement('div');
-      div.className = 'checklist-item';
-      div.innerHTML = `
-        <input type="checkbox" id="ctrl_${c.key}">
-        <div>
-          <div class="ci-text">${c.text}</div>
-          ${c.sub ? `<div class="ci-sub">${c.sub}</div>` : ''}
-        </div>
-      `;
-      wrap.appendChild(div);
-    });
-  }
+  $('copyBtn').addEventListener('click', function () {
+    var t = $('summaryText').textContent;
+    if (navigator.clipboard) { navigator.clipboard.writeText(t).catch(function () {}); }
+  });
+  $('exportBtn').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify({ note: 'Fictional demonstration data', entries: entries, protocolChecked: checked }, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'good-catch-register-demo.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
 
-  function getControlCoverage() {
-    let checked = 0;
-    controlItems.forEach(c => {
-      const box = document.getElementById('ctrl_' + c.key);
-      if (box && box.checked) checked++;
-    });
-    return { checked, total: controlItems.length };
-  }
-
-  function renderOutput() {
-    const tasks = getTasks();
-    const body = document.getElementById('outputBody');
-    const empty = document.getElementById('outputEmpty');
-    body.innerHTML = '';
-    if (tasks.length === 0) {
-      empty.style.display = 'block';
-    } else {
-      empty.style.display = 'none';
-      tasks.forEach(t => {
-        const hasReviewer = t.reviewer.length > 0;
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${escapeHtml(t.name)}</td>
-          <td>${t.role}</td>
-          <td>${hasReviewer ? escapeHtml(t.reviewer) : '<span style="color:var(--status-critical);">Not yet assigned</span>'}</td>
-          <td><span class="tag ${hasReviewer ? 'ok' : 'gap'}">${hasReviewer ? 'Draft complete' : 'Needs assignment'}</span></td>
-        `;
-        body.appendChild(tr);
-      });
-    }
-    const cov = getControlCoverage();
-    document.getElementById('controlStats').innerHTML = `
-      <div class="stat"><div class="num">${cov.checked} / ${cov.total}</div><div class="lbl">ENGINEERED CONTROLS IN PLACE</div></div>
-    `;
-    markModuleComplete('controls', true);
-  }
-
-  function markModuleComplete(moduleName, isComplete) {
-    const item = document.querySelector(`.module-item[data-module="${moduleName}"]`);
-    if (!item) return;
-    if (isComplete) item.classList.add('complete');
-    else item.classList.remove('complete');
-  }
-
-  function escapeHtml(str) {
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-  }
-
-  // Seed with two illustrative, fictional example rows
-  addTaskRow({ name: 'Draft applicant screening summaries', role: 'Draft/Summarize', reviewer: '' });
-  addTaskRow({ name: 'Flag possible wage-and-hour recordkeeping gaps', role: 'Flag/Classify', reviewer: 'HR Director (fictional)' });
-  renderControlChecklist();
+  renderAll(); renderProtocol();
+})();
 </script>
-
 </body>
 </html>

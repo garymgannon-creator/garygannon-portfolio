@@ -98,7 +98,7 @@
 
   <!-- SCREEN 1: PORTFOLIO VIEW -->
   <div class="screen active" id="wcScreen1">
-    <div class="kicker">GCG — AI WORKFLOW CONTROL RECORD</div>
+    <div class="kicker">GARY M. GANNON — AI WORKFLOW CONTROL RECORD</div>
     <header><h1>Where does AI enter your work — and who's accountable when it does?</h1>
     <p>A living register of every AI-touched workflow: what it may do, what a human must verify, who owns the outcome, and what happens when a workflow departs from its approved boundary.</p></header>
 
@@ -148,6 +148,21 @@
         <option>Classify</option><option>Recommend</option><option>Predict</option>
         <option>Rank</option><option>Generate content</option><option>Automate administrative routing</option>
       </select>
+      <label>Task classification (EPOCH dimension the task depends on most)</label>
+      <select id="wf_epoch">
+        <option value="none">None: mostly structured and repeatable</option>
+        <option value="E">E: Empathy and emotional intelligence</option>
+        <option value="P">P: Presence and connectedness</option>
+        <option value="O">O: Opinion, judgment and ethics</option>
+        <option value="C">C: Creativity and imagination</option>
+        <option value="H">H: Hope, vision and leadership</option>
+      </select>
+      <label>Could this workflow feed a discipline or termination decision?</label>
+      <select id="wf_sb947">
+        <option value="no">No</option>
+        <option value="yes">Yes, as one input among others</option>
+        <option value="primary">Yes, and the decision could rely primarily on the AI output</option>
+      </select>
     </div>
     <div class="wizard-step" id="wStep3">
       <label>Human must review:</label>
@@ -189,11 +204,15 @@
       <button class="tab-btn" onclick="showTab('decision')">Decision Rights</button>
       <button class="tab-btn" onclick="showTab('data')">Data Boundaries</button>
       <button class="tab-btn" onclick="showTab('monitoring')">Monitoring</button>
+      <button class="tab-btn" onclick="showTab('epoch')">Task Classification (EPOCH)</button>
+      <button class="tab-btn" onclick="showTab('controls')">Engineered Controls</button>
     </div>
     <div class="tab-content active" id="tab-overview"></div>
     <div class="tab-content" id="tab-decision"></div>
     <div class="tab-content" id="tab-data"></div>
     <div class="tab-content" id="tab-monitoring"></div>
+    <div class="tab-content" id="tab-epoch"></div>
+    <div class="tab-content" id="tab-controls"></div>
 
     <div class="nav-row">
       <button class="secondary" onclick="goToWC(1)">← Back to Portfolio</button>
@@ -201,7 +220,7 @@
   </div>
 
   <div class="footer-block">
-    <div class="cred">Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Gannon Compliance Group</div>
+    <div class="cred">Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Gannon Compliance Group (launching)</div>
     This is an illustrative prototype using fictional/synthetic data. It does not constitute a certification of legal, ISO/IEC 42001, NIST AI RMF, privacy, or security compliance. AI may draft, organize, or flag information; a named, qualified human is required to validate, approve, and act on any resulting workflow decision.
     <br><br>
     <em>Strategic Intelligence — Not Legal Counsel (CA B&P Sections 6125-6126)</em>
@@ -305,7 +324,48 @@
       <div class="detail-row"><div class="dr-label">REVIEW FREQUENCY</div>${document.getElementById('wf_freq').value}</div>
       <div class="detail-row"><div class="dr-label">ESCALATION TRIGGER</div>${document.getElementById('wf_trigger').value || '—'}</div>
     `;
+    const ep = epochMap[document.getElementById('wf_epoch').value];
+    const sb = document.getElementById('wf_sb947').value;
+    const sbText = sb === 'primary'
+      ? '<span style="color:var(--status-critical);">Human corroboration step required.</span> From July 1, 2027, California SB 947 requires a human to corroborate a discipline or termination decision that relies primarily on an automated decision system. Record the reviewer, the independent facts checked and the outcome; see the <a href="sb947-human-corroboration-record.html">SB 947 Human Corroboration Record</a>. Employment counsel confirms how the duty applies.'
+      : sb === 'yes'
+        ? 'The AI output is one input. Keep it that way: record what other facts the decision-maker relied on, and re-classify the workflow if the AI output becomes the main basis.'
+        : 'Not an employment-decision workflow as described.';
+    document.getElementById('tab-epoch').innerHTML = `
+      <div class="detail-row"><div class="dr-label">EPOCH DIMENSION</div>${ep.label}</div>
+      <div class="detail-row"><div class="dr-label">SUGGESTED HUMAN ROLE</div>${ep.role}</div>
+      <div class="detail-row"><div class="dr-label">DISCIPLINE OR TERMINATION INPUT (SB 947)</div>${sbText}</div>
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-top:12px;">Framework: Loaiza and Rigobon (Nov 2024), <em>The EPOCH of AI: Human-Machine Complementarities at Work</em>, MIT Sloan working paper. The classification is a discussion aid, not a determination. For a task-by-task view, use the <a href="epoch-task-division-mapper.html">EPOCH Task Division Mapper</a>.</p>
+    `;
+    document.getElementById('tab-controls').innerHTML = `
+      <p style="font-size:0.9rem;color:var(--text-secondary);">Flight-deck principle: controls built into the workflow beat reminders. Check what is in place for this workflow.</p>
+      ${controlItems.map((c, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.92rem;"><input type="checkbox" class="ctl" style="width:auto;margin-top:4px;"><span>${c}</span></label>`).join('')}
+      <p id="ctlScore" style="font-size:0.88rem;margin-top:10px;">0 of ${controlItems.length} engineered controls in place.</p>
+      <p style="font-size:0.85rem;color:var(--text-secondary);">Caught errors from this workflow go to the <a href="hro-readiness-assessment.html">AI Good-Catch and Near-Miss Register</a>.</p>
+    `;
+    document.querySelectorAll('#tab-controls .ctl').forEach(cb => cb.addEventListener('change', () => {
+      const n = document.querySelectorAll('#tab-controls .ctl:checked').length;
+      document.getElementById('ctlScore').textContent = n + ' of ' + controlItems.length + ' engineered controls in place.';
+    }));
   }
+
+  const epochMap = {
+    none: { label: 'None: mostly structured and repeatable', role: 'AI may draft or process; a human spot-checks on a set cadence and approves anything that leaves the team.' },
+    E: { label: 'E: Empathy and emotional intelligence', role: 'Human leads. AI may prepare background notes only; the conversation and the decision stay with a person.' },
+    P: { label: 'P: Presence and connectedness', role: 'Human leads. AI may help schedule or summarize, never stand in for the in-person contact.' },
+    O: { label: 'O: Opinion, judgment and ethics', role: 'Human decides. AI may organize facts and flag gaps; a named approver records the reasoning.' },
+    C: { label: 'C: Creativity and imagination', role: 'Shared. AI may offer options; a human selects, edits and owns the result.' },
+    H: { label: 'H: Hope, vision and leadership', role: 'Human leads. AI may draft supporting material; direction and commitments come from a person.' }
+  };
+  const controlItems = [
+    'Visible identification of who may approve AI output in this workflow (a listed name or system permission, not an assumption)',
+    'A known way for any employee to pause or flag an AI output they believe is wrong, without asking permission first',
+    'Rejecting an AI output does not count against anyone\'s productivity or performance measures',
+    'No AI system takes a consequential action (employment, pay, money, safety, customer commitment) without human approval',
+    'Source documents the AI draws on carry a review date and an owner',
+    'A defined, recurring review of output quality, not just a one-time setup check',
+    'Documented training for every person given reviewer authority'
+  ];
 
   function showTab(name) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));

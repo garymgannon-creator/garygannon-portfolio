@@ -1,1138 +1,559 @@
 <!DOCTYPE html>
-<!-- saved from url=(0088)file:///C:/Users/garyg/Downloads/california_workplace_violence_prevention_readiness.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>California Workplace Violence Prevention Readiness - GCG</title>
-    <script src="./California Workplace Violence Prevention Readiness - GCG_files/saved_resource"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com/">
-    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-    <link href="./California Workplace Violence Prevention Readiness - GCG_files/css2" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        navy: '#102A43',
-                        slate: { 50: '#F5F7FA', 600: '#475569', 700: '#334E68', 900: '#0F172A' },
-                        blue: { 100: '#DBEAFE', 700: '#1D4ED8', 800: '#1E40AF' },
-                        teal: { 100: '#CCFBF1', 700: '#0F766E', 800: '#115E59' },
-                        green: { 100: '#DCFCE7', 700: '#15803D' },
-                        amber: { 100: '#FEF3C7', 700: '#B45309' },
-                        red: { 100: '#FEE2E2', 700: '#B91C1C' }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #F5F7FA; color: #334E68; }
-        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); }
-        .interactive-row { transition: background-color 0.15s ease; cursor: pointer; }
-        .interactive-row:hover { background-color: #F1F5F9; }
-        .site-card.active { border-color: #1D4ED8; box-shadow: 0 0 0 2px #DBEAFE; background-color: #F8FAFC; }
-        
-        /* Tooltip basic styles */
-        .tooltip .tooltip-text {
-            visibility: hidden; width: max-content; max-width: 250px; background-color: #102A43; color: #fff;
-            text-align: center; border-radius: 6px; padding: 5px 10px; position: absolute; z-index: 10;
-            bottom: 125%; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.3s;
-            font-size: 0.75rem; font-weight: normal; white-space: normal;
-        }
-        .tooltip:hover .tooltip-text { visibility: visible; opacity: 1; }
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>California Workplace Violence Prevention Readiness — Gary M. Gannon</title>
+<meta name="description" content="Illustrative, fictional-data prototype mapping California Labor Code section 6401.9 workplace violence prevention plan elements to an operational readiness review. Not legal advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#F7F9FB; --surface:#ffffff; --surface2:#EDF1F5; --fg:#14202B; --muted:#3D4C5A; --line:#CBD4DC;
+  --navy:#1B3A5C; --navy-fg:#ffffff; --accent:#C9701A; --accent-text:#1B3A5C; --accent-soft:#E8EEF4;
+  --ok:#1E6B3A; --ok-bg:#E3F1E8; --warn:#A15C00; --warn-bg:#FFF0D6; --bad:#B3261E; --bad-bg:#FBE6E4;
+  --info:#1B3A5C; --info-bg:#E4EDF6; --focus:#C9701A; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:17px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:var(--info)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:16px}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:var(--navy-fg);padding:8px 12px}
+.skip:focus{left:8px;top:8px;z-index:50}
+.banner{background:#B3261E;color:#fff;text-align:center;font-weight:700;font-size:.85rem;letter-spacing:.04em;padding:8px 16px}
+.status-bar{background:var(--warn-bg);color:var(--warn);border-bottom:1px solid var(--line);font-size:.95rem;padding:8px 0}
+header.top{background:var(--navy);color:var(--navy-fg);padding-block:28px;border-bottom:4px solid var(--accent)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif}
+header.top h1{margin:0 0 4px;font-size:clamp(1.5rem,4vw,2.1rem);text-wrap:balance}
+header.top p{margin:4px 0;color:#E1E9F1;max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.85rem;margin-top:12px;color:#E1E9F1}
+main{padding-block:24px 8px;display:flex;flex-direction:column;gap:24px}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+h2{margin:0 0 4px;font-size:1.3rem;color:var(--fg);text-wrap:balance}
+h3{margin:0 0 6px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:1rem;margin:0 0 14px;max-width:80ch}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--muted)}
+.tag.vcr{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.tag.draft{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.tag.og{background:var(--info-bg);color:var(--info);border-color:var(--info)}
+.tag.ver{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tile{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.tile .n{font-size:1.8rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile .l{font-size:.8rem;color:var(--muted)}
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:1rem}
+.note.warn{border-color:var(--warn);background:var(--warn-bg)}
+.note.bad{border-color:var(--bad);background:var(--bad-bg)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}
+.controls label{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:4px}
+select,button{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-height:40px}
+button{cursor:pointer;background:var(--navy);color:var(--navy-fg);border-color:var(--navy);font-weight:600}
+button.ghost{background:var(--surface);color:var(--fg);border-color:var(--line)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.chip.E{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.chip.P{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.chip.N{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.el{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-bottom:8px}
+.el summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px}
+.el summary::-webkit-details-marker{display:none}
+.el summary .cite{font-size:.8rem;font-weight:700;color:var(--accent-text);white-space:nowrap}
+.el .body{padding:4px 14px 14px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:1rem}
+.el .body dt{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.el .body dd{margin:0 0 4px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.bar{height:10px;border-radius:6px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .bE{background:var(--ok)}.bar .bP{background:#A15C00}.bar .bN{background:var(--bad)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px 16px;align-items:center;margin-bottom:10px;font-size:1rem}
+@media(max-width:600px){.row{grid-template-columns:1fr}.el summary{grid-template-columns:1fr}.chips{justify-content:flex-start}}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:1rem}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.chk b{color:var(--accent-text)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.col{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:12px}
+.col h3{margin-bottom:8px}
+.col ul{margin:0;padding-left:18px;font-size:1rem}
+.cta{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:14px}
+.cta p{margin:6px 0;font-size:1rem}
+.cta .lim{font-style:italic;color:var(--muted);font-size:.9rem}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:1rem}
+@media(max-width:600px){.q{grid-template-columns:1fr}}
+footer{background:var(--surface2);border-top:1px solid var(--line);margin-top:32px;padding-block:28px;font-size:1rem;color:var(--muted);text-align:center}
+footer p{max-width:80ch;margin:8px auto}
+footer .strong{color:var(--fg);font-weight:700}
+@media print{.noprint,.controls,.banner+.status-bar button{display:none!important}body{background:#fff;color:#000}section.card,.el{break-inside:avoid}.el .body{display:grid}details.el{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="banner" role="note">ILLUSTRATIVE PROTOTYPE — FICTIONAL / REDACTED DATA ONLY — NOT A CLIENT DEPLOYMENT</div>
+<div class="status-bar" role="note"><div class="wrap"><strong>Version 2026-12-04.</strong> Released for the portfolio after owner review by Gary M. Gannon. Requirements re-checked December 4, 2026; re-verify against the primary source before any use.</div></div>
 
-        @media print {
-            body { background-color: white; }
-            .no-print { display: none !important; }
-            .print-break-inside-avoid { break-inside: avoid; }
-            .card-shadow { box-shadow: none; border: 1px solid #e2e8f0; }
-            #modal-backdrop { display: none !important; }
-        }
-    </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.left-0{left:0px}.top-0{top:0px}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-12{margin-top:3rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-3{height:0.75rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-full{height:100%}.h-2\.5{height:0.625rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-1{width:0.25rem}.w-1\.5{width:0.375rem}.w-16{width:4rem}.w-24{width:6rem}.w-3{width:0.75rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.cursor-help{cursor:help}.cursor-pointer{cursor:pointer}.list-disc{list-style-type:disc}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-b-lg{border-bottom-right-radius:0.5rem;border-bottom-left-radius:0.5rem}.rounded-t-lg{border-top-left-radius:0.5rem;border-top-right-radius:0.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-4{border-bottom-width:4px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-dotted{border-style:dotted}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-green-500{--tw-border-opacity:1;border-color:rgb(34 197 94 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 78 104 / var(--tw-border-opacity, 1))}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228 / var(--tw-border-opacity, 1))}.border-green-200{--tw-border-opacity:1;border-color:rgb(187 247 208 / var(--tw-border-opacity, 1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-blue-400{--tw-bg-opacity:1;background-color:rgb(96 165 250 / var(--tw-bg-opacity, 1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248 / var(--tw-bg-opacity, 1))}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.bg-navy{--tw-bg-opacity:1;background-color:rgb(16 42 67 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(245 247 250 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 78 104 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-teal-400{--tw-bg-opacity:1;background-color:rgb(45 212 191 / var(--tw-bg-opacity, 1))}.bg-teal-500{--tw-bg-opacity:1;background-color:rgb(20 184 166 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-opacity-50{--tw-bg-opacity:0.5}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.pb-2{padding-bottom:0.5rem}.pl-5{padding-left:1.25rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-navy{--tw-text-opacity:1;color:rgb(16 42 67 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 78 104 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-teal-100{--tw-text-opacity:1;color:rgb(204 251 241 / var(--tw-text-opacity, 1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-75{opacity:0.75}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.last\:border-0:last-child{border-width:0px}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(245 247 250 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 78 104 / var(--tw-text-opacity, 1))}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:mb-0{margin-bottom:0px}.md\:mt-0{margin-top:0px}.md\:w-1\/5{width:20%}.md\:w-auto{width:auto}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}.md\:items-center{align-items:center}.md\:text-right{text-align:right}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
-<body class="antialiased min-h-screen">
-<div style="background:#1B2A4A;color:#fff;text-align:center;padding:10px 16px;font-weight:700;letter-spacing:0.4px;font-size:0.85rem;">
-ILLUSTRATIVE PROTOTYPE — FICTIONAL / REDACTED DATA ONLY<br>
-<span style="font-weight:400;font-size:0.72rem;">Demonstrates operational workflow design, documentation, action tracking, human-review checkpoints, and management-ready implementation support.</span>
-</div>
-
-    <header class="bg-navy text-white px-6 py-4 flex flex-col md:flex-row justify-between items-start md:items-center shadow-md">
-        <div>
-            <h1 class="text-sm font-semibold tracking-wider text-teal-100 uppercase mb-1">Gannon Compliance Group</h1>
-            <h2 class="text-2xl font-bold leading-tight">California Workplace Violence Prevention Readiness</h2>
-            <p class="text-slate-300 text-sm mt-1">SB 553 Operational Readiness Review</p>
-        </div>
-        <div class="mt-4 md:mt-0 text-left md:text-right flex flex-col items-start md:items-end gap-1">
-            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-1 rounded border border-amber-200">Illustrative Client Demonstration</span>
-            <span class="text-slate-300 text-xs italic">Fictional Data Only</span>
-            <div class="text-xs text-slate-400 mt-1">Report Date: September 2026 | Initial Readiness Review</div>
-            <div class="text-xs font-medium text-teal-100 mt-1 flex items-center gap-1">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                Operational Documentation Tool
-            </div>
-        </div>
-    </header>
-
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-
-        <section class="print-break-inside-avoid">
-            <div class="flex justify-between items-end mb-4">
-                <h2 class="text-xl font-bold text-navy">Executive Overview</h2>
-                <button onclick="window.print()" class="no-print bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 px-3 py-1.5 rounded text-sm font-medium flex items-center gap-2 transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-                    Print / Export View
-                </button>
-            </div>
-            
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
-                <!-- Metric Cards -->
-                <div class="bg-white p-4 rounded-lg card-shadow text-center">
-                    <div class="text-3xl font-bold text-navy">3</div>
-                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mt-1">Locations in Scope</div>
-                </div>
-                <div class="bg-white p-4 rounded-lg card-shadow text-center border-b-4 border-slate-300">
-                    <div class="text-3xl font-bold text-navy">10</div>
-                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mt-1">Elements Reviewed</div>
-                </div>
-                <div class="bg-white p-4 rounded-lg card-shadow text-center border-b-4 border-green-500">
-                    <div class="text-3xl font-bold text-green-700">4</div>
-                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mt-1">Elements Evidenced</div>
-                </div>
-                <div class="bg-white p-4 rounded-lg card-shadow text-center border-b-4 border-amber-500">
-                    <div class="text-3xl font-bold text-amber-700">3</div>
-                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mt-1">Partially Evidenced</div>
-                </div>
-                <div class="bg-white p-4 rounded-lg card-shadow text-center border-b-4 border-red-500">
-                    <div class="text-3xl font-bold text-red-700">3</div>
-                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mt-1">Priority Gaps</div>
-                </div>
-                <div class="bg-white p-4 rounded-lg card-shadow text-center border-b-4 border-blue-500">
-                    <div class="text-xl font-bold text-blue-700 mt-2">Developing</div>
-                    <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mt-1">Overall Readiness</div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-lg card-shadow lg:col-span-2">
-                    <h3 class="text-lg font-semibold text-navy mb-3 flex items-center gap-2">
-                        <svg class="w-5 h-5 text-teal-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Operational Summary
-                    </h3>
-                    <p class="text-slate-700 leading-relaxed text-sm">
-                        The organization has foundational workplace violence prevention documentation in place. The priority opportunity is to make implementation evidence easier to locate, confirm responsible roles, formalize training and incident-log practices, and establish a repeatable review cycle for changing workplace conditions.
-                    </p>
-                </div>
-                <div class="bg-white p-6 rounded-lg card-shadow border-l-4 border-amber-500">
-                    <h3 class="text-lg font-semibold text-navy mb-3 flex items-center gap-2">
-                        <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                        Leadership Decisions Needed
-                    </h3>
-                    <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
-                        <li>Confirm the person or role responsible for administering the program.</li>
-                        <li>Confirm employee reporting and non-retaliation communication pathways.</li>
-                        <li>Confirm training completion and recordkeeping approach.</li>
-                        <li>Confirm incident-log, review, and corrective-action workflow.</li>
-                        <li>Determine which issues require review by qualified counsel, safety professionals, or other specialists.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="print-break-inside-avoid">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="text-xl font-bold text-navy">Sites in Scope</h2>
-                <span class="text-sm text-slate-500 no-print">Click to filter dashboard</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="sites-container">
-                <div class="site-card bg-white p-4 rounded-lg card-shadow border border-slate-200 cursor-pointer transition-all hover:border-blue-300" onclick="setSiteFilter(&#39;Fresno Retail&#39;)">
-                    <h3 class="font-bold text-slate-800 mb-2">Fresno Retail</h3>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="text-slate-500">Status:</span>
-                            <span class="px-2 py-0.5 rounded border bg-amber-100 text-amber-800 border-amber-200 font-medium">Amber / Developing</span>
-                        </div>
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="text-slate-500">Priority Actions:</span>
-                            <span class="font-bold text-red-600">1</span>
-                        </div>
-                    </div>
-                </div>
-            
-                <div class="site-card bg-white p-4 rounded-lg card-shadow border border-slate-200 cursor-pointer transition-all hover:border-blue-300" onclick="setSiteFilter(&#39;Distribution / Warehouse&#39;)">
-                    <h3 class="font-bold text-slate-800 mb-2">Distribution / Warehouse</h3>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="text-slate-500">Status:</span>
-                            <span class="px-2 py-0.5 rounded border bg-red-100 text-red-800 border-red-200 font-medium">Red / Priority Follow-Up</span>
-                        </div>
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="text-slate-500">Priority Actions:</span>
-                            <span class="font-bold text-red-600">3</span>
-                        </div>
-                    </div>
-                </div>
-            
-                <div class="site-card bg-white p-4 rounded-lg card-shadow border border-slate-200 cursor-pointer transition-all hover:border-blue-300" onclick="setSiteFilter(&#39;Office / Service Center&#39;)">
-                    <h3 class="font-bold text-slate-800 mb-2">Office / Service Center</h3>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="text-slate-500">Status:</span>
-                            <span class="px-2 py-0.5 rounded border bg-green-100 text-green-800 border-green-200 font-medium">Green / Baseline Evidenced</span>
-                        </div>
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="text-slate-500">Priority Actions:</span>
-                            <span class="font-bold text-slate-600">0</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="bg-white p-4 rounded-lg card-shadow border border-slate-200 no-print sticky top-0 z-10">
-            <div class="flex flex-col md:flex-row gap-4 items-end">
-                <div class="w-full md:w-1/5">
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Location / Site</label>
-                    <select id="filter-site" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded focus:ring-blue-500 focus:border-blue-500 block p-2">
-                        <option value="All">All Sites</option>
-                        <option value="Fresno Retail">Fresno Retail</option>
-                        <option value="Distribution / Warehouse">Distribution / Warehouse</option>
-                        <option value="Office / Service Center">Office / Service Center</option>
-                    </select>
-                </div>
-                <div class="w-full md:w-1/5">
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Status</label>
-                    <select id="filter-status" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded focus:ring-blue-500 focus:border-blue-500 block p-2">
-                        <option value="All">All Statuses</option>
-                        <option value="Evidenced">Evidenced</option>
-                        <option value="Partially Evidenced">Partially Evidenced</option>
-                        <option value="Not Evidenced">Not Evidenced</option>
-                        <option value="Not Assessed">Not Assessed</option>
-                    </select>
-                </div>
-                <div class="w-full md:w-1/5">
-                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Priority</label>
-                    <select id="filter-priority" class="w-full bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded focus:ring-blue-500 focus:border-blue-500 block p-2">
-                        <option value="All">All Priorities</option>
-                        <option value="High">High</option>
-                        <option value="Medium">Medium</option>
-                        <option value="Low">Low</option>
-                    </select>
-                </div>
-                <div class="w-full md:w-auto flex items-center gap-2 mb-2 md:mb-0">
-                    <input type="checkbox" id="filter-priority-only" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2">
-                    <label for="filter-priority-only" class="text-sm font-medium text-slate-700">Priority Actions Only</label>
-                </div>
-                <div class="w-full md:w-auto ml-auto">
-                    <button id="btn-reset-filters" class="w-full md:w-auto bg-slate-200 hover:bg-slate-300 text-slate-800 font-medium py-2 px-4 rounded text-sm transition-colors">
-                        Reset Filters
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section class="print-break-inside-avoid">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="text-xl font-bold text-navy">SB 553 Program Elements Review</h2>
-                <span class="text-xs text-slate-500 bg-white px-2 py-1 rounded border border-slate-200">Interactive Row Details</span>
-            </div>
-            <div class="bg-white rounded-lg card-shadow overflow-hidden border border-slate-200">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left text-slate-600">
-                        <thead class="text-xs text-slate-700 uppercase bg-slate-100 border-b border-slate-200">
-                            <tr>
-                                <th scope="col" class="px-4 py-3">Program Element</th>
-                                <th scope="col" class="px-4 py-3">Site / Scope</th>
-                                <th scope="col" class="px-4 py-3">Readiness Status</th>
-                                <th scope="col" class="px-4 py-3">Evidence Label</th>
-                                <th scope="col" class="px-4 py-3">Action Priority</th>
-                            </tr>
-                        </thead>
-                        <tbody id="elements-table-body" class="divide-y divide-slate-100">
-                    <tr class="interactive-row border-b border-slate-100 last:border-0" onclick="openModal(1)">
-                        <td class="px-4 py-3 font-medium text-slate-900">Responsible Person(s)</td>
-                        <td class="px-4 py-3 text-xs">All Sites</td>
-                        <td class="px-4 py-3 text-xs text-amber-600 font-medium">Partially Evidenced</td>
-                        <td class="px-4 py-3 text-xs">
-                            <span class="inline-block px-2 py-1 rounded border bg-amber-100 text-amber-800 border-amber-200">Client-reported—verify</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-semibold text-red-600">High</td>
-                    </tr>
-                
-                    <tr class="interactive-row border-b border-slate-100 last:border-0" onclick="openModal(2)">
-                        <td class="px-4 py-3 font-medium text-slate-900">Employee Involvement</td>
-                        <td class="px-4 py-3 text-xs">All Sites</td>
-                        <td class="px-4 py-3 text-xs text-red-600 font-medium">Not Evidenced</td>
-                        <td class="px-4 py-3 text-xs">
-                            <span class="inline-block px-2 py-1 rounded border bg-red-100 text-red-800 border-red-200">Evidence gap</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-semibold text-red-600">High</td>
-                    </tr>
-                
-                    <tr class="interactive-row border-b border-slate-100 last:border-0" onclick="openModal(3)">
-                        <td class="px-4 py-3 font-medium text-slate-900">Reporting &amp; Non-Retaliation</td>
-                        <td class="px-4 py-3 text-xs">All Sites</td>
-                        <td class="px-4 py-3 text-xs text-amber-600 font-medium">Partially Evidenced</td>
-                        <td class="px-4 py-3 text-xs">
-                            <span class="inline-block px-2 py-1 rounded border bg-blue-100 text-blue-800 border-blue-200">GCG operational observation</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-semibold text-red-600">High</td>
-                    </tr>
-                
-                    <tr class="interactive-row border-b border-slate-100 last:border-0" onclick="openModal(4)">
-                        <td class="px-4 py-3 font-medium text-slate-900">Emergency Response</td>
-                        <td class="px-4 py-3 text-xs">Fresno Retail</td>
-                        <td class="px-4 py-3 text-xs text-amber-600 font-medium">Partially Evidenced</td>
-                        <td class="px-4 py-3 text-xs">
-                            <span class="inline-block px-2 py-1 rounded border bg-amber-100 text-amber-800 border-amber-200">Client-reported—verify</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-semibold text-slate-600">Medium</td>
-                    </tr>
-                
-                    <tr class="interactive-row border-b border-slate-100 last:border-0" onclick="openModal(5)">
-                        <td class="px-4 py-3 font-medium text-slate-900">Emergency Response</td>
-                        <td class="px-4 py-3 text-xs">Distribution / Warehouse</td>
-                        <td class="px-4 py-3 text-xs text-red-600 font-medium">Not Evidenced</td>
-                        <td class="px-4 py-3 text-xs">
-                            <span class="inline-block px-2 py-1 rounded border bg-red-100 text-red-800 border-red-200">Evidence gap</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-semibold text-red-600">High</td>
-                    </tr>
-                
-                    <tr class="interactive-row border-b border-slate-100 last:border-0" onclick="openModal(6)">
-                        <td class="px-4 py-3 font-medium text-slate-900">Training</td>
-                        <td class="px-4 py-3 text-xs">All Sites</td>
-                        <td class="px-4 py-3 text-xs text-amber-600 font-medium">Partially Evidenced</td>
-                        <td class="px-4 py-3 text-xs">
-                            <span class="inline-block px-2 py-1 rounded border bg-amber-100 text-amber-800 border-amber-200">Client-reported—verify</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-semibold text-red-600">High</td>
-                    </tr>
-                
-                    <tr class="interactive-row border-b border-slate-100 last:border-0" onclick="openModal(7)">
-                        <td class="px-4 py-3 font-medium text-slate-900">Violent Incident Log</td>
-                        <td class="px-4 py-3 text-xs">All Sites</td>
-                        <td class="px-4 py-3 text-xs text-red-600 font-medium">Not Evidenced</td>
-                        <td class="px-4 py-3 text-xs">
-                            <span class="inline-block px-2 py-1 rounded border bg-red-100 text-red-800 border-red-200">Evidence gap</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-semibold text-red-600">High</td>
-                    </tr>
-                
-                    <tr class="interactive-row border-b border-slate-100 last:border-0" onclick="openModal(8)">
-                        <td class="px-4 py-3 font-medium text-slate-900">Hazard ID &amp; Correction</td>
-                        <td class="px-4 py-3 text-xs">Distribution / Warehouse</td>
-                        <td class="px-4 py-3 text-xs text-amber-600 font-medium">Partially Evidenced</td>
-                        <td class="px-4 py-3 text-xs">
-                            <span class="inline-block px-2 py-1 rounded border bg-blue-100 text-blue-800 border-blue-200">GCG operational observation</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-semibold text-slate-600">Medium</td>
-                    </tr>
-                
-                    <tr class="interactive-row border-b border-slate-100 last:border-0" onclick="openModal(9)">
-                        <td class="px-4 py-3 font-medium text-slate-900">Post-Incident Response</td>
-                        <td class="px-4 py-3 text-xs">All Sites</td>
-                        <td class="px-4 py-3 text-xs text-gray-500 font-medium">Not Assessed</td>
-                        <td class="px-4 py-3 text-xs">
-                            <span class="inline-block px-2 py-1 rounded border bg-purple-100 text-purple-800 border-purple-200">Specialist review needed</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-semibold text-slate-600">Medium</td>
-                    </tr>
-                
-                    <tr class="interactive-row border-b border-slate-100 last:border-0" onclick="openModal(10)">
-                        <td class="px-4 py-3 font-medium text-slate-900">Recordkeeping</td>
-                        <td class="px-4 py-3 text-xs">All Sites</td>
-                        <td class="px-4 py-3 text-xs text-amber-600 font-medium">Partially Evidenced</td>
-                        <td class="px-4 py-3 text-xs">
-                            <span class="inline-block px-2 py-1 rounded border bg-amber-100 text-amber-800 border-amber-200">Client-reported—verify</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-semibold text-slate-600">Medium</td>
-                    </tr>
-                </tbody>
-                    </table>
-                </div>
-                <div id="elements-empty-state" class="hidden p-8 text-center text-slate-500">
-                    No elements match the current filters.
-                </div>
-            </div>
-        </section>
-
-        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 print-break-inside-avoid">
-            <div class="lg:col-span-2 bg-white p-6 rounded-lg card-shadow border border-slate-200">
-                <h2 class="text-xl font-bold text-navy mb-1">Maturity Scorecard</h2>
-                <p class="text-sm text-slate-500 mb-6">Scale: 1 (Not Evidenced) to 5 (Operationalized)</p>
-                <div id="scorecard-container" class="space-y-4">
-                <div class="mb-2">
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="font-medium text-slate-700">Responsible Person(s)</span>
-                        <span class="text-slate-500">Score: 3/5</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-blue-500 h-2.5 rounded-full" style="width: 60%"></div>
-                    </div>
-                </div>
-            
-                <div class="mb-2">
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="font-medium text-slate-700">Employee Involvement</span>
-                        <span class="text-slate-500">Score: 1/5</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 20%"></div>
-                    </div>
-                </div>
-            
-                <div class="mb-2">
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="font-medium text-slate-700">Reporting &amp; Non-Retaliation</span>
-                        <span class="text-slate-500">Score: 2/5</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-amber-500 h-2.5 rounded-full" style="width: 40%"></div>
-                    </div>
-                </div>
-            
-                <div class="mb-2">
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="font-medium text-slate-700">Emergency Response</span>
-                        <span class="text-slate-500">Score: 2/5</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-amber-500 h-2.5 rounded-full" style="width: 40%"></div>
-                    </div>
-                </div>
-            
-                <div class="mb-2">
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="font-medium text-slate-700">Hazard ID &amp; Correction</span>
-                        <span class="text-slate-500">Score: 2/5</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-amber-500 h-2.5 rounded-full" style="width: 40%"></div>
-                    </div>
-                </div>
-            
-                <div class="mb-2">
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="font-medium text-slate-700">Training</span>
-                        <span class="text-slate-500">Score: 2/5</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-amber-500 h-2.5 rounded-full" style="width: 40%"></div>
-                    </div>
-                </div>
-            
-                <div class="mb-2">
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="font-medium text-slate-700">Incident Log Process</span>
-                        <span class="text-slate-500">Score: 1/5</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 20%"></div>
-                    </div>
-                </div>
-            
-                <div class="mb-2">
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="font-medium text-slate-700">Post-Incident Response</span>
-                        <span class="text-slate-500">Score: 1/5</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 20%"></div>
-                    </div>
-                </div>
-            
-                <div class="mb-2">
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="font-medium text-slate-700">Recordkeeping</span>
-                        <span class="text-slate-500">Score: 2/5</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-amber-500 h-2.5 rounded-full" style="width: 40%"></div>
-                    </div>
-                </div>
-            
-                <div class="mb-2">
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="font-medium text-slate-700">Review &amp; Change Management</span>
-                        <span class="text-slate-500">Score: 2/5</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="bg-amber-500 h-2.5 rounded-full" style="width: 40%"></div>
-                    </div>
-                </div>
-            </div>
-            </div>
-            <div class="bg-slate-100 p-6 rounded-lg border border-slate-200 flex flex-col justify-center">
-                <div class="flex items-start gap-3">
-                    <svg class="w-6 h-6 text-slate-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    <p class="text-sm text-slate-600 font-medium leading-relaxed italic">
-                        “This scorecard is an operational readiness aid based on the illustrative records in scope. It is not a legal conclusion, Cal/OSHA inspection, certification, workplace-specific hazard assessment, or compliance determination.”
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section class="bg-white p-6 rounded-lg card-shadow border border-slate-200 print-break-inside-avoid">
-            <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
-                <h2 class="text-xl font-bold text-navy flex items-center gap-2">
-                    <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                    Historical California Context — Active Attack Dataset, 2000–2025
-                </h2>
-                <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded font-semibold uppercase tracking-wide border border-slate-200">Context Only</span>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
-                <div>
-                    <ul class="space-y-3 text-sm text-slate-700">
-                        <li class="flex items-start gap-2">
-                            <span class="text-blue-500 mt-1">•</span>
-                            <span>The ALERRT active-attack dataset analysis identifies 71 California incidents from 2000–2025.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="text-blue-500 mt-1">•</span>
-                            <span>In the California subset, 34 incidents were categorized as commercial locations: retail, factory/warehouse, or office.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="text-blue-500 mt-1">•</span>
-                            <span>Retail represented 20 California incidents; factory/warehouse represented 9; office represented 5.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="text-blue-500 mt-1">•</span>
-                            <span>The 2025 update includes two California retail records: Baker on April 1, 2025, and Madera on March 31, 2025.</span>
-                        </li>
-                    </ul>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-slate-50 p-3 rounded border border-slate-200 text-center">
-                        <div class="text-2xl font-bold text-navy">71</div>
-                        <div class="text-xs text-slate-500 mt-1">CA Incidents (2000-2025)</div>
-                    </div>
-                    <div class="bg-slate-50 p-3 rounded border border-slate-200 text-center">
-                        <div class="text-2xl font-bold text-navy">34</div>
-                        <div class="text-xs text-slate-500 mt-1">Commercial Locations</div>
-                    </div>
-                    <div class="bg-slate-50 p-3 rounded border border-slate-200 text-center">
-                        <div class="text-xl font-bold text-slate-700">20 / 9 / 5</div>
-                        <div class="text-xs text-slate-500 mt-1">Retail / Factory / Office</div>
-                    </div>
-                    <div class="bg-slate-50 p-3 rounded border border-slate-200 text-center">
-                        <div class="text-2xl font-bold text-teal-700">2</div>
-                        <div class="text-xs text-slate-500 mt-1">CA Retail added in 2025</div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="bg-amber-50 border border-amber-200 p-4 rounded text-sm text-amber-900">
-                <span class="font-bold block mb-1">Limitation Statement:</span>
-                “Historical active-attack data provides contextual information only. It does not predict future events, determine risk at a particular workplace, establish SB 553 compliance, replace a workplace-specific hazard evaluation, or substitute for qualified legal, safety, security, emergency-management, behavioral-threat-assessment, or law-enforcement guidance.”
-            </div>
-            <p class="text-xs text-slate-400 mt-4 italic">Source: ALERRT Active Attack Data 2000–2025 California-only analysis supplied for illustrative demonstration purposes.</p>
-        </section>
-
-        <section class="print-break-inside-avoid">
-            <h2 class="text-xl font-bold text-navy mb-4">Evidence Register Snapshot</h2>
-            <div class="bg-white rounded-lg card-shadow overflow-hidden border border-slate-200 overflow-x-auto">
-                <table class="w-full text-sm text-left text-slate-600">
-                    <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
-                        <tr>
-                            <th class="px-4 py-3">ID</th>
-                            <th class="px-4 py-3">Program Element</th>
-                            <th class="px-4 py-3">Source / Record</th>
-                            <th class="px-4 py-3">Evidence Label</th>
-                            <th class="px-4 py-3">Owner</th>
-                        </tr>
-                    </thead>
-                    <tbody id="evidence-table-body" class="divide-y divide-slate-100">
-                <tr class="border-b border-slate-100">
-                    <td class="px-4 py-2 font-mono text-xs text-slate-500">EV-001</td>
-                    <td class="px-4 py-2 text-xs font-medium">Responsible Person(s)</td>
-                    <td class="px-4 py-2 text-xs tooltip relative cursor-help">
-                        <span class="border-b border-dotted border-slate-400">Written Program Draft</span>
-                        <span class="tooltip-text">Draft WVPP dated August 2026</span>
-                    </td>
-                    <td class="px-4 py-2 text-xs">
-                        <span class="px-1.5 py-0.5 rounded border text-[10px] bg-amber-100 text-amber-800 border-amber-200">Client-reported—verify</span>
-                    </td>
-                    <td class="px-4 py-2 text-xs text-slate-500">HR Director</td>
-                </tr>
-            
-                <tr class="border-b border-slate-100">
-                    <td class="px-4 py-2 font-mono text-xs text-slate-500">EV-002</td>
-                    <td class="px-4 py-2 text-xs font-medium">Training</td>
-                    <td class="px-4 py-2 text-xs tooltip relative cursor-help">
-                        <span class="border-b border-dotted border-slate-400">Attendance Record</span>
-                        <span class="tooltip-text">General Safety Orientation Attendance Sheet</span>
-                    </td>
-                    <td class="px-4 py-2 text-xs">
-                        <span class="px-1.5 py-0.5 rounded border text-[10px] bg-green-100 text-green-800 border-green-200">Verified fact</span>
-                    </td>
-                    <td class="px-4 py-2 text-xs text-slate-500">HR Training Coordinator</td>
-                </tr>
-            
-                <tr class="border-b border-slate-100">
-                    <td class="px-4 py-2 font-mono text-xs text-slate-500">EV-003</td>
-                    <td class="px-4 py-2 text-xs font-medium">Incident Log</td>
-                    <td class="px-4 py-2 text-xs tooltip relative cursor-help">
-                        <span class="border-b border-dotted border-slate-400">Record Template</span>
-                        <span class="tooltip-text">No log template provided</span>
-                    </td>
-                    <td class="px-4 py-2 text-xs">
-                        <span class="px-1.5 py-0.5 rounded border text-[10px] bg-red-100 text-red-800 border-red-200">Evidence gap</span>
-                    </td>
-                    <td class="px-4 py-2 text-xs text-slate-500">HR Director</td>
-                </tr>
-            
-                <tr class="border-b border-slate-100">
-                    <td class="px-4 py-2 font-mono text-xs text-slate-500">EV-004</td>
-                    <td class="px-4 py-2 text-xs font-medium">Hazard Review</td>
-                    <td class="px-4 py-2 text-xs tooltip relative cursor-help">
-                        <span class="border-b border-dotted border-slate-400">Site Walk-Through Checklist</span>
-                        <span class="tooltip-text">General safety checklist provided; WV-specific topics not identified</span>
-                    </td>
-                    <td class="px-4 py-2 text-xs">
-                        <span class="px-1.5 py-0.5 rounded border text-[10px] bg-blue-100 text-blue-800 border-blue-200">GCG operational observation</span>
-                    </td>
-                    <td class="px-4 py-2 text-xs text-slate-500">Warehouse Ops Mgr</td>
-                </tr>
-            
-                <tr class="border-b border-slate-100">
-                    <td class="px-4 py-2 font-mono text-xs text-slate-500">EV-005</td>
-                    <td class="px-4 py-2 text-xs font-medium">Reporting</td>
-                    <td class="px-4 py-2 text-xs tooltip relative cursor-help">
-                        <span class="border-b border-dotted border-slate-400">Employee Handbook</span>
-                        <span class="tooltip-text">Reporting and anti-retaliation language</span>
-                    </td>
-                    <td class="px-4 py-2 text-xs">
-                        <span class="px-1.5 py-0.5 rounded border text-[10px] bg-green-100 text-green-800 border-green-200">Verified fact</span>
-                    </td>
-                    <td class="px-4 py-2 text-xs text-slate-500">HR Director</td>
-                </tr>
-            </tbody>
-                </table>
-            </div>
-        </section>
-
-        <section class="print-break-inside-avoid">
-            <h2 class="text-xl font-bold text-navy mb-4">Priority Action Register</h2>
-            <div class="bg-white rounded-lg card-shadow overflow-hidden border border-slate-200 overflow-x-auto">
-                <table class="w-full text-sm text-left text-slate-600">
-                    <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
-                        <tr>
-                            <th class="px-4 py-3 w-16">Priority</th>
-                            <th class="px-4 py-3">Action</th>
-                            <th class="px-4 py-3">Site / Scope</th>
-                            <th class="px-4 py-3">Owner</th>
-                            <th class="px-4 py-3 w-24">Target</th>
-                        </tr>
-                    </thead>
-                    <tbody id="actions-table-body" class="divide-y divide-slate-100">
-                    <tr class="border-b border-slate-100">
-                        <td class="px-4 py-2">
-                            <span class="px-2 py-1 rounded border text-xs bg-red-50 text-red-700 border-red-200 font-bold">High</span>
-                        </td>
-                        <td class="px-4 py-2 text-sm text-slate-800">Confirm program administrator and backup responsible person.</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">All Sites</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">HR Director</td>
-                        <td class="px-4 py-2 text-xs text-slate-500">Oct 10, 2026</td>
-                    </tr>
-                
-                    <tr class="border-b border-slate-100">
-                        <td class="px-4 py-2">
-                            <span class="px-2 py-1 rounded border text-xs bg-red-50 text-red-700 border-red-200 font-bold">High</span>
-                        </td>
-                        <td class="px-4 py-2 text-sm text-slate-800">Create employee consultation / involvement record.</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">All Sites</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">HR &amp; Ops</td>
-                        <td class="px-4 py-2 text-xs text-slate-500">Oct 15, 2026</td>
-                    </tr>
-                
-                    <tr class="border-b border-slate-100">
-                        <td class="px-4 py-2">
-                            <span class="px-2 py-1 rounded border text-xs bg-red-50 text-red-700 border-red-200 font-bold">High</span>
-                        </td>
-                        <td class="px-4 py-2 text-sm text-slate-800">Establish WVPP-specific training record and refresher schedule.</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">All Sites</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">HR Training</td>
-                        <td class="px-4 py-2 text-xs text-slate-500">Oct 20, 2026</td>
-                    </tr>
-                
-                    <tr class="border-b border-slate-100">
-                        <td class="px-4 py-2">
-                            <span class="px-2 py-1 rounded border text-xs bg-red-50 text-red-700 border-red-200 font-bold">High</span>
-                        </td>
-                        <td class="px-4 py-2 text-sm text-slate-800">Establish controlled violent-incident-log process and review route.</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">All Sites</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">HR Director</td>
-                        <td class="px-4 py-2 text-xs text-slate-500">Oct 20, 2026</td>
-                    </tr>
-                
-                    <tr class="border-b border-slate-100">
-                        <td class="px-4 py-2">
-                            <span class="px-2 py-1 rounded border text-xs bg-red-50 text-red-700 border-red-200 font-bold">High</span>
-                        </td>
-                        <td class="px-4 py-2 text-sm text-slate-800">Confirm distribution-center emergency response and communication.</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">Distribution / Warehouse</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">Warehouse Ops</td>
-                        <td class="px-4 py-2 text-xs text-slate-500">Oct 25, 2026</td>
-                    </tr>
-                
-                    <tr class="border-b border-slate-100">
-                        <td class="px-4 py-2">
-                            <span class="px-2 py-1 rounded border text-xs bg-amber-50 text-amber-700 border-amber-200">Medium</span>
-                        </td>
-                        <td class="px-4 py-2 text-sm text-slate-800">Create workplace-violence-specific hazard-review documentation.</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">Distribution / Warehouse</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">Warehouse Ops</td>
-                        <td class="px-4 py-2 text-xs text-slate-500">Nov 10, 2026</td>
-                    </tr>
-                
-                    <tr class="border-b border-slate-100">
-                        <td class="px-4 py-2">
-                            <span class="px-2 py-1 rounded border text-xs bg-amber-50 text-amber-700 border-amber-200">Medium</span>
-                        </td>
-                        <td class="px-4 py-2 text-sm text-slate-800">Create annual review calendar and evidence register.</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">All Sites</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">HR Director</td>
-                        <td class="px-4 py-2 text-xs text-slate-500">Nov 15, 2026</td>
-                    </tr>
-                
-                    <tr class="border-b border-slate-100">
-                        <td class="px-4 py-2">
-                            <span class="px-2 py-1 rounded border text-xs bg-amber-50 text-amber-700 border-amber-200">Medium</span>
-                        </td>
-                        <td class="px-4 py-2 text-sm text-slate-800">Clarify post-incident response and specialist escalation process.</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">All Sites</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">HR Director</td>
-                        <td class="px-4 py-2 text-xs text-slate-500">Nov 30, 2026</td>
-                    </tr>
-                </tbody>
-                </table>
-                <div id="actions-empty-state" class="hidden p-6 text-center text-slate-500 text-sm">
-                    No actions match the current filters.
-                </div>
-            </div>
-        </section>
-
-        <section class="print-break-inside-avoid">
-            <h2 class="text-xl font-bold text-navy mb-6">Suggested Implementation Roadmap</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- 30 Days -->
-                <div class="bg-white p-5 rounded-lg border border-blue-200 card-shadow relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
-                    <h3 class="font-bold text-blue-800 mb-3">Days 1–30</h3>
-                    <ul class="text-sm text-slate-600 space-y-2 list-none">
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5"></div>Confirm responsible program owner and alternate.</li>
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5"></div>Organize current written materials and evidence.</li>
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5"></div>Clarify reporting routes.</li>
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5"></div>Create training and incident-log documentation plan.</li>
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5"></div>Address priority warehouse follow-up.</li>
-                    </ul>
-                </div>
-                <!-- 60 Days -->
-                <div class="bg-white p-5 rounded-lg border border-teal-200 card-shadow relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-1 h-full bg-teal-500"></div>
-                    <h3 class="font-bold text-teal-800 mb-3">Days 31–60</h3>
-                    <ul class="text-sm text-slate-600 space-y-2 list-none">
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-teal-400 mt-1.5"></div>Implement employee involvement/consultation record.</li>
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-teal-400 mt-1.5"></div>Conduct and document workplace-violence-specific hazard review process.</li>
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-teal-400 mt-1.5"></div>Finalize training records and refresher calendar.</li>
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-teal-400 mt-1.5"></div>Confirm emergency response documentation and appropriate specialist questions.</li>
-                    </ul>
-                </div>
-                <!-- 90 Days -->
-                <div class="bg-white p-5 rounded-lg border border-indigo-200 card-shadow relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
-                    <h3 class="font-bold text-indigo-800 mb-3">Days 61–90</h3>
-                    <ul class="text-sm text-slate-600 space-y-2 list-none">
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5"></div>Review action completion with leadership.</li>
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5"></div>Establish periodic review calendar.</li>
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5"></div>Maintain evidence register.</li>
-                        <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5"></div>Determine whether a broader implementation or multi-site support engagement is appropriate.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="bg-slate-900 text-white p-8 rounded-lg mt-12 print-break-inside-avoid">
-            <h2 class="text-xl font-bold mb-2">Potential Next Steps with GCG</h2>
-            <p class="text-slate-400 text-sm mb-6">Operational advisory support to bridge identified documentation gaps.</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                
-                <div class="bg-slate-800 border border-slate-700 p-5 rounded flex flex-col h-full">
-                    <h3 class="font-bold text-teal-300 mb-2">Program Implementation Sprint</h3>
-                    <p class="text-xs text-slate-300 mb-3 flex-grow">Purpose: Structure and finalize core documentation.</p>
-                    <div class="text-xs text-slate-400 mb-4 border-t border-slate-700 pt-3">
-                        <span class="block font-semibold text-slate-200">Deliverable:</span> Draft customized WVPP text, forms, and registers.
-                        <span class="block mt-1 italic opacity-75">Scope limitation: Management adoption and legal review required.</span>
-                    </div>
-                    <button class="no-print w-full bg-slate-700 hover:bg-slate-600 text-white text-xs py-2 rounded transition">Discuss with GCG</button>
-                </div>
-
-                <div class="bg-slate-800 border border-slate-700 p-5 rounded flex flex-col h-full">
-                    <h3 class="font-bold text-teal-300 mb-2">Manager &amp; Supervisor Briefing</h3>
-                    <p class="text-xs text-slate-300 mb-3 flex-grow">Purpose: Orient leaders on their operational roles under the program.</p>
-                    <div class="text-xs text-slate-400 mb-4 border-t border-slate-700 pt-3">
-                        <span class="block font-semibold text-slate-200">Deliverable:</span> 60-min structured briefing session.
-                        <span class="block mt-1 italic opacity-75">Scope limitation: Does not replace required employee training.</span>
-                    </div>
-                    <button class="no-print w-full bg-slate-700 hover:bg-slate-600 text-white text-xs py-2 rounded transition">Discuss with GCG</button>
-                </div>
-
-                <div class="bg-slate-800 border border-slate-700 p-5 rounded flex flex-col h-full">
-                    <h3 class="font-bold text-teal-300 mb-2">Evidence Register Build</h3>
-                    <p class="text-xs text-slate-300 mb-3 flex-grow">Purpose: Create a centralized tracking tool for compliance artifacts.</p>
-                    <div class="text-xs text-slate-400 mb-4 border-t border-slate-700 pt-3">
-                        <span class="block font-semibold text-slate-200">Deliverable:</span> Customized digital tracker for schedules and logs.
-                        <span class="block mt-1 italic opacity-75">Scope limitation: Tracking tool only; requires client data entry.</span>
-                    </div>
-                    <button class="no-print w-full bg-slate-700 hover:bg-slate-600 text-white text-xs py-2 rounded transition">Discuss with GCG</button>
-                </div>
-
-                <div class="bg-slate-800 border border-slate-700 p-5 rounded flex flex-col h-full">
-                    <h3 class="font-bold text-teal-300 mb-2">Quarterly Readiness Support</h3>
-                    <p class="text-xs text-slate-300 mb-3 flex-grow">Purpose: Ongoing touchpoints to maintain program momentum.</p>
-                    <div class="text-xs text-slate-400 mb-4 border-t border-slate-700 pt-3">
-                        <span class="block font-semibold text-slate-200">Deliverable:</span> Quarterly review calls and action plan updates.
-                        <span class="block mt-1 italic opacity-75">Scope limitation: Advisory only; not compliance monitoring.</span>
-                    </div>
-                    <button class="no-print w-full bg-slate-700 hover:bg-slate-600 text-white text-xs py-2 rounded transition">Discuss with GCG</button>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-slate-100 border-t border-slate-300 mt-12 py-8 px-4 text-center">
-        <div class="max-w-4xl mx-auto">
-            <h4 class="font-bold text-slate-700 mb-1">Gannon Compliance Group</h4>
-            <p class="text-sm text-slate-500 mb-4">Evidence-first operational readiness and documentation support.</p>
-            
-            <div class="inline-block bg-white border border-slate-200 rounded px-4 py-2 text-xs text-slate-600 mb-6 font-medium">
-                Illustrative Client Demonstration — Fictional Data Only | Prepared for discussion purposes | September 2026
-            </div>
-
-            <p class="text-xs text-slate-500 leading-relaxed max-w-3xl mx-auto border-t border-slate-200 pt-4">
-                <strong>Disclaimer:</strong> This illustrative dashboard uses fictional data. It is an operational readiness and documentation tool only—not legal advice, a Cal/OSHA inspection, safety certification, security assessment, workplace-specific hazard determination, behavioral threat assessment, emergency-response service, or a guarantee of compliance or outcome.
-            </p>
-            <p class="text-xs text-slate-500 leading-relaxed max-w-3xl mx-auto pt-2">
-                Gannon Compliance Group provides non-legal operational-readiness, documentation, workflow-design, training, and implementation-support services. This illustrative prototype is not legal advice, a legal opinion, legal-compliance certification, an AI-system audit, a cybersecurity assessment, a behavioral threat assessment, safety-engineering advice, an employment-decision system, or a guarantee of outcomes.
-            </p>
-        </div>
-    </footer>
-
-    <div id="modal-backdrop" class="fixed inset-0 bg-slate-900 bg-opacity-50 z-50 hidden flex items-center justify-center p-4 transition-opacity no-print" onclick="closeModal(event)">
-        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
-            <div class="px-6 py-4 border-b border-slate-200 flex justify-between items-center bg-slate-50 rounded-t-lg">
-                <h3 class="text-lg font-bold text-navy" id="modal-title">Element Detail</h3>
-                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
-            </div>
-            <div class="p-6 overflow-y-auto" id="modal-content">
-                <!-- JS will inject content here -->
-            </div>
-            <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 rounded-b-lg flex justify-end">
-                <button onclick="closeModal()" class="bg-navy hover:bg-slate-800 text-white px-4 py-2 rounded text-sm font-medium transition">Close Panel</button>
-            </div>
-        </div>
+<header class="top">
+  <div class="wrap">
+    <h1>California Workplace Violence Prevention Readiness</h1>
+    <p>An operational readiness review that maps each element of California Labor Code section 6401.9 (SB 553) to what a fictional employer can show, what it cannot, and who must review what.</p>
+    <div class="meta">
+      <span>Fictional employer: "Example Co."</span>
+      <span>Requirements checked as of: <strong>December 4, 2026</strong></span>
+      <span>Prototype: front-end only, in-memory, no data saved, no tracking</span>
     </div>
+  </div>
+</header>
 
-    <script>
-        // Data Definitions (Fictional)
-        const data = {
-            sites: [
-                { id: 'site1', name: 'Fresno Retail', status: 'Amber / Developing', priority: 1, owner: 'Store Manager', labelClass: 'bg-amber-100 text-amber-800 border-amber-200' },
-                { id: 'site2', name: 'Distribution / Warehouse', status: 'Red / Priority Follow-Up', priority: 3, owner: 'Warehouse Ops Mgr', labelClass: 'bg-red-100 text-red-800 border-red-200' },
-                { id: 'site3', name: 'Office / Service Center', status: 'Green / Baseline Evidenced', priority: 0, owner: 'Office Manager', labelClass: 'bg-green-100 text-green-800 border-green-200' }
-            ],
-            elements: [
-                { id: 1, element: 'Responsible Person(s)', requirement: 'Named person(s) responsible for implementing the written program', scope: 'All Sites', status: 'Partially Evidenced', label: 'Client-reported—verify', role: 'HR Director', observation: 'HR Director identified in draft program; alternate owner not documented.', actionPriority: 'High', nextAction: 'Confirm named administrator and backup; document responsibilities.', reviewDate: 'October 2026', reviewed: 'Draft Policy Doc', gap: 'Missing Alternate Owner', escalation: 'No' },
-                { id: 2, element: 'Employee Involvement', requirement: 'Employee participation in identifying, evaluating, and correcting workplace violence hazards', scope: 'All Sites', status: 'Not Evidenced', label: 'Evidence gap', role: 'HR Director & Ops', observation: 'No documented employee consultation record provided.', actionPriority: 'High', nextAction: 'Create employee consultation and feedback record.', reviewDate: 'October 2026', reviewed: 'None provided', gap: 'No consultation records', escalation: 'No' },
-                { id: 3, element: 'Reporting & Non-Retaliation', requirement: 'Reporting process and communication that employees will not be retaliated against for reporting', scope: 'All Sites', status: 'Partially Evidenced', label: 'GCG operational observation', role: 'HR Director', observation: 'Reporting route described in employee handbook; WVPP-specific communication and escalation documentation not located.', actionPriority: 'High', nextAction: 'Confirm reporting channels, escalation contact, and communication record.', reviewDate: 'October 2026', reviewed: 'Employee Handbook', gap: 'WVPP specific routes unclear', escalation: 'No' },
-                { id: 4, element: 'Emergency Response', requirement: 'Procedures for responding to actual or potential workplace violence emergencies', scope: 'Fresno Retail', status: 'Partially Evidenced', label: 'Client-reported—verify', role: 'Store Manager', observation: 'General emergency contacts posted; location-specific response procedure requires confirmation.', actionPriority: 'Medium', nextAction: 'Confirm documented procedures and escalation contact list.', reviewDate: 'November 2026', reviewed: 'Store poster', gap: 'Site-specific procedure missing', escalation: 'No' },
-                { id: 5, element: 'Emergency Response', requirement: 'Procedures for responding to actual or potential workplace violence emergencies', scope: 'Distribution / Warehouse', status: 'Not Evidenced', label: 'Evidence gap', role: 'Warehouse Ops Mgr', observation: 'No location-specific procedure or employee communication record provided.', actionPriority: 'High', nextAction: 'Develop and verify site-specific response and communication process with qualified review as needed.', reviewDate: 'October 2026', reviewed: 'None', gap: 'Complete procedure missing', escalation: 'Safety review suggested' },
-                { id: 6, element: 'Training', requirement: 'Initial and periodic workplace violence prevention training', scope: 'All Sites', status: 'Partially Evidenced', label: 'Client-reported—verify', role: 'HR Training Coordinator', observation: 'General safety orientation exists; WVPP-specific training completion record not provided.', actionPriority: 'High', nextAction: 'Organize training content, attendance records, and refresher schedule.', reviewDate: 'October 2026', reviewed: 'Safety orientation slides', gap: 'WVPP specific records', escalation: 'No' },
-                { id: 7, element: 'Violent Incident Log', requirement: 'Use and retention of workplace violence incident records where applicable', scope: 'All Sites', status: 'Not Evidenced', label: 'Evidence gap', role: 'HR Director', observation: 'No log template or completed record process identified.', actionPriority: 'High', nextAction: 'Establish a controlled incident-log process and review routing.', reviewDate: 'October 2026', reviewed: 'None', gap: 'Log process absent', escalation: 'No' },
-                { id: 8, element: 'Hazard ID & Correction', requirement: 'Procedures for identifying, evaluating, and correcting workplace violence hazards', scope: 'Distribution / Warehouse', status: 'Partially Evidenced', label: 'GCG operational observation', role: 'Warehouse Ops Mgr', observation: 'General safety walk-through process exists; workplace-violence-specific hazard documentation not located.', actionPriority: 'Medium', nextAction: 'Create workplace-violence hazard-review documentation process.', reviewDate: 'November 2026', reviewed: 'General safety checklist', gap: 'WV specific hazards not logged', escalation: 'No' },
-                { id: 9, element: 'Post-Incident Response', requirement: 'Post-incident response, investigation, correction, and review process', scope: 'All Sites', status: 'Not Assessed', label: 'Specialist review needed', role: 'HR Director & Counsel', observation: 'No process reviewed; legal, privacy, labor, safety, and investigative considerations may require qualified specialist input.', actionPriority: 'Medium', nextAction: 'Identify appropriate internal and external escalation process.', reviewDate: 'November 2026', reviewed: 'Not assessed', gap: 'Escalation paths undefined', escalation: 'Counsel required' },
-                { id: 10, element: 'Recordkeeping', requirement: 'Maintain program records and review program effectiveness and changing conditions', scope: 'All Sites', status: 'Partially Evidenced', label: 'Client-reported—verify', role: 'HR Director', observation: 'Annual policy review is referenced; no consolidated readiness/evidence register identified.', actionPriority: 'Medium', nextAction: 'Create evidence register, review calendar, and responsible owner.', reviewDate: 'November 2026', reviewed: 'Policy intro text', gap: 'Evidence tracking tool missing', escalation: 'No' }
-            ],
-            scores: [
-                { domain: 'Responsible Person(s)', score: 3 }, { domain: 'Employee Involvement', score: 1 },
-                { domain: 'Reporting & Non-Retaliation', score: 2 }, { domain: 'Emergency Response', score: 2 },
-                { domain: 'Hazard ID & Correction', score: 2 }, { domain: 'Training', score: 2 },
-                { domain: 'Incident Log Process', score: 1 }, { domain: 'Post-Incident Response', score: 1 },
-                { domain: 'Recordkeeping', score: 2 }, { domain: 'Review & Change Management', score: 2 }
-            ],
-            evidence: [
-                { id: 'EV-001', element: 'Responsible Person(s)', type: 'Written Program Draft', desc: 'Draft WVPP dated August 2026', label: 'Client-reported—verify', date: 'Sept 2026', followup: 'Yes', owner: 'HR Director' },
-                { id: 'EV-002', element: 'Training', type: 'Attendance Record', desc: 'General Safety Orientation Attendance Sheet', label: 'Verified fact', date: 'Sept 2026', followup: 'Yes', owner: 'HR Training Coordinator' },
-                { id: 'EV-003', element: 'Incident Log', type: 'Record Template', desc: 'No log template provided', label: 'Evidence gap', date: 'Sept 2026', followup: 'Yes', owner: 'HR Director' },
-                { id: 'EV-004', element: 'Hazard Review', type: 'Site Walk-Through Checklist', desc: 'General safety checklist provided; WV-specific topics not identified', label: 'GCG operational observation', date: 'Sept 2026', followup: 'Yes', owner: 'Warehouse Ops Mgr' },
-                { id: 'EV-005', element: 'Reporting', type: 'Employee Handbook', desc: 'Reporting and anti-retaliation language', label: 'Verified fact', date: 'Sept 2026', followup: 'Yes', owner: 'HR Director' }
-            ],
-            actions: [
-                { p: 'High', a: 'Confirm program administrator and backup responsible person.', s: 'All Sites', o: 'HR Director', t: 'Oct 10, 2026' },
-                { p: 'High', a: 'Create employee consultation / involvement record.', s: 'All Sites', o: 'HR & Ops', t: 'Oct 15, 2026' },
-                { p: 'High', a: 'Establish WVPP-specific training record and refresher schedule.', s: 'All Sites', o: 'HR Training', t: 'Oct 20, 2026' },
-                { p: 'High', a: 'Establish controlled violent-incident-log process and review route.', s: 'All Sites', o: 'HR Director', t: 'Oct 20, 2026' },
-                { p: 'High', a: 'Confirm distribution-center emergency response and communication.', s: 'Distribution / Warehouse', o: 'Warehouse Ops', t: 'Oct 25, 2026' },
-                { p: 'Medium', a: 'Create workplace-violence-specific hazard-review documentation.', s: 'Distribution / Warehouse', o: 'Warehouse Ops', t: 'Nov 10, 2026' },
-                { p: 'Medium', a: 'Create annual review calendar and evidence register.', s: 'All Sites', o: 'HR Director', t: 'Nov 15, 2026' },
-                { p: 'Medium', a: 'Clarify post-incident response and specialist escalation process.', s: 'All Sites', o: 'HR Director', t: 'Nov 30, 2026' }
-            ]
-        };
+<main id="main" class="wrap">
 
-        // State & Utilities
-        let filters = { site: 'All', status: 'All', priority: 'All', priorityOnly: false };
+<section class="card" aria-labelledby="h-asof">
+  <h2 id="h-asof">Requirements as of December 4, 2026</h2>
+  <p class="sub">Each line carries a status label. A label tells you how far to rely on the line. It does not tell you what your workplace must do. Re-verify against the primary source before any external use.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Item</th><th scope="col">Label</th><th scope="col">What it says</th><th scope="col">Primary source</th></tr></thead>
+    <tbody>
+      <tr><td>Written workplace violence prevention plan, log, training and records (Lab. Code 6401.9(b)–(g))</td><td><span class="tag vcr">Verified Current Requirement</span></td><td>Operative on and after July 1, 2024 (subdivision (i)). Applies to all employers, employees and places of employment, subject to the exemptions in (b)(2) and a Division order under (b)(3).</td><td>Lab. Code 6401.9; Stats. 2023, ch. 289 (SB 553)</td></tr>
+      <tr><td>Plan within the injury prevention program (Lab. Code 6401.7(a)(7))</td><td><span class="tag vcr">Verified Current Requirement</span></td><td>The injury prevention program must include a workplace violence prevention plan conforming to 6401.9. Section 6401.9(c)(1)(B) also lets the plan sit as a stand-alone section of the program or as a separate document.</td><td>Lab. Code 6401.7, as amended (SB 1525, eff. Jan. 1, 2025)</td></tr>
+      <tr><td>Enforcement</td><td><span class="tag vcr">Verified Current Requirement</span></td><td>Cal/OSHA enforces by citation and notice of civil penalty (6401.9(g)); appeal follows 6319.</td><td>Lab. Code 6401.9(g)</td></tr>
+      <tr><td>Standards deadline (6401.9(h))</td><td><span class="tag vcr">Verified Current Requirement</span></td><td>The Standards Board must adopt workplace violence plan standards by December 31, 2026. This is a deadline for the standard. It does not change subdivisions (b)–(g), which are already operative.</td><td>Lab. Code 6401.9(h)</td></tr>
+      <tr><td>Title 8 section 3343 (general industry standard)</td><td><span class="tag draft">Proposed/Draft</span></td><td>Discussion drafts posted April 23, July 22 and September 2026. Not adopted. No notice of proposed action, comment period or effective date was found as of late November 2026, and the statutory adoption deadline is December 31, 2026. Draft text is not treated as a requirement in this dashboard. See the watch list below.</td><td>Cal/OSHA advisory meetings page and Standards Board agendas (DIR), checked through Dec. 4, 2026</td></tr>
+      <tr><td>Cal/OSHA advisory meeting, October 27, 2026</td><td><span class="tag og">Official Guidance</span></td><td>In person only, 10:00 a.m.–4:00 p.m., 1515 Clay Street, Suite 1304, Oakland. Agenda is limited to the September 2026 draft and possible alternative language. The public may observe; the chair may limit discussion to committee members. General comments go to the monthly Standards Board public comment periods. Outcome unknown as of the date above.</td><td>DIR meeting invitation (Sept. 25, 2026) and agenda</td></tr>
+      <tr><td>DIR guidance pages (General Industry page, FAQ)</td><td><span class="tag og">Official Guidance</span></td><td>Dated 2024 (General Industry page March 19, 2024; FAQ August 6, 2024; landing page March 27, 2024) and not updated for the 2026 drafts. Use the advisory page for rulemaking status. The FAQ gives interpretations, not statute text.</td><td>dir.ca.gov/dosh/Workplace-Violence/</td></tr>
+      <tr><td>Cal/OSHA Model WVPP, general industry (Feb. 2024)</td><td><span class="tag og">Official Guidance</span></td><td>A fillable sample. Cal/OSHA states that use of the model does not ensure compliance and that employers are liable for violations regardless of use.</td><td>Cal/OSHA Publications Unit</td></tr>
+      <tr><td>Healthcare settings</td><td><span class="tag vcr">Verified Current Requirement</span></td><td>Covered settings follow Title 8 section 3342, a separate standard. Not addressed here.</td><td>8 CCR 3342; Lab. Code 6401.9(b)(2)(A)–(B)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note warn" style="margin-top:12px"><strong>Not claimed:</strong> any 2027 effective date for section 3343, any statement that a standard is "finalized," and any claim about penalty amounts or citation outcomes.</p>
+</section>
 
-        const getLabelStyle = (label) => {
-            if (label.includes('Verified')) return 'bg-green-100 text-green-800 border-green-200';
-            if (label.includes('Client-reported')) return 'bg-amber-100 text-amber-800 border-amber-200';
-            if (label.includes('gap')) return 'bg-red-100 text-red-800 border-red-200';
-            if (label.includes('observation')) return 'bg-blue-100 text-blue-800 border-blue-200';
-            if (label.includes('Specialist')) return 'bg-purple-100 text-purple-800 border-purple-200';
-            return 'bg-gray-100 text-gray-800 border-gray-200';
-        };
+<section class="card" aria-labelledby="h-cov">
+  <h2 id="h-cov">Who is covered? Exemption screen for counsel</h2>
+  <p class="sub">Section 6401.9(b)(1) applies the requirements to all employers, employees, places of employment and employer-provided housing. Subdivision (b)(2) lists exemptions. Answer for the fictional employer. Any "Yes" or "Unsure" routes the question to qualified legal counsel. This screen does not decide coverage.</p>
+  <div id="cov"></div>
+  <div id="covResult" class="note" role="status" aria-live="polite" style="margin-top:12px"></div>
+</section>
 
-        const getStatusStyle = (status) => {
-            if (status.includes('Partially')) return 'text-amber-600 font-medium';
-            if (status.includes('Not Evidenced')) return 'text-red-600 font-medium';
-            if (status === 'Not Assessed') return 'text-gray-500 font-medium';
-            return 'text-green-600 font-medium';
-        };
-        
-        const getPriorityStyle = (p) => {
-            if(p === 'High') return 'bg-red-50 text-red-700 border-red-200 font-bold';
-            if(p === 'Medium') return 'bg-amber-50 text-amber-700 border-amber-200';
-            return 'bg-slate-50 text-slate-700 border-slate-200';
-        };
+<section class="card" aria-labelledby="h-rev">
+  <h2 id="h-rev">SB 553 Operational Readiness Review</h2>
+  <p class="sub">Twenty-one line items, each tied to a subdivision of 6401.9 or 6401.7. Status describes the evidence available in this fictional record. It is not a compliance finding.</p>
+  <div class="controls noprint">
+    <label>View
+      <select id="fView">
+        <option value="1">Generic one-site view</option>
+        <option value="3">Three-site illustrative view</option>
+      </select>
+    </label>
+    <label>Status
+      <select id="fStatus">
+        <option value="">All</option><option value="E">Evidenced</option><option value="P">Partially Evidenced</option><option value="N">Not Evidenced</option>
+      </select>
+    </label>
+    <label>Area
+      <select id="fGroup"><option value="">All</option></select>
+    </label>
+    <button type="button" id="btnReset" class="ghost">Reset filters</button>
+    <button type="button" id="btnPrint" class="ghost">Print</button>
+  </div>
+  <div class="grid g4" id="tiles" aria-label="Summary counts"></div>
+  <p id="siteNote" class="sub" style="margin-top:10px"></p>
+  <div id="areaBars" style="margin:14px 0 18px"></div>
+  <div id="list" aria-live="polite"></div>
+  <p class="note" style="margin-top:12px">“This scorecard is an operational readiness aid based on the illustrative records in scope. It is not a legal conclusion, Cal/OSHA inspection, certification, workplace-specific hazard assessment, or compliance determination.”</p>
+</section>
 
-        function renderSites() {
-            const container = document.getElementById('sites-container');
-            container.innerHTML = data.sites.map(site => `
-                <div class="site-card bg-white p-4 rounded-lg card-shadow border border-slate-200 cursor-pointer transition-all ${filters.site === site.name ? 'active' : 'hover:border-blue-300'}" 
-                     onclick="setSiteFilter('${site.name}')">
-                    <h3 class="font-bold text-slate-800 mb-2">${site.name}</h3>
-                    <div class="flex flex-col gap-2">
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="text-slate-500">Status:</span>
-                            <span class="px-2 py-0.5 rounded border ${site.labelClass} font-medium">${site.status}</span>
-                        </div>
-                        <div class="flex justify-between items-center text-xs">
-                            <span class="text-slate-500">Priority Actions:</span>
-                            <span class="font-bold ${site.priority > 0 ? 'text-red-600' : 'text-slate-600'}">${site.priority}</span>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
+<section class="card" aria-labelledby="h-types">
+  <h2 id="h-types">Four violence types: are they in the hazard review?</h2>
+  <p class="sub">The plan must address hazards for each type defined in 6401.9(a)(6)(B)(iii). The inspection factors in the Cal/OSHA model plan are examples only. This table shows whether the fictional record shows each type being considered.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Type</th><th scope="col">Definition (paraphrased)</th><th scope="col">Considered in hazard evaluation?</th></tr></thead>
+    <tbody id="typesBody"></tbody>
+  </table></div>
+</section>
 
-        function renderElements() {
-            const tbody = document.getElementById('elements-table-body');
-            const empty = document.getElementById('elements-empty-state');
-            
-            const filtered = data.elements.filter(el => {
-                const siteMatch = filters.site === 'All' || el.scope === 'All Sites' || el.scope === filters.site;
-                const statusMatch = filters.status === 'All' || el.status === filters.status;
-                const priMatch = filters.priority === 'All' || el.actionPriority === filters.priority;
-                const priOnlyMatch = !filters.priorityOnly || el.actionPriority === 'High';
-                return siteMatch && statusMatch && priMatch && priOnlyMatch;
-            });
+<section class="card" aria-labelledby="h-log">
+  <h2 id="h-log">Violent incident log: field check</h2>
+  <p class="sub">Section 6401.9(d)(2) lists the information the log must include. Tick the boxes to see how a sample, fictional log entry measures up. Nothing is saved.</p>
+  <div id="logChecks"></div>
+  <p id="logCount" class="note" role="status" aria-live="polite" style="margin-top:10px"></p>
+  <p class="sub" style="margin-top:10px">Reviewer note: (d)(1)(B) requires omitting personal identifying information about the people involved, while (d)(2)(I) requires the log to identify who completed it (name, job title, date). Confirm how your log separates the two. The Cal/OSHA model log includes a "completed by" block.</p>
+  <p class="sub">Multi-employer worksites: under (d)(1)(C) the employer whose employees experienced the incident records it and also gives a copy of the log to the controlling employer. Related portfolio prototype: <a href="multi-employer-property-zone-coordination-record.html">Multi-Employer Property Zone and Coordination Record</a>.</p>
+</section>
 
-            if (filtered.length === 0) {
-                tbody.innerHTML = '';
-                empty.classList.remove('hidden');
-            } else {
-                empty.classList.add('hidden');
-                tbody.innerHTML = filtered.map(el => `
-                    <tr class="interactive-row border-b border-slate-100 last:border-0" onclick="openModal(${el.id})">
-                        <td class="px-4 py-3 font-medium text-slate-900">${el.element}</td>
-                        <td class="px-4 py-3 text-xs">${el.scope}</td>
-                        <td class="px-4 py-3 text-xs ${getStatusStyle(el.status)}">${el.status}</td>
-                        <td class="px-4 py-3 text-xs">
-                            <span class="inline-block px-2 py-1 rounded border ${getLabelStyle(el.label)}">${el.label}</span>
-                        </td>
-                        <td class="px-4 py-3 text-xs font-semibold ${el.actionPriority === 'High' ? 'text-red-600' : 'text-slate-600'}">${el.actionPriority}</td>
-                    </tr>
-                `).join('');
-            }
-        }
+<section class="card" aria-labelledby="h-train">
+  <h2 id="h-train">Training content: checklist</h2>
+  <p class="sub">Section 6401.9(e)(2) requires initial training when the plan is first established and annually, covering six topics. Training material must fit the educational level, literacy and language of employees ((e)(1)). Additional training is due when a new or previously unrecognized hazard is identified or the plan changes ((e)(3)).</p>
+  <div id="trainChecks"></div>
+  <p id="trainCount" class="note" role="status" aria-live="polite" style="margin-top:10px"></p>
+</section>
 
-        function renderScorecard() {
-            const container = document.getElementById('scorecard-container');
-            container.innerHTML = data.scores.map(s => {
-                const width = (s.score / 5) * 100;
-                let colorClass = 'bg-blue-500';
-                if(s.score <= 1) colorClass = 'bg-red-500';
-                else if (s.score === 2) colorClass = 'bg-amber-500';
-                else if (s.score >= 4) colorClass = 'bg-green-500';
+<section class="card" aria-labelledby="h-ret">
+  <h2 id="h-ret">Records and retention</h2>
+  <p class="sub">Minimum periods stated in 6401.9(f). Longer periods may apply under other laws; ask counsel.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Record</th><th scope="col">Minimum retention</th><th scope="col">Notes</th><th scope="col">Cite</th></tr></thead>
+    <tbody>
+      <tr><td>Hazard identification, evaluation and correction</td><td>5 years</td><td>Create and maintain.</td><td>(f)(1)</td></tr>
+      <tr><td>Training records</td><td>1 year</td><td>Training dates; contents or summary; names and qualifications of trainers; names and job titles of attendees.</td><td>(f)(2)</td></tr>
+      <tr><td>Violent incident logs</td><td>5 years</td><td>No personal identifying information about those involved.</td><td>(f)(3), (d)(1)(B)</td></tr>
+      <tr><td>Incident investigation records</td><td>5 years</td><td>Must not contain "medical information" as defined in Civil Code 56.05(j).</td><td>(f)(4)</td></tr>
+      <tr><td>Access: Cal/OSHA</td><td>On request</td><td>All records required by (f), for examination and copying.</td><td>(f)(5)</td></tr>
+      <tr><td>Access: employees and representatives</td><td>Within 15 calendar days, no cost</td><td>Applies to hazard records, training records and logs.</td><td>(f)(6)</td></tr>
+    </tbody>
+  </table></div>
+</section>
 
-                return `
-                <div class="mb-2">
-                    <div class="flex justify-between text-xs mb-1">
-                        <span class="font-medium text-slate-700">${s.domain}</span>
-                        <span class="text-slate-500">Score: ${s.score}/5</span>
-                    </div>
-                    <div class="w-full bg-slate-100 rounded-full h-2.5">
-                        <div class="${colorClass} h-2.5 rounded-full" style="width: ${width}%"></div>
-                    </div>
-                </div>
-            `}).join('');
-        }
+<section class="card" aria-labelledby="h-watch">
+  <h2 id="h-watch">Draft §3343 watch list</h2>
+  <p><span class="tag draft">Proposed/Draft</span> <span class="tag">Not scored</span></p>
+  <p class="sub">The September 2026 discussion draft (marked against the July 22 draft) differs from Labor Code 6401.9 in the ways below. None of this is a requirement. The draft has no effective date and no penalty provisions, and its text may change after the October 27 meeting. These rows are kept out of the 21 statute line items and the counts above.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Topic</th><th scope="col">Draft §3343 (Sept. 2026)</th><th scope="col">Labor Code 6401.9 today</th></tr></thead>
+    <tbody>
+      <tr><td>Scope</td><td>Adds employer-provided transportation under the employer's control.</td><td>Not mentioned.</td></tr>
+      <tr><td>Small-place exemption (Exception 6)</td><td>Fewer than 10 employees at the place at all times during the preceding 365 days, not accessible to the public, and in compliance with section 3203. Would not apply to security services, janitorial services or domestic workers.</td><td>(b)(2)(F): fewer than 10 employees at any given time, not accessible to the public, in compliance with 3203. No carve-outs.</td></tr>
+      <tr><td>Definitions</td><td>Adds lists of engineering controls (including lighting, sight aids and removal of sight barriers), work practice controls and workplace violence hazard factors (including blocked visibility and blind spots, uncontrolled public access, inadequate staffing and inadequate security staffing).</td><td>Short definitions only.</td></tr>
+      <tr><td>Reports</td><td>Accept, evaluate and respond to reports, including anonymous reports. For Type 3 violence, reports go to a designated person other than the direct supervisor when the supervisor is involved or has not responded as required. Protects authorized employee representatives from retaliation.</td><td>No anonymous-report requirement (DIR FAQ Q10).</td></tr>
+      <tr><td>Hazard inspections</td><td>Also when changes to the place of employment or job duties create new hazards.</td><td>At plan start, after each incident, and when a new or previously unrecognized hazard is identified.</td></tr>
+      <tr><td>Controls and self-defense</td><td>Implement engineering and work practice controls "to the extent feasible." No retaliation for a lawful act of self-defense or defense of others; policies to avoid physical confrontation may still be enforced.</td><td>Not stated.</td></tr>
+      <tr><td>Post-incident</td><td>Immediate medical care or first aid, identifying people involved, offering trauma counseling, a debrief, evaluating hazards and whether corrective measures worked, and asking employees about conditions and factors that contributed.</td><td>"Procedures for postincident response and investigation."</td></tr>
+      <tr><td>Training</td><td>Training not given in person must provide for interactive questions answered within one business day. Training also covers how to obtain (f)(4) records.</td><td>Live interactive questions and answers with a knowledgeable person.</td></tr>
+      <tr><td>Records and access</td><td>Five-year records of reports (including anonymous ones) and employer evaluations and corrective actions. Records go to employees and designated representatives within 15 calendar days at no cost; the employer may redact personal identifying information except in training records. Personal identifying information goes to Cal/OSHA on request.</td><td>(f)(1)–(6); no report-record category.</td></tr>
+      <tr><td>Not in the draft</td><td>Effective date, penalties, enforcement provisions. July 2026 removed a stalking hazard factor and an exception for social-media messages the employer could not reasonably know about.</td><td>Enforcement by citation under (g).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note warn" style="margin-top:12px">Meeting topics for October 27, 2026: scope (employer-provided transportation); definitions of designated representative, threat of violence and work practice controls; plan procedures for communication, post-incident response and plan review; log information; training on records access; recordkeeping; other topics. Re-check the DIR advisory page after the meeting and compare any new draft before updating this panel.</p>
+</section>
 
-        function renderEvidence() {
-            document.getElementById('evidence-table-body').innerHTML = data.evidence.map(e => `
-                <tr class="border-b border-slate-100">
-                    <td class="px-4 py-2 font-mono text-xs text-slate-500">${e.id}</td>
-                    <td class="px-4 py-2 text-xs font-medium">${e.element}</td>
-                    <td class="px-4 py-2 text-xs tooltip relative cursor-help">
-                        <span class="border-b border-dotted border-slate-400">${e.type}</span>
-                        <span class="tooltip-text">${e.desc}</span>
-                    </td>
-                    <td class="px-4 py-2 text-xs">
-                        <span class="px-1.5 py-0.5 rounded border text-[10px] ${getLabelStyle(e.label)}">${e.label}</span>
-                    </td>
-                    <td class="px-4 py-2 text-xs text-slate-500">${e.owner}</td>
-                </tr>
-            `).join('');
-        }
+<section class="card" aria-labelledby="h-terms">
+  <h2 id="h-terms">Terms are not interchangeable</h2>
+  <p class="sub">Agencies and researchers define these terms differently, and the firearm and location criteria differ. Counts under one definition cannot be compared with counts under another.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Term</th><th scope="col">Source and wording</th><th scope="col">Weapon / place</th><th scope="col">Label</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Active shooter</th><td>FBI (U.S. DOJ): "one or more individuals actively engaged in killing or attempting to kill people in a populated area." Firearms are implicit in the definition (FBI, 2021).</td><td>Firearm / populated area</td><td><span class="tag og">Official definition (FBI)</span></td></tr>
+      <tr><th scope="row">Mass attack</th><td>U.S. Secret Service NTAC study definition: attacks in public or semi-public places in which three or more people, not counting the attacker, were harmed (NTAC, 2023).</td><td>Any weapon / public or semi-public</td><td><span class="tag og">Official Guidance (study definition)</span></td></tr>
+      <tr><th scope="row">Active shooter (California POST)</th><td>California POST, Basic Course Learning Domain 44, Version 1.0 (published April 2026): an active shooter incident is when a person or persons are actively engaged in a life-threatening assault that could result in multiple deaths or serious bodily injury, characterized by "the use of firearms or other lethal weapons with the intent to cause mass casualties."</td><td>Firearms or other lethal weapons</td><td><span class="tag og">Official Guidance (California training)</span></td></tr>
+      <tr><th scope="row">Active assailant (CISA)</th><td>CISA Active Assailant Emergency Action Plan template (Feb. 2025): "One or more individuals actively engaged in killing or attempting to kill people in a populated area."</td><td>No weapon named / populated area</td><td><span class="tag og">Official Guidance (CISA)</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub" style="margin-top:10px">Sandel and Martaindale (2022, <em>Journal of Mass Violence Research</em>, 1(2), 4–16) conclude that no single definition fits every purpose and that the question should drive the choice of definition and dataset. None of these terms is "workplace violence" as defined in Labor Code 6401.9(a)(6).</p>
+</section>
 
-        function renderActions() {
-            const tbody = document.getElementById('actions-table-body');
-            const empty = document.getElementById('actions-empty-state');
-            
-            const filtered = data.actions.filter(a => {
-                const siteMatch = filters.site === 'All' || a.s === 'All Sites' || a.s === filters.site;
-                const priMatch = filters.priority === 'All' || a.p === filters.priority;
-                const priOnlyMatch = !filters.priorityOnly || a.p === 'High';
-                return siteMatch && priMatch && priOnlyMatch;
-            });
+<section class="card" aria-labelledby="h-refs">
+  <h2 id="h-refs">Official guidance references (context only)</h2>
+  <p class="sub">These are program-design references. None is a California requirement, and none is California-specific data unless stated. Gary M. Gannon does not provide behavioral threat assessment; programs for concerning behavior are referred to qualified threat-assessment professionals.</p>
+  <ul>
+    <li><strong>NTAC (2026).</strong> National Threat Assessment Center. (2026). <em>Preventing Targeted Workplace Violence: A U.S. Secret Service Guide to Behavioral Threat Assessment and Management.</em> U.S. Secret Service, Department of Homeland Security. Its 50-incident workplace study found attackers were "known or knowable" to the workplace and notes California SB 553 as one state mandate that workplace policies can build on.</li>
+    <li><strong>NTAC (2023).</strong> National Threat Assessment Center. (2023). <em>Mass Attacks in Public Spaces: 2016 - 2020.</em> U.S. Secret Service, Department of Homeland Security. 173 attacks; businesses were the most common location type (88 attacks, 51%).</li>
+    <li><strong>Cal/OSHA DIR FAQ (August 2024).</strong> Interpretations of SB 553; see the notes on line items 4 and 14. Interpretations are not statute text.</li>
+  </ul>
+  <p class="sub">Reports are in the public domain. The Secret Service star insignia is not used here, and no endorsement or review by NTAC, the Secret Service, the FBI or Cal/OSHA is implied.</p>
+</section>
 
-            if (filtered.length === 0) {
-                tbody.innerHTML = '';
-                empty.classList.remove('hidden');
-            } else {
-                empty.classList.add('hidden');
-                tbody.innerHTML = filtered.map(a => `
-                    <tr class="border-b border-slate-100">
-                        <td class="px-4 py-2">
-                            <span class="px-2 py-1 rounded border text-xs ${getPriorityStyle(a.p)}">${a.p}</span>
-                        </td>
-                        <td class="px-4 py-2 text-sm text-slate-800">${a.a}</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">${a.s}</td>
-                        <td class="px-4 py-2 text-xs text-slate-600">${a.o}</td>
-                        <td class="px-4 py-2 text-xs text-slate-500">${a.t}</td>
-                    </tr>
-                `).join('');
-            }
-        }
+<section class="card" aria-labelledby="h-act">
+  <h2 id="h-act">Priority actions and 30/60/90 roadmap</h2>
+  <p class="sub">Generated from the statuses above for the selected view. Priority reflects evidence gaps in the fictional record, not legal risk.</p>
+  <div class="cols" id="roadmap"></div>
+</section>
 
-        function updateAllViews() {
-            renderSites();
-            renderElements();
-            renderActions();
-            
-            // Sync form elements with state
-            document.getElementById('filter-site').value = filters.site;
-            document.getElementById('filter-status').value = filters.status;
-            document.getElementById('filter-priority').value = filters.priority;
-            document.getElementById('filter-priority-only').checked = filters.priorityOnly;
-        }
+<section class="card" aria-labelledby="h-ev">
+  <h2 id="h-ev">Evidence register snapshot (fictional)</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">ID</th><th scope="col">Item</th><th scope="col">Label</th></tr></thead>
+    <tbody>
+      <tr><td>EV-001</td><td>Written plan document is stated to be available at the HR office.</td><td><span class="tag">Client-reported — verify</span></td></tr>
+      <tr><td>EV-002</td><td>Training sign-in sheets exist for one session. No contents summary or trainer qualifications on file.</td><td><span class="tag ver">Evidence gap</span></td></tr>
+      <tr><td>EV-003</td><td>Sample log entries include a person's name in the description field.</td><td><span class="tag og">Operational observation</span></td></tr>
+      <tr><td>EV-004</td><td>Section 6401.9(b)–(g) operative July 1, 2024, per the statute's subdivision (i).</td><td><span class="tag vcr">Verified fact</span></td></tr>
+      <tr><td>EV-005</td><td>No coordination record with the landlord or other on-site employers located.</td><td><span class="tag ver">Evidence gap</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
 
-        function setSiteFilter(siteName) {
-            filters.site = filters.site === siteName ? 'All' : siteName; // Toggle logic
-            updateAllViews();
-        }
+<section class="card" aria-labelledby="h-ctx">
+  <h2 id="h-ctx">Historical California context: FBI active shooter incidents, 2000–2019</h2>
+  <p><span class="tag og">Official report (FBI, 2021)</span> <span class="tag">Context only</span></p>
+  <p class="sub">One federal report with a firearm-based definition. It does not measure workplace violence under Labor Code 6401.9.</p>
+  <h3>FBI Active Shooter Incidents 20-Year Review, 2000–2019 (May 2021)</h3>
+  <ul>
+    <li>333 incidents in 43 states and the District of Columbia. California 42, the most of any state (Florida 27, Texas 25, Pennsylvania 21).</li>
+    <li>By FBI location category: businesses open to pedestrian traffic 96, open spaces 50, pre-K–12 schools 44. "Business open to pedestrian traffic" is an FBI category for commerce locations such as retail, bars, restaurants and offices. It is not a count of workplaces.</li>
+    <li>This review is period-bound. FBI has since published later annual reports, including one for 2025 data released July 30, 2026, which is not used here. The FBI definition is firearm-based: "one or more individuals actively engaged in killing or attempting to kill people in a populated area."</li>
+  </ul>
+  <p class="note warn"><strong>Limitation statement:</strong> “Historical active-attack and active-shooter data provides contextual information only. It does not predict future events, determine risk at a particular workplace, establish SB 553 compliance, replace a workplace-specific hazard evaluation, or substitute for qualified legal, safety, security, emergency-management, behavioral-threat-assessment, or law-enforcement guidance. These counts do not measure workplace violence under Labor Code 6401.9 and say nothing about any particular workplace.”</p>
+  <p class="sub">Source: Federal Bureau of Investigation, U.S. Department of Justice. <em>Active Shooter Incidents 20-Year Review, 2000-2019</em> (May 2021).</p>
+</section>
 
-        // Setup Event Listeners
-        document.getElementById('filter-site').addEventListener('change', (e) => { filters.site = e.target.value; updateAllViews(); });
-        document.getElementById('filter-status').addEventListener('change', (e) => { filters.status = e.target.value; updateAllViews(); });
-        document.getElementById('filter-priority').addEventListener('change', (e) => { filters.priority = e.target.value; updateAllViews(); });
-        document.getElementById('filter-priority-only').addEventListener('change', (e) => { filters.priorityOnly = e.target.checked; updateAllViews(); });
-        
-        document.getElementById('btn-reset-filters').addEventListener('click', () => {
-            filters = { site: 'All', status: 'All', priority: 'All', priorityOnly: false };
-            updateAllViews();
-        });
+<section class="card" aria-labelledby="h-next">
+  <h2 id="h-next">Potential next steps with Gary M. Gannon</h2>
+  <p class="sub">Illustrative service concepts. None is a compliance service. Scope, price and availability are set only in a written engagement.</p>
+  <div class="grid g2">
+    <div class="cta"><h3>Written plan drafting support</h3><p>Turn the client's own facts into a draft plan structure for management adoption.</p><p class="lim">Scope limitation: draft for management and counsel review; no legal review.</p></div>
+    <div class="cta"><h3>Manager and supervisor briefing</h3><p>Brief leaders on their roles under the client's plan.</p><p class="lim">Scope limitation: does not replace the employee training the statute requires.</p></div>
+    <div class="cta"><h3>Evidence register build</h3><p>Set up a tracker for plan, training, log and hazard records.</p><p class="lim">Scope limitation: tracking tool only; the client enters and owns the data.</p></div>
+    <div class="cta"><h3>Annual plan review support</h3><p>Prepare the annual review package and track changes in requirements.</p><p class="lim">Scope limitation: advisory only; not compliance monitoring, certification or legal advice.</p></div>
+  </div>
+</section>
 
-        function openModal(id) {
-            const el = data.elements.find(e => e.id === id);
-            if(!el) return;
+</main>
 
-            document.getElementById('modal-title').innerText = el.element;
-            
-            const content = `
-                <div class="space-y-4">
-                    <div class="bg-slate-50 p-3 rounded border border-slate-200">
-                        <div class="text-xs font-bold text-slate-500 uppercase mb-1">Requirement / Topic</div>
-                        <div class="text-sm text-navy">${el.requirement}</div>
-                    </div>
-                    
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <div class="text-xs font-bold text-slate-500 uppercase mb-1">Site / Scope</div>
-                            <div class="text-sm">${el.scope}</div>
-                        </div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-500 uppercase mb-1">Evidence Label</div>
-                            <span class="inline-block px-2 py-1 rounded border text-xs ${getLabelStyle(el.label)}">${el.label}</span>
-                        </div>
-                    </div>
+<footer>
+  <div class="wrap">
+    <p class="strong">Gary M. Gannon · Gannon Compliance Group (launching)</p>
+    <p>Evidence-first operational readiness and documentation support.</p>
+    <p><span class="tag">Illustrative demonstration · fictional data only · version 2026-12-04</span></p>
+    <p><strong>Disclaimer:</strong> This illustrative dashboard uses fictional data. It is an operational readiness and documentation aid only. It is not legal advice, a legal opinion, a Cal/OSHA inspection, a compliance certification, a workplace-specific hazard determination, a safety-engineering or security assessment, a behavioral threat assessment, an emergency-response service, a technical AI audit, or a guarantee of compliance or outcome. Human review by qualified professionals is required before any use.</p>
+    <p>Gary M. Gannon provides non-legal operational-readiness, documentation, workflow-design and implementation-support services. Statute citations were checked against the text of Labor Code 6401.9 and 6401.7 on the date shown; re-verify before relying on them.</p>
+    <p class="strong">Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126).</p>
+  </div>
+</footer>
 
-                    <div class="bg-amber-50 p-3 rounded border border-amber-200">
-                        <div class="text-xs font-bold text-amber-800 uppercase mb-1">Current Observation</div>
-                        <div class="text-sm text-amber-900">${el.observation}</div>
-                    </div>
+<script>
+(function(){
+"use strict";
+var ST={E:"Evidenced",P:"Partially Evidenced",N:"Not Evidenced"};
+var ICON={E:"✔ ",P:"◐ ",N:"✖ "};
+var GROUPS=["Plan content","Hazards and response","Violent incident log","Training","Records","Review and alignment"];
+// s = status for [Generic site / Site 1, Site 2, Site 3] (fictional)
+var EL=[
+{id:1,g:0,c:"6401.9(c)(2)(A)",t:"Responsible persons named",s:"EEE",
+ req:"Names or job titles of the people responsible for the plan; roles described if more than one.",
+ obs:"Plan names a safety coordinator and an HR lead with roles described (fictional).",
+ nx:"Confirm titles stay current after staffing changes.",role:"Plan owner",rev:""},
+{id:2,g:0,c:"6401.9(c)(2)(B)",t:"Employee involvement",s:"PPN",
+ req:"Procedures to involve employees and authorized representatives in identifying, evaluating and correcting hazards, designing and implementing training, and reporting and investigating incidents.",
+ obs:"Quarterly safety meeting exists; no record that employees took part in hazard review or training design.",
+ nx:"Add a participation record for each of the three activities.",role:"Safety coordinator",rev:""},
+{id:3,g:0,c:"6401.9(c)(2)(C), (d)(1)(C)",t:"Coordination with other employers",s:"NPN",
+ req:"Methods to coordinate with other employers at the worksite so their employees are trained and incidents involving any employee are reported, investigated and recorded. At multi-employer sites, a copy of the log goes to the controlling employer.",
+ obs:"Multi-tenant location. No coordination record located (EV-005).",
+ nx:"Document who the other employers are, who controls the site, and how logs and training are shared.",role:"Plan owner",rev:"Counsel: allocation of roles between employers is a legal question."},
+{id:4,g:0,c:"6401.9(c)(2)(D)",t:"Accepting reports; no retaliation",s:"EPE",
+ req:"Procedures to accept and respond to reports of workplace violence and to prohibit retaliation against an employee who reports. DIR FAQ (Official Guidance, Aug. 2024): an anonymous reporting system is not required by the statute. The draft §3343 would add anonymous reports (see watch list).",
+ obs:"Written reporting channel and non-retaliation statement in the handbook (fictional).",
+ nx:"Test the channel and keep a response log.",role:"HR lead",rev:""},
+{id:5,g:0,c:"6401.9(c)(2)(E)",t:"Compliance by supervisors and employees",s:"PPP",
+ req:"Procedures to ensure supervisory and nonsupervisory employees comply with the plan, consistent with 8 CCR 3203(a)(2).",
+ obs:"Discipline policy exists but does not mention the plan.",
+ nx:"Link the plan to existing discipline and recognition practices.",role:"HR lead",rev:"Counsel: discipline wording."},
+{id:6,g:0,c:"6401.9(c)(2)(F)",t:"Communication with employees",s:"EEP",
+ req:"How an employee reports an incident, threat or concern to the employer or law enforcement without fear of reprisal, and how concerns are investigated and results and corrective actions shared.",
+ obs:"Reporting instructions posted. No record of feeding investigation results back to employees at Site 3.",
+ nx:"Add a standard close-out notice after each investigation.",role:"Safety coordinator",rev:""},
+{id:7,g:1,c:"6401.9(c)(2)(G)",t:"Emergency response procedures",s:"PNP",
+ req:"Means to alert employees of the presence, location and nature of an emergency; evacuation or sheltering appropriate for the worksite; how to get help from assigned staff, security and law enforcement.",
+ obs:"Evacuation map posted. No sheltering instructions or alert method described.",
+ nx:"Describe the alert method, sheltering options and help contacts for each work area.",role:"Safety coordinator",rev:"Qualified emergency-management or security professional for site-specific design."},
+{id:8,g:3,c:"6401.9(c)(2)(H)",t:"Procedures to develop and provide training",s:"PPN",
+ req:"Procedures to develop and deliver the training required by subdivision (e).",
+ obs:"Annual slide deck exists. No documented process for who builds, updates and delivers it.",
+ nx:"Write a short training procedure with owner, cadence and update triggers.",role:"HR lead",rev:""},
+{id:9,g:1,c:"6401.9(c)(2)(I)",t:"Hazard identification and inspections",s:"PNP",
+ req:"Procedures to identify and evaluate hazards, including periodic inspections and employee reports. Inspect when the plan is first established, after each incident, and when a new or previously unrecognized hazard is identified.",
+ obs:"One walkthrough on file at plan start. None after the last reported incident.",
+ nx:"Set an inspection schedule and add post-incident and new-hazard triggers.",role:"Safety coordinator",rev:"Qualified professional for site-specific hazard evaluation."},
+{id:10,g:1,c:"6401.9(c)(2)(J)",t:"Hazard correction",s:"NNP",
+ req:"Procedures to correct identified hazards in a timely manner, consistent with 8 CCR 3203(a)(6).",
+ obs:"No correction log located for hazards noted in the walkthrough.",
+ nx:"Start a correction log with date found, action, owner and date closed.",role:"Safety coordinator",rev:"Safety professional for engineering controls."},
+{id:11,g:1,c:"6401.9(c)(2)(K)",t:"Post-incident response and investigation",s:"EPE",
+ req:"Procedures for post-incident response and investigation.",
+ obs:"Investigation template in use for two incidents (fictional).",
+ nx:"Confirm templates exclude medical information (see records).",role:"HR lead",rev:"Counsel: investigation practices."},
+{id:12,g:5,c:"6401.9(c)(2)(L)",t:"Annual and event-driven plan review",s:"NNN",
+ req:"Procedures to review the plan's effectiveness and revise it, with employee involvement. Review at least annually, when a deficiency appears, and after an incident. The log is reviewed during these reviews ((d)(1)(B)).",
+ obs:"No dated review located.",
+ nx:"Calendar the annual review and write the three triggers into the plan.",role:"Plan owner",rev:""},
+{id:13,g:0,c:"6401.9(c)(1)(A)–(B)",t:"Written plan, accessible, in effect in all work areas",s:"EEP",
+ req:"A written, effective plan available and easily accessible to employees, authorized representatives and Cal/OSHA at all times; in effect in all work areas and specific to the hazards and corrective measures of each work area and operation.",
+ obs:"Plan is posted. Site 3 plan is generic and not area-specific.",
+ nx:"Add work-area sections where hazards differ.",role:"Plan owner",rev:""},
+{id:14,g:2,c:"6401.9(d)(1)–(2)",t:"Violent incident log",s:"PNP",
+ req:"A log entry for every workplace violence incident with the nine required information elements (A–I), built from employee accounts, witness statements and investigation findings, and omitting personal identifying information of those involved. DIR FAQ interpretations (not statute text): an employer may build its own log if it meets (d)(2); an animal attack is covered only if a person directed it; unintentional incidents involving students can still be Type 2 and must be logged. Ask counsel before relying on these.",
+ obs:"Template lacks several fields. Sample entries contain a person's name (EV-003).",
+ nx:"Replace the template with one that matches (d)(2)(A)–(I) and strip identifiers.",role:"Safety coordinator",rev:"Counsel: privacy and identifier handling."},
+{id:15,g:3,c:"6401.9(e)(1)–(2)",t:"Initial and annual training content",s:"PPN",
+ req:"Training at plan start and annually on six topics, in language and at a level employees understand, with live questions and answers with a knowledgeable person.",
+ obs:"Deck covers reporting and definitions. No log or records-access content and no Q&A recorded.",
+ nx:"Map the deck to topics A–F and add a Q&A step.",role:"HR lead",rev:""},
+{id:16,g:3,c:"6401.9(e)(3)",t:"Additional training",s:"NNN",
+ req:"Additional training when a new or previously unrecognized hazard is identified and when the plan changes. May be limited to the new hazard or change.",
+ obs:"No trigger or record.",
+ nx:"Add triggers to the plan and training procedure.",role:"HR lead",rev:""},
+{id:17,g:4,c:"6401.9(f)(1), (3), (4)",t:"Hazard, log and investigation records",s:"PPN",
+ req:"Hazard identification, evaluation and correction records, logs, and investigation records kept at least five years; investigation records contain no medical information.",
+ obs:"Records exist in mixed locations. Retention period not set.",
+ nx:"Set a five-year minimum in the records schedule.",role:"Records owner",rev:"Counsel: retention schedule."},
+{id:18,g:4,c:"6401.9(f)(2)",t:"Training records",s:"EPP",
+ req:"Training records kept at least one year with dates, contents or summary, names and qualifications of trainers, and names and job titles of attendees.",
+ obs:"Sign-in sheet shows dates and attendees. Trainer qualifications and content summary are missing (EV-002).",
+ nx:"Add the missing fields to the sign-in form.",role:"HR lead",rev:""},
+{id:19,g:4,c:"6401.9(f)(5)–(6)",t:"Access to records",s:"NPN",
+ req:"Records available to Cal/OSHA on request. Hazard, training and log records available to employees and representatives on request, at no cost, within 15 calendar days.",
+ obs:"No request procedure or turnaround target.",
+ nx:"Write a request procedure with a 15-calendar-day target.",role:"Records owner",rev:""},
+{id:20,g:5,c:"6401.7(a)(7)",t:"Plan inside the injury prevention program",s:"PEP",
+ req:"The injury prevention program includes a plan conforming to 6401.9, either as a section or a separate document.",
+ obs:"Injury prevention program has no reference to the plan at Sites 1 and 3.",
+ nx:"Add a cross-reference or a stand-alone section.",role:"Plan owner",rev:"Counsel: program structure."},
+{id:21,g:5,c:"6401.9(c)(2)(M), (h)",t:"Tracking Division and Standards Board changes",s:"PPP",
+ req:"The plan must include any procedures or information the Division and Standards Board require. A standard under 6401.9(h) is due by December 31, 2026. A section 3343 draft is not yet a requirement.",
+ obs:"Someone reads Cal/OSHA notices informally. No owner or review date.",
+ nx:"Name an owner, set a post-meeting check, and log changes before adopting them.",role:"Plan owner",rev:"Counsel: when and how new requirements apply."}
+];
+var TYPES=[
+{n:"Type 1",d:"Violence by a person with no legitimate business at the worksite, including anyone who enters or approaches workers intending to commit a crime.",s:"EPE"},
+{n:"Type 2",d:"Violence directed at employees by customers, clients, patients, students, inmates or visitors.",s:"PPE"},
+{n:"Type 3",d:"Violence against an employee by a present or former employee, supervisor or manager.",s:"NPN"},
+{n:"Type 4",d:"Violence at work by a person who does not work there but has or had a personal relationship with an employee.",s:"NNP"}
+];
+var LOGF=[
+["A","Date, time and location of the incident",1],
+["B","Workplace violence type or types involved (Type 1–4)",1],
+["C","Detailed description of the incident",1],
+["D","Who committed the violence (client or customer, family or friend of one, stranger with criminal intent, coworker, supervisor or manager, partner or spouse, parent or relative, other)",0],
+["E","Circumstances at the time (usual duties, poorly lit area, rushed, low staffing, isolated, unable to get help, community setting, unfamiliar location)",0],
+["F","Where it occurred (workplace, parking lot or outside area, other)",0],
+["G","Type of incident (physical attack without weapon, attack with weapon or object, threat, sexual assault or threat, animal attack, other)",1],
+["H","Consequences: whether security or law enforcement was contacted and their response; actions taken to protect employees",1],
+["I","Who completed the log: name, job title, date",0],
+["PII","Personal identifying information of those involved omitted ((d)(1)(B))",0]
+];
+var TRF=[
+["A","The plan, how to get a copy at no cost, and how to take part in developing and implementing it",1],
+["B","Definitions and requirements of section 6401.9",1],
+["C","How to report incidents or concerns to the employer or law enforcement without fear of reprisal",1],
+["D","Job-specific hazards, corrective measures in place, how to seek help, and strategies to avoid physical harm",0],
+["E","The violent incident log and how to get copies of the hazard, training and log records",0],
+["F","Live, interactive questions and answers with a person knowledgeable about the plan",0],
+["L","Materials fit the educational level, literacy and language of employees ((e)(1))",0]
+];
+var COV=[
+["A","Is the place a health care facility, service category or operation covered by 8 CCR 3342?"],
+["B","Does the employer comply with 8 CCR 3342?"],
+["C","Is it a Department of Corrections and Rehabilitation facility in compliance with 8 CCR 3203?"],
+["D","Is it a POST-participating law enforcement agency with POST compliance confirmation, with all facilities in compliance with 8 CCR 3203?"],
+["E","Are the employees telework employees working from a location of their choice that the employer does not control?"],
+["F","Does the place have fewer than 10 employees at any given time, is it not accessible to the public, and is it in compliance with 8 CCR 3203? (All three conditions.)"],
+["Z","Has Cal/OSHA issued a special-action order requiring this employer to comply under (b)(3)?"]
+];
+var $=function(id){return document.getElementById(id)};
+var state={view:"1",status:"",group:""};
 
-                    <div class="grid grid-cols-2 gap-4 border-t border-slate-200 pt-4">
-                        <div>
-                            <div class="text-xs font-bold text-slate-500 uppercase mb-1">Documentation Reviewed</div>
-                            <div class="text-sm text-slate-700">${el.reviewed}</div>
-                        </div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-500 uppercase mb-1">Identified Gap</div>
-                            <div class="text-sm text-red-600 font-medium">${el.gap}</div>
-                        </div>
-                    </div>
+function chip(s){return '<span class="chip '+s+'">'+ICON[s]+ST[s]+'</span>'}
+function sitesShown(){return state.view==="3"?3:1}
+function statuses(el){var n=sitesShown(),a=[];for(var i=0;i<n;i++)a.push(el.s.charAt(i));return a}
+function worst(a){return a.indexOf("N")>-1?"N":(a.indexOf("P")>-1?"P":"E")}
 
-                    <div class="border-t border-slate-200 pt-4">
-                        <div class="text-xs font-bold text-slate-500 uppercase mb-1">Next Operational Action</div>
-                        <div class="text-sm font-medium text-navy bg-slate-100 p-2 rounded">${el.nextAction}</div>
-                        <div class="flex gap-4 mt-2 text-xs text-slate-600">
-                            <div><span class="font-semibold">Owner:</span> ${el.role}</div>
-                            <div><span class="font-semibold">Target:</span> ${el.reviewDate}</div>
-                        </div>
-                    </div>
+function buildFilters(){
+  var g=$("fGroup");
+  GROUPS.forEach(function(n,i){var o=document.createElement("option");o.value=String(i);o.textContent=n;g.appendChild(o)});
+  $("fView").addEventListener("change",function(e){state.view=e.target.value;render()});
+  $("fStatus").addEventListener("change",function(e){state.status=e.target.value;render()});
+  $("fGroup").addEventListener("change",function(e){state.group=e.target.value;render()});
+  $("btnReset").addEventListener("click",function(){state.status="";state.group="";$("fStatus").value="";$("fGroup").value="";render()});
+  $("btnPrint").addEventListener("click",function(){try{window.print()}catch(e){}});
+}
 
-                    ${el.escalation !== 'No' ? `
-                    <div class="bg-purple-50 p-3 rounded border border-purple-200 mt-4 flex items-start gap-2">
-                        <svg class="w-5 h-5 text-purple-600 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                        <div>
-                            <div class="text-xs font-bold text-purple-800 uppercase">Specialist Escapation Note</div>
-                            <div class="text-xs text-purple-900 mt-1">This item requires review by: <strong>${el.escalation}</strong>. (Scope limitation applies)</div>
-                        </div>
-                    </div>
-                    ` : ''}
-                </div>
-            `;
-            
-            document.getElementById('modal-content').innerHTML = content;
-            document.getElementById('modal-backdrop').classList.remove('hidden');
-        }
+function render(){
+  var n=sitesShown(),counts={E:0,P:0,N:0},byG=GROUPS.map(function(){return {E:0,P:0,N:0}});
+  EL.forEach(function(el){
+    var w=worst(statuses(el));counts[w]++;byG[el.g][w]++;
+  });
+  var rev=EL.filter(function(el){return el.rev}).length;
+  $("tiles").innerHTML=
+   '<div class="tile"><div class="n">'+EL.length+'</div><div class="l">Line items reviewed</div></div>'+
+   '<div class="tile"><div class="n" style="color:var(--ok)">'+counts.E+'</div><div class="l">Evidenced</div></div>'+
+   '<div class="tile"><div class="n" style="color:var(--warn)">'+counts.P+'</div><div class="l">Partially Evidenced</div></div>'+
+   '<div class="tile"><div class="n" style="color:var(--bad)">'+counts.N+'</div><div class="l">Not Evidenced</div></div>'+
+   '<div class="tile"><div class="n">'+rev+'</div><div class="l">Need human or specialist review</div></div>';
+  $("siteNote").textContent=n===1?
+   "Generic one-site view: one fictional site. Choose the three-site view to see Sites 1–3; each item then shows its weakest status across the sites.":
+   "Three-site view: three fictional sites (Site 1, Site 2, Site 3). Tiles and bars count each item at its weakest status across the sites.";
+  var bars="";
+  GROUPS.forEach(function(nm,i){
+    var t=byG[i].E+byG[i].P+byG[i].N;if(!t)return;
+    bars+='<div class="row"><div>'+nm+' <span style="color:var(--muted)">('+byG[i].E+' of '+t+' evidenced)</span></div>'+
+    '<div class="bar" role="img" aria-label="'+nm+': '+byG[i].E+' evidenced, '+byG[i].P+' partially evidenced, '+byG[i].N+' not evidenced">'+
+    '<i class="bE" style="width:'+byG[i].E/t*100+'%"></i><i class="bP" style="width:'+byG[i].P/t*100+'%"></i><i class="bN" style="width:'+byG[i].N/t*100+'%"></i></div></div>';
+  });
+  $("areaBars").innerHTML='<h3>Evidence by area</h3>'+bars;
 
-        function closeModal(e) {
-            // If e is passed, it came from the backdrop click. Only close if target is backdrop itself.
-            if (e && e.target.id !== 'modal-backdrop') return;
-            document.getElementById('modal-backdrop').classList.add('hidden');
-        }
+  var html="",shown=0;
+  EL.forEach(function(el){
+    var st=statuses(el),w=worst(st);
+    if(state.status&&w!==state.status)return;
+    if(state.group!==""&&String(el.g)!==state.group)return;
+    shown++;
+    var chips=st.map(function(s,i){return (n>1?'<span style="font-size:.8rem;color:var(--muted)">S'+(i+1)+'</span>':'')+chip(s)}).join("");
+    html+='<details class="el"><summary><span class="cite">'+el.c+'</span><span><strong>'+el.id+'. '+el.t+'</strong></span><span class="chips">'+chips+'</span></summary>'+
+     '<dl class="body"><dt>What the statute requires (paraphrased)</dt><dd>'+el.req+'</dd>'+
+     '<dt>Observation in the fictional record</dt><dd>'+el.obs+'</dd>'+
+     '<dt>Suggested next step</dt><dd>'+el.nx+' <em>(Owner role: '+el.role+')</em></dd>'+
+     (el.rev?'<dt>Human or specialist review</dt><dd>'+el.rev+'</dd>':'<dt>Human review</dt><dd>Management review and approval before adoption.</dd>')+
+     '</dl></details>';
+  });
+  $("list").innerHTML=html||'<p class="sub">No items match the filters.</p>';
 
-        // Initialize App
-        updateAllViews();
-        renderScorecard();
-        renderEvidence();
-    </script>
+  // types
+  var tb="";TYPES.forEach(function(t){
+    var a=[];for(var i=0;i<n;i++)a.push(t.s.charAt(i));
+    tb+='<tr><th scope="row">'+t.n+'</th><td>'+t.d+'</td><td><span class="chips" style="justify-content:flex-start">'+
+    a.map(function(s,i){return (n>1?'<span style="font-size:.8rem;color:var(--muted)">S'+(i+1)+'</span>':'')+chip(s)}).join("")+'</span></td></tr>';
+  });
+  $("typesBody").innerHTML=tb;
 
-</body></html>
+  // roadmap
+  var d30=[],d60=[],d90=[];
+  EL.forEach(function(el){
+    var w=worst(statuses(el));
+    var lab=el.id+". "+el.t+" — "+el.nx;
+    if(w==="N")d30.push(lab);else if(w==="P")d60.push(lab);else d90.push(el.id+". "+el.t+" — keep current; confirm at annual review.");
+  });
+  function col(h,sub,a){return '<div class="col"><h3>'+h+'</h3><p class="sub" style="margin-bottom:6px">'+sub+'</p><ul>'+(a.length?a.map(function(x){return '<li>'+x+'</li>'}).join(""):'<li>None for this view.</li>')+'</ul></div>'}
+  $("roadmap").innerHTML=col("Days 1–30","Priority gaps: Not Evidenced",d30)+col("Days 31–60","Follow-up: Partially Evidenced",d60)+col("Days 61–90","Maintain: Evidenced; annual review",d90);
+}
+
+function checklist(host,countId,rows,label,total){
+  var h="";
+  rows.forEach(function(r,i){
+    h+='<label class="chk"><input type="checkbox" data-i="'+i+'"'+(r[2]?" checked":"")+'><span><b>'+r[0]+'.</b> '+r[1]+'</span></label>';
+  });
+  $(host).innerHTML=h;
+  function upd(){
+    var c=$(host).querySelectorAll("input:checked").length;
+    $(countId).textContent=label+": "+c+" of "+rows.length+" items present in the sample. Missing items need correction before this would be a complete record. This is a demonstration count, not a compliance finding.";
+  }
+  $(host).addEventListener("change",upd);upd();
+}
+
+function coverage(){
+  var h="";
+  COV.forEach(function(q,i){
+    h+='<div class="q"><div><b>'+q[0]+'.</b> '+q[1]+'</div><div><label class="sr" style="display:flex;gap:6px;align-items:center"><span style="font-size:.8rem;color:var(--muted)">Answer</span>'+
+    '<select data-q="'+i+'" aria-label="Answer for question '+q[0]+'"><option value="N">No</option><option value="U">Unsure</option><option value="Y">Yes</option></select></label></div></div>';
+  });
+  $("cov").innerHTML=h;
+  function upd(){
+    var sel=$("cov").querySelectorAll("select"),flag=0;
+    sel.forEach(function(s){if(s.value!=="N")flag++});
+    var r=$("covResult");
+    if(flag){r.className="note warn";r.textContent="Route to counsel: "+flag+" answer"+(flag>1?"s":"")+" marked Yes or Unsure. Whether an exemption applies is a legal question. This screen does not decide it.";}
+    else{r.className="note";r.textContent="No exemption flagged in this screen. For the fictional employer, the review below treats section 6401.9 as applying as written. Counsel confirms coverage for any real employer.";}
+  }
+  $("cov").addEventListener("change",upd);upd();
+}
+
+buildFilters();coverage();
+checklist("logChecks","logCount",LOGF,"Violent incident log fields");
+checklist("trainChecks","trainCount",TRF,"Training content topics");
+render();
+})();
+</script>
+</body>
+</html>
