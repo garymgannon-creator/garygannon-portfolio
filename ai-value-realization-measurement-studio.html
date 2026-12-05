@@ -252,6 +252,44 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"AI Value Realization Measurement Studio",
+launchInto:".content-scroll",
+minutes:9,
+summary:"You followed AI use cases from inventory to baseline, cost and controls, and caught a board slide that reported an unverified ROI claim as a result.",
+steps:[
+{target:"#view-home",before:function(){document.querySelector('.nav-item[data-target=view-home]').click()},title:"Measure AI value honestly",
+ text:"Seven steps from alignment to a management decision. Adoption, time saved, licenses and training attendance are not financial ROI by themselves.",
+ checks:["Financial results need the organization's own finance review."]},
+{target:"#view-inventory",before:function(){document.querySelector('.nav-item[data-target=view-inventory]').click()},title:"AI use-case inventory",
+ text:"Each use case shows its function, deployment type, autonomy level and maturity.",
+ checks:["Autonomy level shows whether AI recommends for human review or a person uses the output."]},
+{target:"#view-baseline",before:function(){document.querySelector('.nav-item[data-target=view-baseline]').click()},title:"Baseline first",
+ text:"A baseline records what happened before the AI change and what would likely happen without it. Without it, there is nothing to compare.",
+ checks:["Each baseline lists its limitations, such as seasonality or survey estimates."]},
+{target:"#view-value",before:function(){document.querySelector('.nav-item[data-target=view-value]').click()},title:"Value evidence: catch the error",
+ text:"An assistant drafted a board slide from the value evidence register. Compare it with the register.",
+ catchIt:{prompt:"Which line must not go on the slide?",
+  draft:"Draft board slide: (1) Document intake: about 2 minutes saved per document (capacity released, not yet monetized). (2) Policy search: strategic, nonfinancial value. (3) The AI program delivers a 50% ROI.",
+  options:[
+   {t:"Line 1: 2 minutes per document",correct:false,why:"The register shows this as capacity released, not yet monetized. Line 1 keeps that label."},
+   {t:"Line 2: strategic, nonfinancial",correct:false,why:"The register classifies it that way. Line 2 matches."},
+   {t:"Line 3: 50% ROI",correct:true,why:"The register marks the 50% ROI as an unverified claim. It stays off any board material until finance validates it."}]},
+ gate:"I removed line 3. Finance reviews any financial claim before it reaches the board."},
+{target:"#view-cost",before:function(){document.querySelector('.nav-item[data-target=view-cost]').click()},title:"Full lifecycle cost",
+ text:"Setup, technology and internal labor, not just the subscription. The year-one figure is illustrative: $45,000 setup plus 12 months of $1,200 technology and $8,500 labor equals $161,400.",
+ checks:["Internal labor usually costs more than the AI subscription."]},
+{target:"#view-financial",before:function(){document.querySelector('.nav-item[data-target=view-financial]').click()},title:"Planning cases are not results",
+ text:"Conservative, expected and upside planning cases, each adjusted for adoption, quality and realization.",
+ checks:["A forecast is labeled a forecast until measured results and finance review exist."]},
+{target:"#view-controls",before:function(){document.querySelector('.nav-item[data-target=view-controls]').click()},title:"Controls and human review",
+ text:"A faster AI step is not a value result if it bypasses human authority, data boundaries or safeguards.",
+ checks:["Output approval needs a named reviewer."],
+ gate:"Before any client use: Gary organizes the evidence and measurement plan; the client's finance team validates any financial result. Not financial assurance."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 

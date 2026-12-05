@@ -573,6 +573,44 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"Tech-Capable Frontline Leader Readiness Sprint",
+minutes:14,
+summary:"You rated six organizational foundations and five frontline leader capabilities, generated a readiness profile and 90-day plan, and caught a summary that treated a self-assessment as proof of readiness.",
+steps:[
+{target:"#step-hero",title:"Who owns the work after AI arrives?",
+ text:"AI does not implement itself. This self-assessment looks at whether the leaders closest to the work can redesign it, check AI outputs and stay accountable. Click Start assessment.",
+ requires:{test:function(){return app.currentStep!=='step-hero'},hint:"Click Start assessment on the page"},
+ checks:["This is a structured self-assessment, not an audit or certification."]},
+{target:"#step-profile",title:"Organization profile (optional)",
+ text:"Fill in what helps, or skip. Nothing is stored or sent. Then continue to the foundations.",
+ requires:{test:function(){return ['step-foundations','step-leaders','step-workflow','step-results'].indexOf(app.currentStep)>=0},hint:"Continue to the foundations"},
+ checks:["Nothing entered here leaves the browser."]},
+{target:"#step-foundations",title:"Six implementation foundations",
+ text:"Rate each statement for a fictional organization: value and mission, accountable leaders, human-owned workflow design, data and controls, learning, and measurement. Then continue.",
+ requires:{test:function(){return ['step-leaders','step-workflow','step-results'].indexOf(app.currentStep)>=0},hint:"Answer all 18 and continue"},
+ checks:["A human-owned decision is one a responsible person must make or approve."]},
+{target:"#step-leaders",title:"Frontline leader capability",
+ text:"Rate the leaders closest to high-consequence work: workflow ownership, problem definition, verification fluency, risk judgment and change leadership.",
+ requires:{test:function(){return ['step-workflow','step-results'].indexOf(app.currentStep)>=0},hint:"Answer all 10 and continue"},
+ checks:["Verification fluency means checking AI outputs before they are used."]},
+{target:"#step-workflow",title:"Pick one workflow (optional) and generate the profile",
+ text:"Naming one real workflow makes the conversation concrete. Then click Generate readiness profile.",
+ requires:{test:function(){return app.currentStep==='step-results'},hint:"Generate the readiness profile"},
+ checks:["I chose a workflow or skipped this step."]},
+{target:"#step-results",title:"Readiness profile: catch the error",
+ text:"An assistant drafted a summary of the results for the CEO. Find the line that overstates them.",
+ catchIt:{prompt:"Which line in the draft is wrong?",
+  draft:"Draft to CEO: (1) Scores reflect our own answers, not an independent audit. (2) The priority areas are the foundations with the lowest scores. (3) Our score proves the team is ready to roll AI out across every site.",
+  options:[
+   {t:"Line 1: our own answers, not an audit",correct:false,why:"The page says exactly this. Line 1 is accurate."},
+   {t:"Line 2: priorities are the lowest scores",correct:false,why:"Priority attention areas come from the lowest-scoring foundations. Line 2 is accurate."},
+   {t:"Line 3: proves readiness for every site",correct:true,why:"A self-assessment is a starting point. Results are validated through interviews, workflow review and records, and the 90-day plan starts with one pilot."}]},
+ gate:"I corrected line 3. The profile opens a conversation and a 90-day pilot plan; it is not a go-live approval."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 <div style="background:#1B2A4A;color:#fff;text-align:center;padding:10px 16px;font-weight:700;letter-spacing:0.4px;font-size:0.85rem;">

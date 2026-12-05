@@ -188,6 +188,39 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"Organizational Resilience Diagnostic",
+minutes:6,
+summary:"You assessed four kinds of disruption, turned informal plans into named gaps, and caught a draft that treated a written plan as a tested one.",
+steps:[
+{target:"header",title:"Gaps show up during the disruption",
+ text:"Four categories: financial shock, operational disruption, legal exposure and technological change, including AI adoption.",
+ checks:["The categories reflect one operator's 29-year experience, offered as context, not a template."]},
+{target:"#cat_financial",before:function(){document.getElementById('cat_financial').classList.add('open')},title:"Financial shock",
+ text:"Is there a written, current plan for cash reserves or credit access if revenue drops for months? Choose an answer.",
+ requires:{test:function(){return document.getElementById('plan1').value!==''},hint:"Answer the financial question"},
+ checks:["Informal or no plan counts as a gap."]},
+{target:"#cat_operational",before:function(){document.getElementById('cat_operational').classList.add('open')},title:"Operational disruption",
+ text:"Could core operations continue if a large share of staff could not work on-site? Choose an answer.",
+ requires:{test:function(){return document.getElementById('plan2').value!==''},hint:"Answer the operational question"},
+ checks:["I noted the most recent real test, if there was one."]},
+{target:"#cat_tech",before:function(){document.getElementById('cat_legal').classList.add('open');document.getElementById('cat_tech').classList.add('open')},title:"Legal exposure and technology change",
+ text:"Answer both: continuing operations during an active legal matter, and introducing new technology, including AI, without disrupting service.",
+ requires:{test:function(){return document.getElementById('plan3').value!==''&&document.getElementById('plan4').value!==''},hint:"Answer both questions"},
+ checks:["AI adoption is treated as a disruption to plan for."]},
+{target:".summary-section",before:function(){renderSummary()},title:"Gap summary: catch the error",
+ text:"An assistant drafted a note for the owner from the summary. Find the line that does not follow.",
+ catchIt:{prompt:"Which line in the draft is wrong?",
+  draft:"Draft note: (1) Categories marked Informal only or No plan are listed as gaps. (2) The summary counts documented categories out of four. (3) A category with a documented plan is resilient, so it needs no test.",
+  options:[
+   {t:"Line 1: informal or no plan are gaps",correct:false,why:"That is how the summary counts gaps. Line 1 matches."},
+   {t:"Line 2: documented out of four",correct:false,why:"The summary shows documented categories out of 4. Line 2 matches."},
+   {t:"Line 3: documented means no test needed",correct:true,why:"The diagnostic asks for the most recent real test of every plan. A written plan that was never tested is still a risk."}]},
+ gate:"I corrected line 3. Each documented plan gets a test date and an owner."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 <div class="wrap">
