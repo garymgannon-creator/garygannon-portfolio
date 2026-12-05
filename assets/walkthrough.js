@@ -3,7 +3,10 @@
    A page defines window.WALKTHROUGH = {title, minutes, steps:[...]} before loading this file.
    Step fields: target (CSS selector of the section to show), title, text,
    checks (array of strings that must all be ticked), catchIt (optional planted-error check:
-   {prompt, draft, options:[{t, correct, why}]}), gate (optional string: a human-approval line). */
+   {prompt, draft, options:[{t, correct, why}]}), gate (optional string: a human-approval line),
+   before (optional function run when the step opens, e.g. to switch a tab or screen),
+   requires (optional {test: function returning true when the user has done the action, hint}).
+   Page-level options: launchAfter (selector for the launcher strip), onStart (function), minutes, summary. */
 (function () {
   "use strict";
   var W = window.WALKTHROUGH;
@@ -60,7 +63,7 @@
   go.type = "button";
   go.addEventListener("click", start);
   launch.appendChild(go);
-  var hdr = document.querySelector("header");
+  var hdr = document.querySelector(W.launchAfter || "header");
   if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(launch, hdr.nextSibling);
   else document.body.insertBefore(launch, document.body.firstChild);
 
@@ -70,6 +73,7 @@
     if (!panel) build();
     panel.hidden = false;
     document.body.classList.add("wt-open");
+    if (W.onStart) safe(W.onStart);
     render();
   }
 
@@ -107,8 +111,11 @@
     var checksDone = (s.checks || []).every(function (_, n) { return x.checks[n]; });
     var catchDone = !s.catchIt || x.caught;
     var gateDone = !s.gate || x.gate;
-    return checksDone && catchDone && gateDone;
+    var actDone = !s.requires || !!safe(s.requires.test);
+    return checksDone && catchDone && gateDone && actDone;
   }
+
+  function safe(fn) { try { return fn(); } catch (e) { return false; } }
 
   function counts() {
     var gates = 0, gatesDone = 0, caught = 0, catches = 0;
@@ -141,6 +148,7 @@
     if (i >= n) { finish(body); return; }
 
     var s = W.steps[i], stt = state[i];
+    if (s.before) safe(s.before);
     show(s.target);
     body.appendChild(el("h2", null, s.title));
     body.appendChild(el("p", null, s.text));
@@ -224,7 +232,13 @@
     function nav() {
       var r = ready(i);
       next.disabled = !r;
-      hint.textContent = r ? "" : "Complete this step to continue";
+      hint.textContent = r ? "" : (s.requires && !safe(s.requires.test) ? s.requires.hint : "Complete this step to continue");
+    }
+    if (s.requires) {
+      var poll = setInterval(function () {
+        if (!panel || panel.hidden || !document.body.contains(next)) { clearInterval(poll); return; }
+        nav();
+      }, 500);
     }
   }
 

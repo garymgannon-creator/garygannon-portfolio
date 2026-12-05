@@ -97,6 +97,39 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"AI Workflow Control Record",
+minutes:8,
+launchAfter:".persistent-banner",
+summary:"You read the AI workflow register, caught a status report that invented an approver, registered a workflow with a named human approver, and checked its decision rights and data boundaries.",
+steps:[
+{target:"#wcScreen1 .kpi-row",before:function(){goToWC(1)},title:"Every AI-touched workflow on one register",
+ text:"A fictional company lists each workflow where AI drafts, sorts or recommends, with the person who approves it.",
+ checks:["Each workflow has an AI role and a named human approver.","One workflow is missing an approver and one approval is expiring."]},
+{target:"#wcScreen1 .workflow-table",before:function(){goToWC(1)},title:"Status report: catch the error",
+ text:"An AI assistant drafted a status line for the leadership meeting. Compare it with the table.",
+ catchIt:{prompt:"Which line in the draft is wrong?",
+  draft:"Draft status: (1) Candidate screening summary is approved by the HR Director. (2) Performance review drafting approval is expiring. (3) Automated pricing recommendation is approved by the Ops Manager.",
+  options:[
+   {t:"Line 1: candidate screening, HR Director",correct:false,why:"The table shows HR Director and Approved, so line 1 matches."},
+   {t:"Line 2: performance review, expiring",correct:false,why:"The table shows Pending renewal and Expiring, so line 2 matches."},
+   {t:"Line 3: pricing approved by Ops Manager",correct:true,why:"The table shows no approver assigned. The draft invented one. A workflow with no named approver is not approved."}]},
+ gate:"The pricing workflow stays paused until a named human approver is assigned and signs off."},
+{target:"#wcScreen2",before:function(){if(!document.getElementById('wcScreen2').classList.contains('active')&&!document.getElementById('wcScreen3').classList.contains('active'))goToWC(2)},title:"Register a new workflow",
+ text:"Describe the work before the model. Fill in the wizard with a fictional workflow (for example, incident report drafting), name a human approver on step 5, and click Finish & Generate Record.",
+ requires:{test:function(){return document.getElementById('wcScreen3').classList.contains('active')},hint:"Finish the wizard to continue"},
+ checks:["I named a human approver.","I answered whether the workflow could feed a discipline or termination decision."]},
+{target:"#wcScreen3",before:function(){goToWC(3)},title:"Read the record: decision rights",
+ text:"Open the Decision Rights tab. It shows what a person must review and what AI may never decide alone.",
+ checks:["A human keeps final authority over the decision.","No named approver means the record cannot be approved."]},
+{target:"#wcScreen3",before:function(){goToWC(3)},title:"Data boundaries and monitoring",
+ text:"Open Data Boundaries and Monitoring. Permitted and prohibited data are written down, with a review frequency and a trigger that pauses the workflow.",
+ checks:["Prohibited data (for example, SSNs or medical records) never goes into the AI tool.","An escalation trigger pauses the workflow for human review."],
+ gate:"Before a client uses any workflow: Gary helps write the record, and the client's named approver signs off. This register is not a legal, ISO/IEC 42001 or NIST certification."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 <div class="wrap">
