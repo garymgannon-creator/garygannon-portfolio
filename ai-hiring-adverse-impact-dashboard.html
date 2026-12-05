@@ -195,6 +195,35 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"AI Hiring Tool Adverse Impact Screening Check",
+minutes:6,
+launchAfter:".tagline",
+summary:"You ran the four-fifths rule, caught a draft that turned a screening signal into a legal finding, and walked the readiness checklist for an AI hiring tool.",
+steps:[
+{target:"section.context",title:"Why employers test their own applicant flow",
+ text:"AI tools that screen or score applicants can produce unequal outcomes without any intent. California's FEHA rules on automated-decision systems took effect October 1, 2025.",
+ checks:["The four-fifths rule is a rule of thumb: a ratio under 80% is a signal to look further, not a finding.","Automated-decision data is kept at least four years under the FEHA regulations."]},
+{target:"#verdict",title:"Read the result: catch the error",
+ text:"At the starting numbers (200 applicants in each group; 20 selected in Group A, 40 in Group B), an assistant drafted a note to the hiring manager. Compare it with the result panel.",
+ catchIt:{prompt:"Which line in the draft is wrong?",
+  draft:"Draft to hiring manager: (1) Group A's selection rate is 10% and Group B's is 20%. (2) The impact ratio is 50%, below the 80% screening threshold. (3) This proves the AI tool discriminates, so stop using it and tell applicants.",
+  options:[
+   {t:"Line 1: 10% and 20% selection rates",correct:false,why:"20 of 200 is 10% and 40 of 200 is 20%. Line 1 matches."},
+   {t:"Line 2: 50% impact ratio",correct:false,why:"10% divided by 20% is 50%, below 80%. Line 2 matches."},
+   {t:"Line 3: proves discrimination",correct:true,why:"The page says this is a signal to investigate, not a legal finding. The next step is a formal adverse impact review with employment counsel."}]},
+ gate:"I corrected line 3. The result goes to employment counsel for a formal review; no applicant notice goes out on a screening number."},
+{target:".calc-grid",title:"Try your own numbers",
+ text:"Change the applicants and selected counts for each group. Watch the ratio, the standard-deviation shortfall and the verdict change.",
+ checks:["I changed the counts and saw the verdict update."]},
+{target:".checklist",title:"AI hiring tool readiness checklist",
+ text:"Inventory, vendor testing, a real human review point, testing on your own data, and contract terms.",
+ checks:["A person with real authority to override the tool reviews outcomes before a final rejection.","Testing on our own applicant flow, not only the vendor's claims."],
+ gate:"Before any client use: Gary organizes the records and the checklist; employment counsel decides what the numbers mean. Not a bias audit or legal opinion."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 <div style="background:#1B2A4A;color:#fff;text-align:center;padding:10px 16px;font-weight:700;letter-spacing:0.4px;font-size:0.85rem;">

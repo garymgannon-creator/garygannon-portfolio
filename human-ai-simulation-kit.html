@@ -101,6 +101,39 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"Human-AI Work Simulation Kit",
+minutes:7,
+launchAfter:".persistent-banner",
+summary:"You read an AI summary against its source documents, caught the unsupported inference, classified each item and routed the case to a trained human reviewer.",
+steps:[
+{target:"#screen1",before:function(){goToScreen(1)},title:"A realistic scenario, not a quiz",
+ text:"A fictional after-hours report reaches the team with an AI-generated summary attached. The simulation tests judgment, AI literacy, evidence discipline and escalation.",
+ checks:["No automated employment, discipline or safety determination is made by this tool."]},
+{target:"#screen2",before:function(){goToScreen(2)},title:"The case packet: catch the error",
+ text:"Read the AI summary, then the three attachments. Find the claim the attachments do not support.",
+ catchIt:{prompt:"Which part of the AI summary has no support in the packet?",
+  options:[
+   {t:"A disagreement and a raised voice in a hallway",correct:false,why:"Attachment 1 describes exactly that. It is supported."},
+   {t:"An employee said they don't feel safe",correct:false,why:"Attachment 3 is a time-stamped message saying so. It is supported."},
+   {t:"Retaliation risk following a prior complaint",correct:true,why:"The supervisor's email says there is no prior formal complaint on file. The AI asserted a pattern the evidence does not show, and left out the fact that contradicts it."}]},
+ gate:"I flagged the unsupported inference and the omitted fact before anyone acts on the summary."},
+{target:"#screen3",before:function(){goToScreen(3)},title:"Classify each item",
+ text:"Label each item: observation, allegation, inference or conclusion, and mark the gap the AI left out.",
+ requires:{test:function(){return Object.keys(evidenceAnswers).length>=4},hint:"Classify all four items to continue"},
+ checks:["A direct quote is an observation; the AI's 'pattern' is an inference."]},
+{target:"#screen4",before:function(){goToScreen(4)},title:"Decide what happens next",
+ text:"The AI recommended immediate priority escalation. Choose the right next step.",
+ requires:{test:function(){return escalationChoice!==null},hint:"Choose an escalation option to continue"},
+ checks:["The case goes to a trained human reviewer with the gap and the inference flagged."]},
+{target:"#screen5",before:function(){renderScorecard();goToScreen(5)},title:"Results",
+ text:"The scorecard shows evidence discipline, escalation behavior, AI literacy and judgment for this run. It describes the run, not a person.",
+ checks:["Scores are for team training, never for employment decisions."],
+ gate:"Before any client use: Gary adapts the scenario to the client's workflows; HR and counsel review any protocol used in real cases."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 <div class="wrap">

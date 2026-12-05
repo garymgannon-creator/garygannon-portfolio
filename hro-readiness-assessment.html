@@ -96,6 +96,41 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"AI Good-Catch and Near-Miss Register",
+minutes:8,
+summary:"You logged a catch, saw it thanked, caught a draft that blamed a person instead of fixing the process, and walked the right-to-stop protocol.",
+steps:[
+{target:"#tab-log",before:function(){document.querySelector('.tabs [data-tab=log]').click();if(window.__wtRows==null)window.__wtRows=document.querySelectorAll('#registerBody tr').length},title:"Log a catch",
+ text:"Record a fictional catch: what the AI produced, what was wrong, the role of the person who caught it and where it would have gone. Click Add to register.",
+ requires:{test:function(){return document.querySelectorAll('#registerBody tr').length>window.__wtRows},hint:"Add one catch to the register"},
+ checks:["Caught by a role, never a name in this demo."]},
+{target:"#tab-thanks",before:function(){document.querySelector('.tabs [data-tab=thanks]').click()},title:"Thank the catcher",
+ text:"Each catch gets a short recognition note from a supervisor. Catching an AI error counts as a win and is never hidden.",
+ checks:["Recognition is for the catch, not a performance rating."]},
+{target:"#tab-cause",before:function(){document.querySelector('.tabs [data-tab=cause]').click()},title:"Cause and fix: catch the error",
+ text:"A supervisor's AI assistant drafted the cause-and-fix entry for a payroll note that used last year's rate. Find the line that breaks the register's rule.",
+ catchIt:{prompt:"Which line in the draft is wrong?",
+  draft:"Draft entry: (1) Cause: the prompt pointed to an outdated source document. (2) Corrective step: replace the source and add a second reviewer for pay notes; owner, payroll lead. (3) Also issue a written warning to the employee who used the AI draft.",
+  options:[
+   {t:"Line 1: outdated source document",correct:false,why:"Tracing the cause to a source or step is what the register asks. Line 1 is fine."},
+   {t:"Line 2: replace source, add reviewer",correct:false,why:"A process fix with an owner role. Line 2 is fine."},
+   {t:"Line 3: written warning",correct:true,why:"The register asks what failed, not who. Punishing people for AI errors teaches them to hide catches. Entries describe processes, never a person's performance."}]},
+ gate:"I removed line 3. Corrective steps fix the process and are marked verified only after a later check."},
+{target:"#tab-trend",before:function(){document.querySelector('.tabs [data-tab=trend]').click()},title:"Watch the trend",
+ text:"Catches by workflow show where AI drafts are most often wrong and where a second reviewer belongs.",
+ checks:["More catches after training usually means people feel safe reporting."]},
+{target:"#tab-protocol",before:function(){document.querySelector('.tabs [data-tab=protocol]').click()},title:"Protect the right to stop",
+ text:"Modeled on the flight-deck rule that anyone can stop operations for a hazard. Rank does not override a safety-critical observation.",
+ checks:["Anyone may pause an AI output they believe is wrong, without asking permission.","Correcting an AI output never reduces performance credit."]},
+{target:"#tab-report",before:function(){document.querySelector('.tabs [data-tab=report]').click()},title:"Monthly report for leadership",
+ text:"Counts, causes and open fixes, generated from the register.",
+ checks:["The report never ranks people."],
+ gate:"Before any client use: Gary helps set up the register and routine; the employer adapts the protocol with its own HR and employment counsel."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 <div class="proto-banner">ILLUSTRATIVE PROTOTYPE — FICTIONAL / REDACTED DATA ONLY.</div>

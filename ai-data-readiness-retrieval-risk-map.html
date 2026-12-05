@@ -461,6 +461,47 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"AI Data Readiness and Retrieval-Risk Map",
+minutes:9,
+launchInto:"main",
+summary:"You found what an AI assistant would inherit from a messy repository, sorted documents into tiers, caught a retrieval plan that let a draft pay table in, and routed open questions to the right specialists.",
+steps:[
+{target:"#mod-home",before:function(){document.querySelector('.nav-item[data-target=mod-home]').click()},title:"Sort the files before you connect AI",
+ text:"An AI assistant connected to a shared drive answers from whatever it can reach, including old and draft files. This map plans the boundary first.",
+ checks:["The flow runs from a mixed repository to a defined retrieval boundary with human review.","This is not a technical AI audit, cybersecurity or privacy assessment."]},
+{target:"#mod-exposure",before:function(){document.querySelector('.nav-item[data-target=mod-exposure]').click()},title:"What would the assistant inherit today?",
+ text:"Tick each statement that is true for the fictional repository. Every unchecked item carries into the assistant on day one.",
+ checks:["Old pay tables beside current ones are an exposure.","Personnel, medical and payroll files must sit outside the assistant's reach."]},
+{target:"#mod-studio",before:function(){document.querySelector('.nav-item[data-target=mod-studio]').click()},title:"Sort documents into three tiers",
+ text:"Move each fictional document. Tier 1 holds current governing documents, Tier 2 active work, Tier 3 archive or quarantine.",
+ checks:["I sorted the documents: the 2019 handbook and 2025 pay table do not belong in Tier 1."]},
+{target:"#mod-demo",before:function(){document.querySelector('.nav-item[data-target=mod-demo]').click()},title:"See the difference in answers",
+ text:"Pick a question. Compare what an assistant might answer from the unsorted repository with an answer limited to Tier 1. No AI runs on this page.",
+ checks:["I compared at least one answer."]},
+{target:"#mod-canonical",before:function(){document.querySelector('.nav-item[data-target=mod-canonical]').click()},title:"Retrieval plan: catch the error",
+ text:"An assistant drafted the retrieval plan from the register. Compare it with the register and the rule above the table.",
+ catchIt:{prompt:"Which line in the draft is wrong?",
+  draft:"Draft retrieval plan: (1) Employee Handbook 2026 (approved): Eligible. (2) Workplace Violence Prevention Plan (current): Eligible. (3) Pay Rate Table, Jan 2027 (draft): Eligible.",
+  options:[
+   {t:"Line 1: 2026 handbook eligible",correct:false,why:"An approved Tier 1 document with an owner. Line 1 is consistent."},
+   {t:"Line 2: current WVPP eligible",correct:false,why:"A current Tier 1 document with an owner. Line 2 is consistent."},
+   {t:"Line 3: draft pay table eligible",correct:true,why:"It is a Tier 2 draft. It stays at Needs human review, outside retrieval, until a person approves it. Otherwise staff get draft pay rates as answers."}]},
+ gate:"I corrected line 3. A named document owner decides what enters the retrieval boundary."},
+{target:"#mod-ownership",before:function(){document.querySelector('.nav-item[data-target=mod-ownership]').click()},title:"Document control",
+ text:"Status in the file name, superseded files moved out the same day, one owner per Tier 1 document.",
+ checks:["Drafts never sit in the Tier 1 folder."]},
+{target:"#mod-eligibility",before:function(){document.querySelector('.nav-item[data-target=mod-eligibility]').click()},title:"The retrieval boundary",
+ text:"Built from the register. Only Eligible sources sit inside the assistant's reach.",
+ checks:["Needs human review keeps a source out until a person decides."]},
+{target:"#mod-action",before:function(){document.querySelector('.nav-item[data-target=mod-action]').click()},title:"Route open questions to specialists",
+ text:"Retention periods go to records counsel. Folder permissions go to an IT or security specialist. Add an action for anything still open.",
+ checks:["This page does not set retention periods or test permissions."],
+ gate:"Before any client use: Gary organizes the sources and owners; counsel and IT specialists answer retention, privacy and security questions."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 

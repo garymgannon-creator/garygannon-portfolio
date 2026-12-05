@@ -6,7 +6,7 @@
    {prompt, draft, options:[{t, correct, why}]}), gate (optional string: a human-approval line),
    before (optional function run when the step opens, e.g. to switch a tab or screen),
    requires (optional {test: function returning true when the user has done the action, hint}).
-   Page-level options: launchAfter (selector for the launcher strip), onStart (function), minutes, summary. */
+   Page-level options: launchAfter (selector for the launcher strip), launchInto (prepend the strip inside this element), onStart (function), minutes, summary. */
 (function () {
   "use strict";
   var W = window.WALKTHROUGH;
@@ -63,8 +63,10 @@
   go.type = "button";
   go.addEventListener("click", start);
   launch.appendChild(go);
+  var into = W.launchInto && document.querySelector(W.launchInto);
   var hdr = document.querySelector(W.launchAfter || "header");
-  if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(launch, hdr.nextSibling);
+  if (into) into.insertBefore(launch, into.firstChild);
+  else if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(launch, hdr.nextSibling);
   else document.body.insertBefore(launch, document.body.firstChild);
 
   function start() {
