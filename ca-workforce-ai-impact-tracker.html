@@ -90,6 +90,37 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"California Workforce AI Impact Tracker",
+minutes:4,
+summary:"You read workload, quality and training signals side by side, moved the AI-intensity slider, and caught a draft that turned hours into a headcount cut.",
+steps:[
+{target:"header",title:"Work redesign, not headcount",
+ text:"The tracker shows adoption, task exposure, time and quality impact, and the organization's response, side by side. Executive Order N-6-26 has state agencies studying the same signals.",
+ checks:["This tracker measures how work changes, not who to cut."]},
+{target:".kpi-row",title:"Four signals at a glance",
+ text:"Affected workflows, employees in affected job families, human-review hours added and training completion.",
+ checks:["Review hours go up when AI drafts more of the work."]},
+{target:".control-panel",title:"Simulate AI intensity",
+ text:"Drag the slider and watch the task-shift waterfall and net workload change respond. Fictional numbers.",
+ checks:["I moved the slider and saw the waterfall change."]},
+{target:".action-queue",title:"Action queue: catch the error",
+ text:"An assistant drafted a note for the operations director from the table and waterfall. Compare it with the page.",
+ catchIt:{prompt:"Which line in the draft is wrong?",
+  draft:"Draft note: (1) Data Entry has the lowest training completion, 31%. (2) Claims Intake rework is rising along with high task exposure. (3) AI will let us cut Claims Intake headcount by 24%.",
+  options:[
+   {t:"Line 1: Data Entry at 31% training",correct:false,why:"The table shows 31% complete. Line 1 matches."},
+   {t:"Line 2: Claims Intake rework rising",correct:false,why:"The table shows rework Rising with high exposure. Line 2 matches."},
+   {t:"Line 3: cut headcount by 24%",correct:true,why:"The 24% is hours automated or reduced, and some of those hours move to review, QA and higher-value work. The tracker measures work redesign, not headcount."}]},
+ gate:"I removed line 3. Workforce decisions stay with people, and HR and counsel review any change to jobs."},
+{target:".footer-block",title:"Limits",
+ text:"Fictional data. The tracker does not make employment decisions or run a disparate-impact analysis.",
+ checks:["It supports workforce-planning conversations only."]}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
+<style>/* phone-width fix 2026-12-05 */@media (max-width:700px){.impact-table{display:block;overflow-x:auto;max-width:100%}}</style>
 </head>
 <body>
 <div class="wrap">
