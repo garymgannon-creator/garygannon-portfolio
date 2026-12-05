@@ -121,6 +121,36 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"Applied Certification Crosswalk",
+minutes:4,
+summary:"You saw each tested certification domain mapped to earlier practice, kept every evidence tag attached, and caught a draft that upgraded self-reported practice to document-verified.",
+steps:[
+{target:"header",title:"Practice first, credential second",
+ text:"Each row maps a tested domain of the CPP, PSP or SHRM-SCP to a practice used years before the credential was earned.",
+ checks:["Every row carries an evidence tag."]},
+{target:"#filterBar",title:"Filter by credential",
+ text:"Click CPP, PSP or SHRM-SCP and watch the same pattern repeat.",
+ checks:["I filtered by at least one credential."]},
+{target:"#statRow",title:"Read the counts",
+ text:"Domains shown, how many are document-verified and how many are buddy-corroborated. The rest are self-reported.",
+ checks:["Self-reported items are real but not independently document-verified."]},
+{target:"#rowsContainer",title:"Profile line: catch the error",
+ text:"An assistant drafted three lines for a profile summary from this page. Compare them with the counts and tags.",
+ catchIt:{prompt:"Which line in the draft is wrong?",
+  draft:"Draft profile lines: (1) Holds the ASIS CPP and PSP board certifications. (2) Physical-security practice at multi-employer properties is buddy-corroborated. (3) All 14 practice examples are document-verified.",
+  options:[
+   {t:"Line 1: CPP and PSP board certifications",correct:false,why:"The credentials are on record. Line 1 is accurate."},
+   {t:"Line 2: buddy-corroborated practice",correct:false,why:"The Physical Security row carries that tag. Line 2 is accurate."},
+   {t:"Line 3: all 14 document-verified",correct:true,why:"The count shows 5 document-verified and 2 buddy-corroborated; the rest are self-reported. Upgrading a claim's evidence level is exactly the error to catch."}]},
+ gate:"I corrected line 3. Every public claim keeps its evidence tag."},
+{target:".evidence-key",title:"The evidence key",
+ text:"What each tag means: credential on record, document-verified, buddy-corroborated or self-reported.",
+ checks:["The tag tells a reader how far to rely on each line."]}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 <div class="wrap">
