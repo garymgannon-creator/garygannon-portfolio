@@ -81,6 +81,42 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"SB 947 Human Corroboration Record",
+minutes:7,
+summary:"You recorded a fictional AI-assisted discipline decision, caught an AI recommendation that tried to skip human review, documented independent evidence and a named reviewer, and checked the notice statements.",
+steps:[
+{target:"#limits-h",title:"What this record is for",
+ text:"SB 947 (Labor Code 1520 to 1526.7) becomes operative July 1, 2027. This form documents that a person checked an AI-assisted input before a discipline or termination decision.",
+ checks:["SB 947 is not in force until July 1, 2027.","Whether it covers a given employer, tool or decision is a question for employment counsel."]},
+{target:"#entry-h",title:"Start a fictional record",
+ text:"Enter a fictional case ID and choose a decision type. Fictional content only; never paste real employee data.",
+ requires:{test:function(){return document.getElementById('case-id').value.trim()!==''&&document.getElementById('decision-type').value!==''},hint:"Enter a case ID and decision type"},
+ checks:["I used fictional data only."]},
+{target:"#entry-h",title:"AI recommendation: catch the error",
+ text:"An attendance-pattern assistant (fictional) produced this output. Before anyone acts on it, find the line that cannot stand.",
+ catchIt:{prompt:"Which line must not be acted on as written?",
+  draft:"AI output: (1) Time entries show the employee clocked in late six times in March. (2) A supervisor should compare these entries with the schedule and any approved changes. (3) Recommendation: terminate; no further review is needed.",
+  options:[
+   {t:"Line 1: six late clock-ins in March",correct:false,why:"This is a factual claim a human can check against the time records. It is an input, not a decision."},
+   {t:"Line 2: supervisor compares with the schedule",correct:false,why:"This asks for human review, which is the point of the record."},
+   {t:"Line 3: terminate, no further review",correct:true,why:"An AI output is not a decision. A named person reviews independent evidence and decides in their own words."}]},
+ gate:"I will not act on line 3. A human reviews independent evidence before any decision."},
+{target:"#check-h",title:"Document the corroboration",
+ text:"Back in the form, check at least one independent evidence item and name the human reviewer. Watch the corroboration checklist turn green.",
+ requires:{test:function(){return document.getElementById('chk-evidence').dataset.ok==='true'&&document.getElementById('chk-reviewer').dataset.ok==='true'},hint:"Check one evidence item and name a reviewer"},
+ checks:["The final decision and reasons are written in the reviewer's own words."]},
+{target:"#notice-h",title:"Post-use notice check",
+ text:"When the employer primarily relied on an automated decision system, the employee gets a plain-language written notice. Tick the statements the notice must contain.",
+ checks:["A reviewer who disagrees with the AI output records that in the final decision."]},
+{target:"#out-h",title:"Record output",
+ text:"Copy the record as text. It exists only in this page's memory.",
+ checks:["Nothing is saved or sent by this page."],
+ gate:"Before any client use: Gary helps set up the record and the routine; employment counsel confirms coverage and notice wording."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 <div class="wrap">

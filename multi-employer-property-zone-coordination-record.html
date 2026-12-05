@@ -593,6 +593,44 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"Multi-Employer Property Zone and Coordination Record",
+minutes:10,
+launchAfter:".app-header",
+summary:"You mapped who uses and controls each zone, caught a draft that put an incident log with the wrong employer, and left every legal allocation question for the client and counsel.",
+steps:[
+{target:"#main-content",before:function(){document.querySelector('.nav-btn[data-module=m1]').click()},title:"One property, many employers",
+ text:"A fictional office complex. Several employers, contractors and vendors work in the same parking structure, lobbies and docks. Try the Property Archetype menu at the top.",
+ checks:["The counts come from the zone register, not from estimates.","The roster holds organizations and roles only, no individual people."]},
+{target:"#main-content",before:function(){document.querySelector('.nav-btn[data-module=m2]').click()},title:"Zone register",
+ text:"Each zone lists its band, public access, how many employers use it and how many control facts are unknown. Click a row to inspect it.",
+ checks:["Shared-use zones are used by two or more employers.","Unknown control facts are flagged for fact intake, not guessed."]},
+{target:"#main-content",before:function(){document.querySelector('.nav-btn[data-module=m5]').click()},title:"Control facts and routing rules",
+ text:"Who maintains, controls access and holds authority in each zone. Ten routing rules turn the facts into questions or referrals.",
+ checks:["When two or more employers use a zone, each employer's hazard review should include it."]},
+{target:"#main-content",before:function(){document.querySelector('.nav-btn[data-module=m6]').click()},title:"Contract security and janitorial: catch the error",
+ text:"An AI assistant drafted a coordination note about the contract security company. Compare it with the vendor table.",
+ catchIt:{prompt:"Which line in the draft is wrong?",
+  draft:"Draft note: (1) The security company records incidents involving its own officers in its own violent incident log. (2) It gives a copy of that log to the controlling employer at the site. (3) Because the property manager controls the site, the property manager keeps the log instead and the security company keeps none.",
+  options:[
+   {t:"Line 1: security logs its own officers' incidents",correct:false,why:"The vendor table says the security company logs them, because its employees experienced the incident. Line 1 matches."},
+   {t:"Line 2: a copy goes to the controlling employer",correct:false,why:"The vendor table says the controlling employer gets a copy. Line 2 matches."},
+   {t:"Line 3: the property manager keeps the log instead",correct:true,why:"The employer whose employees experienced the incident keeps the log and shares a copy (Labor Code 6401.9(d)(1)(C)). Control of the site does not move the log."}]},
+ gate:"I corrected line 3. How roles are split between employers is a question for the client and counsel."},
+{target:"#main-content",before:function(){document.querySelector('.nav-btn[data-module=m8]').click()},title:"Log copy sharing record",
+ text:"An administrative record of when log copies were shared and with whom. It holds no incident details or personal data.",
+ checks:["The client and counsel designate the recipient. Gary does not."]},
+{target:"#main-content",before:function(){document.querySelector('.nav-btn[data-module=m9]').click()},title:"Change triggers and actions",
+ text:"A new tenant, new hours, construction or a lighting outage each trigger a review action with an owner and a due date. Try adding one.",
+ checks:["Every review action has an owner role and a due date."]},
+{target:"#main-content",before:function(){document.querySelector('.nav-btn[data-module=m11]').click()},title:"Readiness walk log",
+ text:"Walk entries record neutral observations, such as dim lighting on a ramp, without hazard conclusions. A walk can open a follow-up action.",
+ checks:["Observations are neutral; hazard conclusions belong to qualified specialists."],
+ gate:"Before any client use: Gary organizes the facts and walks; counsel reviews role allocation; facilities and security specialists review anything engineering-related."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 

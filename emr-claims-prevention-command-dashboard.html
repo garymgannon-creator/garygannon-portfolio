@@ -58,6 +58,40 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"EMR and Claims Prevention Command Dashboard",
+minutes:8,
+summary:"You read the EMR method with its record labels, caught a broker note that misstated a reserve, separated proposed Cal/OSHA rules from current law and found the site that is out of step.",
+steps:[
+{target:"#tab-overview",before:function(){document.querySelector('.tab[data-tab=overview]').click()},title:"Overview: label every number",
+ text:"The EMR trend and the improvement figure come from Gary's own records. Every number on this page carries its label.",
+ checks:["The EMR trend is from my own records, not independently audited.","Savings are modeled from stated assumptions, not guaranteed."]},
+{target:"#tab-methodology",before:function(){document.querySelector('.tab[data-tab=methodology]').click()},title:"The method, in nine steps",
+ text:"Loss-history monitoring, reserve questions, return to work, modified duty, provider coordination and direct communication with the injured worker.",
+ checks:["Loss history is ordered monthly or quarterly to project the EMR before renewal.","No adverse action against an employee for filing a claim."]},
+{target:"#tab-claims",before:function(){document.querySelector('.tab[data-tab=claims]').click()},title:"Reserve review: catch the error",
+ text:"An AI assistant drafted a note to the broker from the claims queue. Compare it with the table.",
+ catchIt:{prompt:"Which line in the draft is wrong?",
+  draft:"Draft to broker: (1) FICT-001: the reserve appears high; please ask the carrier what supports it. (2) FICT-002: we are waiting for an updated medical status. (3) FICT-003: the reserve appears high; please request a reduction.",
+  options:[
+   {t:"Line 1: FICT-001 reserve appears high",correct:false,why:"The queue shows an inquiry pending on FICT-001, so line 1 matches."},
+   {t:"Line 2: FICT-002 waiting on medical status",correct:false,why:"The queue shows FICT-002 under review, awaiting updated medical status, so line 2 matches."},
+   {t:"Line 3: FICT-003 reserve appears high",correct:true,why:"The queue shows FICT-003's reserve was confirmed appropriate. Asking for a reduction would damage credibility with the carrier."}]},
+ gate:"I corrected line 3. The accountable owner reviews every carrier or broker message before it goes out."},
+{target:"#tab-rtw",before:function(){document.querySelector('.tab[data-tab=rtw]').click()},title:"Return to work and modified duty",
+ text:"Modified-duty openings by role, and how many are filled. An open seat is a way back to work that the treating physician should know about.",
+ checks:["I can see which modified-duty openings are still unfilled."]},
+{target:"#tab-proposed",before:function(){document.querySelector('.tab[data-tab=proposed]').click()},title:"Proposed Cal/OSHA penalty rules",
+ text:"Cal/OSHA has proposed egregious and enterprise-wide violation rules. They are not adopted. Current section 336 still governs.",
+ checks:["The draft names an experience modifier above 125% and an IIPP that is not operative.","This is proposed text, not a requirement or a prediction."]},
+{target:"#tab-proposed table:last-of-type",before:function(){document.querySelector('.tab[data-tab=proposed]').click()},title:"Multi-site consistency",
+ text:"Same program, three fictional sites. Site C runs an older IIPP version with no inspection, no correction log and no supervisor training record.",
+ checks:["A difference between sites is a question for the safety owner and counsel, not a finding."],
+ gate:"Before anything reaches a client: Gary organizes the records, and the broker, carrier and counsel answer the insurance and legal questions."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 

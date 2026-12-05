@@ -214,6 +214,40 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"Shift-Change and Off-Hours Readiness Checklist",
+minutes:8,
+summary:"You walked a shift handoff, caught an AI shift summary that marked an unreviewed entry as reviewed, and turned every unchecked item into a gap with an owner.",
+steps:[
+{target:"#h-s1",title:"Shift-change handoff",
+ text:"The outgoing and incoming officers complete this together. Tick the items on the page that a fictional handoff covered.",
+ checks:["Open incidents, changed instructions, equipment and vehicle are handed off.","A supervisor reads and signs the handoff record."]},
+{target:"#h-s2",title:"Dispatch log: catch the error",
+ text:"An AI assistant summarized last night's dispatch log for the morning supervisor. Compare it with the sample entries.",
+ catchIt:{prompt:"Which line in the summary is wrong?",
+  draft:"AI shift summary: (1) 22:14, Unit 4 found the east gate latch open at Site A and locked it. (2) 23:40, Unit 2 contacted a tenant employee picking up a laptop at Site B. (3) All three entries have been reviewed by a supervisor.",
+  options:[
+   {t:"Line 1: the east gate at 22:14",correct:false,why:"The 22:14 entry says exactly that, so line 1 matches."},
+   {t:"Line 2: the tenant employee at 23:40",correct:false,why:"The 23:40 entry says exactly that, so line 2 matches."},
+   {t:"Line 3: all three entries reviewed",correct:true,why:"The 01:05 noise check is still Pending. A summary that says otherwise hides an open item from day shift."}]},
+ gate:"I corrected line 3. The supervisor reads the full log, not just the AI summary, before signing."},
+{target:"#h-s3",title:"Records handling",
+ text:"Who can see or change the log, how it is backed up, and how long it is kept.",
+ checks:["The retention period is set by employer policy and confirmed with counsel. This page states none."]},
+{target:"#h-s5",title:"Off-hours readiness",
+ text:"Night, weekend and holiday crews often get the least training. These items check that they get the same handoff and reporting routes as day shift.",
+ checks:["Every shift knows the violence-prevention reporting route.","Any safety concern in an AI-drafted report is copied word for word, never summarized."]},
+{target:"#h-s4",title:"Gaps to close",
+ text:"Every unchecked item above appears here. Give each one an owner and a due date.",
+ checks:["Each gap gets an owner and a due date."]},
+{target:"#h-lim",title:"Limits",
+ text:"This checklist organizes daily records. It does not decide what a law, license or contract requires.",
+ checks:["Nothing is saved; reloading clears every entry."],
+ gate:"Before a client uses this: Gary fits the checklist to the client's posts, and counsel confirms any legal requirement."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 <div class="wrap">
