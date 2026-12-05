@@ -194,6 +194,41 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"Wage & Hour / PAGA Exposure Screening Tracker",
+minutes:10,
+launchAfter:".topbar",
+summary:"You worked the break rules, caught a wrong premium count before it reached a manager, separated the PAGA statute from any prediction, and found the missing reasonable-steps record.",
+steps:[
+{target:"#breaks",title:"Meal and rest breaks for one shift",
+ text:"Change the shift length (try 10, then 10.5) and the duty-free question. Watch the required meal and rest breaks update.",
+ checks:["A shift over 10 hours needs a second meal break.","Rest breaks must be fully duty-free: no radio, phone or post coverage (Augustus, 2016)."]},
+{target:"#premium",title:"Missed-break premiums: catch the error",
+ text:"A supervisor's AI assistant drafted a premium note for payroll. Compare it with Labor Code 226.7 as described on the page.",
+ catchIt:{prompt:"Which line in the draft is wrong?",
+  draft:"Draft to payroll: (1) Each premium hour is paid at the employee's regular rate. (2) A day with both a missed meal break and a missed rest break earns one premium hour in total. (3) No more than two premium hours per employee per workday.",
+  options:[
+   {t:"Line 1: paid at the regular rate",correct:false,why:"The page says one additional hour at the employee's regular rate, so line 1 matches."},
+   {t:"Line 2: one premium hour for both",correct:true,why:"Section 226.7 counts a meal premium and a separate rest premium. A day with both earns two hours, not one."},
+   {t:"Line 3: two-hour daily cap",correct:false,why:"The page states a cap of two premium hours per employee per workday, so line 3 matches."}]},
+ gate:"I corrected line 2 and sent the note back for review. Payroll changes need a human decision, not an AI draft."},
+{target:"#classify",title:"Exempt or non-exempt: two tests, not one",
+ text:"Try a salary under and over the threshold, then switch the duties answer to No. Switch the figures year to 2027.",
+ checks:["Salary alone never makes a job exempt; the duties test must also be met.","The general threshold is $70,304 in 2026 and $72,384 from January 1, 2027."]},
+{target:"#paga",title:"PAGA: gather facts for counsel",
+ text:"Six facts counsel will ask for. This list organizes facts. It does not say whether any violation occurred.",
+ checks:["I can name the facts to gather: group, pay frequency, prior findings, steps taken, duration and cure, premiums paid."]},
+{target:"#pagaRules",title:"What the statute says about penalties",
+ text:"Read the rule table, then change the fictional inputs in the illustration below it. The figure is arithmetic on the statute's structure, not a prediction.",
+ checks:["The default is $100 per aggrieved employee per pay period, halved when payroll is weekly.","The 15% and 30% caps depend on reasonable steps; whether they apply is counsel's call."]},
+{target:"#steps",title:"Reasonable-steps records",
+ text:"Four records the statute names as examples. Change a date and watch the status change. A blank date shows Missing.",
+ checks:["The corrective-action log is Missing in this fictional record.","The 12-month status window is a readiness habit, not a statutory deadline."],
+ gate:"Before anything reaches the client: Gary organizes the records and questions, and employment counsel decides what they mean."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 <div style="background:#1B2A4A;color:#fff;text-align:center;padding:10px 16px;font-weight:700;letter-spacing:0.4px;font-size:0.85rem;">

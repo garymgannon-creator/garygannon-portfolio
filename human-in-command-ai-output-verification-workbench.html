@@ -270,6 +270,49 @@
         }
     </style>
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"Human-in-Command AI Output Verification Workbench",
+minutes:10,
+onStart:function(){closeModal('howToUseModal')},
+summary:"You followed AI drafts from the register to the review queue, caught a draft that claimed a decision AI cannot make, and saw where decision rights, sources and follow-up actions are recorded.",
+steps:[
+{target:"#view-overview",before:function(){switchTab('overview')},title:"Executive overview",
+ text:"A fictional company, North Valley Services, uses AI to draft and organize work. The overview shows what is waiting on people.",
+ checks:["I can see the use cases, outputs awaiting review and specialist flags.","The Human-in-Command principle: AI drafts, people decide."]},
+{target:"#view-usecases",before:function(){switchTab('usecases')},title:"AI use-case register",
+ text:"Every AI use is listed with its owner, status and whether it needs a specialist review flag. Try the filters.",
+ checks:["Each use case has an accountable owner."]},
+{target:"#view-reviewqueue",before:function(){switchTab('reviewqueue')},title:"Open a review task",
+ text:"Click any row in the queue. The task shows what AI did, what AI did not determine, and the human review checklist. Close it when you have read it.",
+ requires:{test:function(){if(document.getElementById('reviewDetailsModal').style.display==='flex')window.__wtOpened=true;return window.__wtOpened===true},hint:"Open one review task to continue"},
+ checks:["AI did not determine legal, employment, payroll, safety or any final business decision.","A human records the decision."]},
+{target:"#view-reviewqueue",before:function(){closeModal('reviewDetailsModal')},title:"Management summary: catch the error",
+ text:"An AI assistant drafted a summary for the leadership meeting. Check it against what the review task said.",
+ catchIt:{prompt:"Which line must not be released?",
+  draft:"Draft summary: (1) Several AI drafts are waiting for human review. (2) Items with a Specialist Review Flag go to the accountable owner to decide on specialist review. (3) AI reviewed the overtime records and determined the payroll outcome is final.",
+  options:[
+   {t:"Line 1: drafts waiting for review",correct:false,why:"The queue shows drafts waiting on people, so line 1 is fine."},
+   {t:"Line 2: specialist flags go to the owner",correct:false,why:"The page says a flag is a neutral prompt for the accountable owner, so line 2 is fine."},
+   {t:"Line 3: AI determined the payroll outcome",correct:true,why:"AI does not determine payroll outcomes or any final decision. Return the draft for revision."}]},
+ gate:"I returned the draft for revision. A named human approves release."},
+{target:"#view-decisionrights",before:function(){switchTab('decisionrights')},title:"Decision rights",
+ text:"The matrix separates what AI may draft from who holds decision authority.",
+ checks:["AI assistance does not transfer decision authority.","A Specialist Review Flag is a prompt, not a legal or compliance conclusion."]},
+{target:"#view-evidence",before:function(){switchTab('evidence')},title:"Source record check",
+ text:"Every AI draft traces to a source with a date, a purpose and a limitation note. Read the source quality questions.",
+ checks:["If content holds sensitive personal, health, claim or financial data, AI use stops."]},
+{target:"#view-exceptions",before:function(){switchTab('exceptions')},title:"Exceptions and follow-up actions",
+ text:"Gaps and paused workflows get an owner and a due date. Try the filters: Due in 7 Days, Paused, Specialist Flags.",
+ checks:["Each open action has an owner and a due date."]},
+{target:"#view-reporting",before:function(){switchTab('reporting')},title:"Reporting and export",
+ text:"Generate the management summary or meeting agenda. Exports are fictional data only.",
+ checks:["I generated or previewed one report."],
+ gate:"Before a client uses any of this: Gary sets up the workflow with the client, and the client's named reviewers make every decision. Not a technical AI audit or certification."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
+<style>body.wt-open{height:auto;overflow:auto}body.wt-open .app-body{overflow:visible;flex:none}body.wt-open .main-content{overflow-x:auto;min-width:0}body.wt-open .sidebar{display:none}</style>
 </head>
 <body>
 <div style="background:#1B2A4A;color:#fff;text-align:center;padding:10px 16px;font-weight:700;letter-spacing:0.4px;font-size:0.85rem;">
