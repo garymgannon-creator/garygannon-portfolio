@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Readiness Intake Walkthrough: 10 Steps, 5 Human Gates — Illustrative Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-canvas: #F7F9FB; --bg-panel: #FFFFFF; --bg-panel-2: #EEF2F6; --border: #D8DEE4;
+    --text-primary: #14202B; --text-secondary: #4A5A68;
+    --brand-navy: #1B3A5C; --accent: #C9701A;
+    --status-critical: #B3261E; --status-critical-bg: #FBEAE9;
+    --status-warning: #A15C00; --status-warning-bg: #FDF1E0;
+    --status-ok: #1E6B3A; --status-ok-bg: #E9F5EC;
+    --auto: #0D5E4D; --auto-bg: #E3F4EF;
+    --ai: #4B2F86; --ai-bg: #EEE8F8;
+    --client: #174A7C; --client-bg: #E3EEFB;
+    --radius: 4px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:var(--bg-canvas); color:var(--text-primary); font-family:'IBM Plex Sans', sans-serif; font-size:17px; line-height:1.6; }
+  h1,h2,h3 { font-family:'Source Serif 4', serif; font-weight:600; margin:0 0 0.4em 0; color: var(--brand-navy); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 36px 26px 90px; }
+  .persistent-banner { background: var(--status-warning-bg); border: 1px solid var(--status-warning); padding: 12px 18px; border-radius: var(--radius); font-size: 0.9rem; margin-bottom: 24px; }
+  .persistent-banner strong { color: var(--status-warning); }
+  .kicker { font-family:'IBM Plex Mono', monospace; font-size: 0.82rem; color: var(--accent); margin-bottom: 8px; }
+  header p { color: var(--text-secondary); margin-top: 8px; max-width: 760px; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0; }
+  .kpi-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+  .kpi-num { font-family: 'Source Serif 4', serif; font-size: 1.5rem; }
+  .kpi-num.ok { color: var(--status-ok); } .kpi-num.warn { color: var(--status-warning); }
+  .kpi-lbl { font-size: 0.74rem; color: var(--text-secondary); font-family: 'IBM Plex Mono', monospace; }
+
+  .layout { display: grid; grid-template-columns: 290px 1fr; gap: 18px; align-items: start; }
+  .steps { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; }
+  .phase-lbl { font-family:'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--text-secondary); padding: 8px 8px 2px; letter-spacing: 0.5px; }
+  .step-btn { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; background: none; border: none; border-radius: var(--radius); padding: 7px 8px; font: inherit; font-size: 0.86rem; color: var(--text-primary); cursor: pointer; }
+  .step-btn:disabled { color: #9AA6B2; cursor: not-allowed; }
+  .step-btn.current { background: var(--bg-panel-2); font-weight: 600; }
+  .num { flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--border); color: var(--text-primary); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 600; }
+  .step-btn.done .num { background: var(--status-ok); color: #fff; }
+  .step-btn.current .num { background: var(--brand-navy); color: #fff; }
+  .step-btn.stopped .num { background: var(--status-critical); color: #fff; }
+  .gate-tag { margin-left: auto; font-family:'IBM Plex Mono', monospace; font-size: 0.66rem; background: var(--accent); color: #fff; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+
+  .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
+  .chip { font-family:'IBM Plex Mono', monospace; font-size: 0.74rem; padding: 2px 9px; border-radius: 10px; }
+  .chip.client { background: var(--client-bg); color: var(--client); }
+  .chip.gary { background: var(--status-warning-bg); color: var(--status-warning); }
+  .chip.auto { background: var(--auto-bg); color: var(--auto); }
+  .chip.ai { background: var(--ai-bg); color: var(--ai); }
+  .chip.tool { background: var(--bg-panel-2); color: var(--text-secondary); }
+  .chip.gate { background: var(--accent); color: #fff; }
+  .art { background: var(--bg-canvas); border: 1px dashed var(--border); border-radius: var(--radius); padding: 14px 16px; margin: 14px 0; font-size: 0.92rem; }
+  .art h4 { margin: 0 0 8px; font-family:'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--text-secondary); font-weight: 500; letter-spacing: 0.4px; }
+  .art table { width: 100%; border-collapse: collapse; }
+  .art td { padding: 4px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .art td:first-child { color: var(--text-secondary); width: 40%; }
+  .note-ok { color: var(--status-ok); font-weight: 600; }
+  .note-warn { color: var(--status-warning); font-weight: 600; }
+  .note-crit { color: var(--status-critical); font-weight: 600; }
+  .gatebox { border: 1.5px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; margin-top: 14px; background: #FFF8EF; }
+  .gatebox label { display: flex; gap: 8px; align-items: flex-start; font-size: 0.9rem; margin: 4px 0; }
+  button.action { background: var(--accent); color: #fff; border: none; padding: 11px 20px; border-radius: var(--radius); font-weight: 600; font-size: 0.93rem; cursor: pointer; }
+  button.action:disabled { background: #D9B48E; cursor: not-allowed; }
+  button.secondary { background: transparent; border: 1px solid var(--brand-navy); color: var(--brand-navy); padding: 10px 18px; border-radius: var(--radius); font-size: 0.9rem; cursor: pointer; margin-left: 8px; }
+  button.stop { background: transparent; border: 1px solid var(--status-critical); color: var(--status-critical); padding: 10px 18px; border-radius: var(--radius); font-size: 0.9rem; cursor: pointer; margin-left: 8px; }
+  .btn-row { margin-top: 16px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .redact { background: var(--ai-bg); color: var(--ai); padding: 0 4px; border-radius: 3px; font-family:'IBM Plex Mono', monospace; font-size: 0.85rem; }
+  .strike { text-decoration: line-through; color: var(--status-critical); }
+
+  .log { margin-top: 18px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; }
+  .log ol { margin: 6px 0 0; padding-left: 20px; font-size: 0.86rem; }
+  .log li { margin-bottom: 3px; }
+  .lim { margin-top: 22px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; font-size: 0.9rem; }
+  .lim ul { margin: 6px 0 0; padding-left: 20px; }
+  .footer-block { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--text-secondary); }
+  .footer-block .cred { color: var(--text-primary); font-weight: 600; margin-bottom: 6px; }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } .kpi-row { grid-template-columns: 1fr 1fr; } .split { grid-template-columns: 1fr; } .wrap { padding: 26px 16px 70px; } }
+</style>
+<meta name="description" content="A clickable walkthrough of a 10-step readiness intake with 5 human gates: free business tools carry the paperwork, no AI sits in the intake pipe, and AI drafts only from a de-identified copy. Fictional company; planned setup.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Readiness Intake Walkthrough: 10 Steps, 5 Human Gates">
+<meta property="og:description" content="How a readiness request moves from first contact to delivered work: no AI in the intake pipe, five human approval gates, and AI drafting only from a de-identified copy. Fictional company; planned setup.">
+<meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/readiness-intake-walkthrough.html">
+<meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/readiness-intake-walkthrough.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/review-status.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="persistent-banner">
+    <strong>Fictional Demonstration — Planned Setup, December 2026.</strong> Every company, person and message on this page is fictional. Nothing here connects to a form, CRM, mailbox or AI service; the page runs entirely in your browser and stores nothing. The real intake form and automation are scheduled to be built and tested with fictional entries only.
+  </div>
+
+  <div class="kicker">GARY M. GANNON — READINESS INTAKE WALKTHROUGH</div>
+  <header>
+    <h1>How a readiness request moves: 10 steps, 5 human gates</h1>
+    <p>Follow one fictional California employer from first contact to delivered work. Free business tools carry the paperwork, no AI sits in the intake pipe, and nothing moves past a gate until a person approves it. Click through the steps; each gate needs an explicit approval.</p>
+  </header>
+
+  <div class="kpi-row">
+    <div class="kpi-card"><div class="kpi-num" id="kStep">1 / 10</div><div class="kpi-lbl">CURRENT STEP</div></div>
+    <div class="kpi-card"><div class="kpi-num ok" id="kGates">0 / 5</div><div class="kpi-lbl">HUMAN GATES APPROVED</div></div>
+    <div class="kpi-card"><div class="kpi-num ok">0</div><div class="kpi-lbl">MESSAGES SENT AUTOMATICALLY</div></div>
+    <div class="kpi-card"><div class="kpi-num" id="kCatch">0</div><div class="kpi-lbl">AI ERRORS CAUGHT AND LOGGED</div></div>
+  </div>
+
+  <div class="layout">
+    <nav class="steps" id="stepNav" aria-label="Steps"></nav>
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+
+  <div class="log">
+    <h3 style="font-size:1.05rem;">Activity record</h3>
+    <div style="font-size:0.82rem;color:var(--text-secondary);">Every action, who took it, and whether anything left the building. In the real setup this trail lives in the CRM record, the client folder and the email history.</div>
+    <ol id="log"></ol>
+  </div>
+
+  <div class="lim">
+    <strong>Limits of this prototype</strong>
+    <ul>
+      <li>Front-end only, fictional data, no backend, no tracking and no connection to any vendor service. Tool names show where each step would run; no vendor endorses or partners with this practice.</li>
+      <li>Shows a planned process, not a deployed system. Screenshots of a tested run with fictional entries will replace the mock-ups once the setup is built.</li>
+      <li>The deliverable in step 10 is readiness documentation and human-review support. It is not legal advice, compliance certification, an AI audit or a guarantee of any outcome.</li>
+      <li>Release-review status: draft for human review before publication.</li>
+    </ul>
+  </div>
+
+  <div class="footer-block">
+    <div class="cred">Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Gannon Compliance Group (launching)</div>
+    This is an illustrative prototype using fictional data. AI may draft, organize or flag information; a named human reviews, approves and sends everything. Gary M. Gannon does not guarantee eligibility, funding, reimbursement, or approval.
+    <br><br>
+    <em>Strategic Intelligence — Not Legal Counsel (CA B&amp;P Sections 6125-6126)</em>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var CO = 'Sierra Vista Property Services (fictional)';
+  var steps = [
+    { phase: 'A. FIND AND ASK', title: 'A free value piece', who: [['gary','Gary posts'],['client','Prospect reads']], tools: ['LinkedIn','Google Drive link'],
+      body: '<p>Gary publishes a short, useful resource. Here, the operations manager at a fictional Fresno County property management company reads a one-page workplace violence prevention readiness snapshot shared on LinkedIn.</p>' +
+        '<div class="art"><h4>LINKEDIN POST (FICTIONAL MOCK-UP)</h4><b>Is your workplace violence prevention plan written, trained and reviewed?</b><br>Most small employers have a template. Fewer have training records and an annual review date. One-page snapshot attached. Questions welcome.</div>',
+      log: 'Gary posted a public resource. Nothing sent to any individual.' },
+    { phase: '', title: 'Readiness Snapshot form', who: [['client','Prospect']], tools: ['Tally form'],
+      body: '<p>Eight questions, business facts only. A note above Submit asks for no employee names or personal details.</p>' +
+        '<div class="art"><h4>READINESS SNAPSHOT — SUBMITTED ANSWERS (FICTIONAL)</h4><table>' +
+        '<tr><td>Company</td><td>' + CO + '</td></tr><tr><td>Contact name and role</td><td>Dana R. (fictional), Operations Manager</td></tr>' +
+        '<tr><td>Work email</td><td>dana@example.com</td></tr><tr><td>California city or county</td><td>Fresno County</td></tr>' +
+        '<tr><td>Industry</td><td>Property management</td></tr><tr><td>Employees in California</td><td>50 to 249</td></tr>' +
+        '<tr><td>Topics</td><td>Workplace violence prevention plan; AI use and rollout</td></tr><tr><td>Where things stand</td><td>A template only</td></tr></table>' +
+        '<div style="margin-top:8px;font-size:0.85rem;" class="note-ok">No employee names, incident details or health information requested.</div></div>',
+      log: 'Prospect submitted 8 business-fact answers.' },
+    { phase: '', title: 'Free general checklist', who: [['client','Prospect']], tools: ['Tally thank-you page'],
+      body: '<p>The thank-you page offers a general checklist. It is identical for every visitor and was reviewed by Gary before the form went live, so no tailored advice is generated for a business nobody has looked at.</p>' +
+        '<div class="art"><h4>THANK-YOU PAGE (FICTIONAL MOCK-UP)</h4>Thank you. Gary M. Gannon reads every submission personally and will reply by email. In the meantime, here is a general readiness checklist: plan owner named, hazards reviewed, training records kept, incident log in place, annual review date set.</div>',
+      log: 'Prospect received the same general checklist every visitor gets.' },
+    { phase: 'B. AUTOMATIC HANDOFF — PAPERWORK ONLY', title: 'The paperwork moves itself', who: [['auto','Automation (no AI)']], tools: ['Make','HubSpot CRM','Google Drive','Gmail draft'],
+      body: '<p>An automation service does four clerical things and stops. No message goes to the prospect, no contract is created and no AI step runs.</p>' +
+        '<div class="art"><h4>WHAT THE AUTOMATION CREATED (FICTIONAL)</h4><table>' +
+        '<tr><td>HubSpot contact</td><td>Dana R., ' + CO + '</td></tr>' +
+        '<tr><td>HubSpot deal</td><td>"Sierra Vista Property Services - Readiness Snapshot", stage: New inquiry</td></tr>' +
+        '<tr><td>Google Drive folder</td><td>Sierra Vista Property Services - 2026-12-05</td></tr>' +
+        '<tr><td>Gmail</td><td><span class="note-warn">DRAFT</span> addressed to Gary only, containing the 8 answers. <span class="note-ok">Not sent.</span></td></tr></table></div>',
+      log: 'Automation created a CRM contact, a deal, a folder and an email draft to Gary. Sent to prospect: nothing.' },
+    { phase: 'C. GARY DECIDES', title: 'Fit and a personal reply', gate: 1, who: [['gary','Gary']], tools: ['Gmail'],
+      body: '<p>Gary reads the submission himself and decides whether it is a fit. If it is, he writes a personal reply with the property-management one-pager. If not, he says so and points to a better resource.</p>' +
+        '<div class="art"><h4>GARY\'S REPLY (FICTIONAL)</h4>Dana, thanks for the snapshot. A template is a common starting point. Attached is a one-page guide for property management companies, covering shared sites, vendor staff and after-hours coverage. If it helps, I can walk through it with you on a 20-minute call.</div>',
+      checks: ['I read the full submission myself.', 'The request fits readiness and documentation support, not a legal question.', 'I wrote this reply; nothing was auto-generated or auto-sent.'],
+      log: 'Gate 1 approved by Gary: fit confirmed, personal reply sent by Gary.' },
+    { phase: '', title: 'Scope on a discovery call', gate: 2, who: [['gary','Gary'],['client','Client']], tools: ['Google Calendar / Meet'],
+      body: '<p>A short call to agree the written deliverables and timeline. Scope is set by a person, not by a form score.</p>' +
+        '<div class="art"><h4>SCOPE SUMMARY (FICTIONAL)</h4><table><tr><td>Deliverables</td><td>Readiness gap list against the written plan; training-record checklist; annual review calendar; questions to bring to counsel</td></tr>' +
+        '<tr><td>Out of scope</td><td>Legal opinions, compliance certification, behavioral threat assessment, incident investigation</td></tr><tr><td>Timeline</td><td>Two weeks after signed agreement</td></tr></table></div>',
+      checks: ['Deliverables are written and specific.', 'Out-of-scope items are stated, with referral to qualified specialists where needed.'],
+      log: 'Gate 2 approved by Gary: scope agreed on the call.' },
+    { phase: '', title: 'Agreement and payment', gate: 3, who: [['gary','Gary sends'],['client','Client signs and pays']], tools: ['DocuSign or PDF','Client\'s bank'],
+      body: '<p>Gary sends the agreement himself after scope is agreed. The client pays by business check or ACH. Nothing is generated or sent automatically.</p>' +
+        '<div class="art"><h4>STATUS (FICTIONAL)</h4><table><tr><td>Agreement</td><td>Sent by Gary; signed by client</td></tr><tr><td>Payment</td><td>Business ACH received</td></tr><tr><td>HubSpot deal stage</td><td>Engaged (updated by Gary)</td></tr></table></div>',
+      checks: ['I sent the agreement personally, matching the agreed scope.', 'Payment received before work begins.'],
+      log: 'Gate 3 approved by Gary: agreement sent by Gary, signed; payment received.' },
+    { phase: 'D. DO THE WORK', title: 'Detailed intake', who: [['client','Client']], tools: ['Second Tally form'],
+      body: '<p>A second short form collects the business facts the work needs. Anything sensitive is discussed on a call and never typed into a form.</p>' +
+        '<div class="art"><h4>DETAILED INTAKE (FICTIONAL EXCERPT)</h4><table><tr><td>Sites</td><td>3 apartment communities, Fresno County</td></tr><tr><td>Shifts</td><td>Office hours plus after-hours on-call maintenance</td></tr>' +
+        '<tr><td>Current documents</td><td>Plan template (2024); no training sign-in sheets found</td></tr><tr><td>Plan owner</td><td>Operations Manager</td></tr></table>' +
+        '<div style="margin-top:8px;font-size:0.85rem;" class="note-ok">Incident specifics: discussed by phone, not entered here.</div></div>',
+      log: 'Client submitted detailed business facts. Sensitive details handled by phone.' },
+    { phase: '', title: 'Draft from a de-identified copy', gate: 4, who: [['gary','Gary'],['ai','AI drafts']], tools: ['Claude','Google Docs or Word'], deid: true,
+      body: '<p>Gary makes a working copy with names replaced by role labels and site codes. The AI drafting assistant works only from official sources, industry notes and that copy. Gary checks every line, then adds the real names himself, outside the AI tool.</p>',
+      checks: ['The AI received only the de-identified copy.', 'I checked every citation against the primary source.', 'Real names were added by me in Docs or Word, not in the AI tool.'],
+      log: 'Gate 4 approved by Gary: draft reviewed line by line; real names added outside the AI tool.' },
+    { phase: '', title: 'Delivery', gate: 5, who: [['gary','Gary approves and sends']], tools: ['Gmail','Gemini Notebook (optional)'],
+      body: '<p>Gary approves the final documents and sends them himself. Where it helps training, he adds a short audio or slide explainer built only from fictional examples.</p>' +
+        '<div class="art"><h4>DELIVERY PACKAGE (FICTIONAL)</h4><table><tr><td>Readiness gap list</td><td>Ready</td></tr><tr><td>Training-record checklist</td><td>Ready</td></tr><tr><td>Annual review calendar</td><td>Ready</td></tr><tr><td>Questions for counsel</td><td>Ready</td></tr><tr><td>Optional explainer</td><td>2-minute audio from a fictional example</td></tr></table></div>',
+      checks: ['Every document matches the agreed scope.', 'Every document carries its limits and the not-legal-advice notice.', 'I am sending this myself.'],
+      log: 'Gate 5 approved by Gary: deliverables sent by Gary.' }
+  ];
+  var state = { cur: 0, maxOpen: 0, done: {}, stopped: null, deid: false, caught: false };
+  var nav = document.getElementById('stepNav'), panel = document.getElementById('panel'), logEl = document.getElementById('log');
+
+  function log(i, text, cls) {
+    var li = document.createElement('li');
+    li.innerHTML = '<b>Step ' + (i + 1) + ':</b> ' + text;
+    if (cls) { li.className = cls; }
+    logEl.appendChild(li);
+  }
+  function gatesDone() { var n = 0; steps.forEach(function (s, i) { if (s.gate && state.done[i]) { n++; } }); return n; }
+  function kpis() {
+    document.getElementById('kStep').textContent = (state.cur + 1) + ' / 10';
+    document.getElementById('kGates').textContent = gatesDone() + ' / 5';
+    document.getElementById('kCatch').textContent = state.caught ? '1' : '0';
+  }
+  function renderNav() {
+    var h = '';
+    steps.forEach(function (s, i) {
+      if (s.phase) { h += '<div class="phase-lbl">' + s.phase + '</div>'; }
+      var cls = 'step-btn' + (i === state.cur ? ' current' : '') + (state.done[i] ? ' done' : '') + (state.stopped === i ? ' stopped' : '');
+      var dis = (i > state.maxOpen || (state.stopped !== null && i > state.stopped)) ? ' disabled' : '';
+      h += '<button class="' + cls + '" data-i="' + i + '"' + dis + '><span class="num">' + (state.done[i] ? '&#10003;' : (i + 1)) + '</span>' + s.title + (s.gate ? '<span class="gate-tag">GATE ' + s.gate + '</span>' : '') + '</button>';
+    });
+    nav.innerHTML = h;
+    Array.prototype.forEach.call(nav.querySelectorAll('.step-btn'), function (b) {
+      b.addEventListener('click', function () { state.cur = +b.getAttribute('data-i'); render(); });
+    });
+  }
+  function deidBlock() {
+    var before = 'Dana Rivera reports that tenant <u>Mark Ellison</u> threatened maintenance tech <u>Luis Ortega</u> at <u>Sierra Vista Oaks</u> after hours.';
+    var after = 'Plan owner reports that <span class="redact">Tenant-1</span> threatened <span class="redact">Maintenance Tech-1</span> at <span class="redact">Site A</span> after hours.';
+    var h = '<div class="art"><h4>DE-IDENTIFICATION (FICTIONAL NAMES)</h4><div class="split"><div><b>Working note (stays with Gary)</b><br>' + before + '</div>' +
+      '<div><b>Copy given to the AI</b><br>' + (state.deid ? after : '<span style="color:var(--text-secondary)">Not created yet.</span>') + '</div></div>' +
+      (state.deid ? '' : '<div class="btn-row"><button class="secondary" id="deidBtn" style="margin-left:0">Replace names with role labels and site codes</button></div>') + '</div>';
+    if (state.deid) {
+      h += '<div class="art"><h4>AI DRAFT EXCERPT — GARY\'S LINE-BY-LINE CHECK</h4>' +
+        '<p style="margin:0 0 6px;">"California employers must keep a written workplace violence prevention plan under ' + (state.caught ? '<span class="strike">Labor Code section 6401.7</span> <b>Labor Code section 6401.9</b>' : '<b>Labor Code section 6401.7</b>') + ', with training records and a violent incident log."</p>' +
+        (state.caught ? '<div class="note-ok">Good catch logged: the AI cited section 6401.7 (the injury and illness prevention program section). Gary corrected it to 6401.9 and logged it in the AI Good-Catch and Near-Miss Register.</div>'
+          : '<div class="note-warn">Check this citation against the primary source before approving.</div><div class="btn-row"><button class="secondary" id="catchBtn" style="margin-left:0">Check the citation and log a good catch</button></div>') + '</div>';
+    }
+    return h;
+  }
+  function render() {
+    var s = steps[state.cur], i = state.cur;
+    var chips = s.who.map(function (w) { return '<span class="chip ' + w[0] + '">' + w[1] + '</span>'; }).join('') +
+      s.tools.map(function (t) { return '<span class="chip tool">' + t + '</span>'; }).join('') + (s.gate ? '<span class="chip gate">HUMAN GATE ' + s.gate + '</span>' : '');
+    var h = '<div class="kicker">STEP ' + (i + 1) + ' OF 10</div><h2>' + s.title + '</h2><div class="meta">' + chips + '</div>' + s.body + (s.deid ? deidBlock() : '');
+    if (state.stopped === i) {
+      h += '<div class="gatebox" style="border-color:var(--status-critical);background:var(--status-critical-bg)"><b class="note-crit">Stopped at this gate.</b> Gary decided not to proceed. Nothing further happens, and the record shows why. <div class="btn-row"><button class="secondary" id="resetBtn" style="margin-left:0">Restart the walkthrough</button></div></div>';
+    } else if (state.done[i]) {
+      h += '<div class="btn-row"><span class="note-ok">' + (s.gate ? 'Gate ' + s.gate + ' approved.' : 'Step complete.') + '</span>' + (i < 9 ? ' <button class="secondary" id="nextBtn">Go to step ' + (i + 2) + ' &rarr;</button>' : '') + '</div>';
+      if (i === 9) { h += '<div class="gatebox" style="border-color:var(--status-ok);background:var(--status-ok-bg)"><b class="note-ok">Walkthrough complete.</b> Five gates approved by a person, zero messages sent automatically' + (state.caught ? ', one AI error caught and logged' : '') + '. <div class="btn-row"><button class="secondary" id="resetBtn" style="margin-left:0">Restart</button></div></div>'; }
+    } else if (s.gate) {
+      h += '<div class="gatebox"><b>Human gate ' + s.gate + ': Gary must confirm before anything moves.</b>' +
+        s.checks.map(function (c, k) { return '<label><input type="checkbox" class="gchk" data-k="' + k + '"> ' + c + '</label>'; }).join('') +
+        (s.deid && !(state.deid && state.caught) ? '<div class="note-warn" style="font-size:0.85rem;margin-top:6px;">Finish the de-identification and the citation check above first.</div>' : '') +
+        '<div class="btn-row"><button class="action" id="approveBtn" disabled>Approve gate ' + s.gate + '</button><button class="stop" id="stopBtn">Stop here</button></div></div>';
+    } else {
+      h += '<div class="btn-row"><button class="action" id="approveBtn">Mark step ' + (i + 1) + ' complete</button></div>';
+    }
+    panel.innerHTML = h;
+    wire(); renderNav(); kpis();
+  }
+  function complete(i) {
+    state.done[i] = true; log(i, steps[i].log);
+    if (i < 9) { state.maxOpen = Math.max(state.maxOpen, i + 1); }
+    render();
+  }
+  function wire() {
+    var i = state.cur, s = steps[i];
+    var ap = document.getElementById('approveBtn');
+    var chks = panel.querySelectorAll('.gchk');
+    function upd() {
+      if (!ap) { return; }
+      var all = Array.prototype.every.call(chks, function (c) { return c.checked; });
+      var extra = s.deid ? (state.deid && state.caught) : true;
+      ap.disabled = s.gate ? !(all && extra) : false;
+    }
+    Array.prototype.forEach.call(chks, function (c) { c.addEventListener('change', upd); });
+    if (ap) { ap.addEventListener('click', function () { complete(i); }); upd(); }
+    var st = document.getElementById('stopBtn');
+    if (st) { st.addEventListener('click', function () { state.stopped = i; log(i, 'Gary stopped the process at gate ' + s.gate + '. Nothing further was sent or created.', 'note-crit'); render(); }); }
+    var nx = document.getElementById('nextBtn');
+    if (nx) { nx.addEventListener('click', function () { state.cur = i + 1; render(); window.scrollTo({ top: document.querySelector('.layout').offsetTop - 10, behavior: 'smooth' }); }); }
+    var dz = document.getElementById('deidBtn');
+    if (dz) { dz.addEventListener('click', function () { state.deid = true; log(i, 'Gary created a de-identified copy (role labels and site codes). Only this copy went to the AI drafting assistant.'); render(); }); }
+    var cb = document.getElementById('catchBtn');
+    if (cb) { cb.addEventListener('click', function () { state.caught = true; log(i, 'Good catch: AI cited Labor Code 6401.7; Gary corrected it to 6401.9 and logged it in the Good-Catch register.', 'note-ok'); render(); }); }
+    var rs = document.getElementById('resetBtn');
+    if (rs) { rs.addEventListener('click', function () { state = { cur: 0, maxOpen: 0, done: {}, stopped: null, deid: false, caught: false }; logEl.innerHTML = ''; render(); }); }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
