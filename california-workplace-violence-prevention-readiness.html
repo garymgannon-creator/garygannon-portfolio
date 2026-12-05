@@ -100,6 +100,52 @@ footer .strong{color:var(--fg);font-weight:700}
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"California Workplace Violence Prevention Readiness",
+minutes:10,
+summary:"You separated law in force from draft text, routed coverage questions to counsel, read evidence status without calling it compliance, and caught a wrong retention period before it reached the client.",
+steps:[
+{target:"#h-now",title:"Start with what is law today",
+ text:"You are reviewing records for a fictional employer, Example Co. Read the two columns. The left column is in force today. The right column is a September 2026 draft that may change.",
+ checks:["Labor Code 6401.9 (SB 553) has been operative since July 1, 2024.","The draft Title 8 section 3343 is not a requirement yet, so nothing on the right is scored."]},
+{target:"#h-cov",title:"Who is covered? Screen, don't decide",
+ text:"Answer the exemption questions for Example Co. The screen does not decide coverage. It sorts questions for a lawyer.",
+ checks:["I answered the questions on the screen.","Any Yes or Unsure goes to qualified legal counsel, not to me."]},
+{target:"#h-rev",title:"Read the readiness review",
+ text:"Twenty-one line items, each tied to a subdivision of 6401.9 or 6401.7. Try the Status filter and the three-site view.",
+ checks:["Evidenced, Partially Evidenced and Not Evidenced describe the records on hand.","None of these labels is a compliance finding."]},
+{target:"#h-types",title:"Four violence types in the hazard review",
+ text:"The plan must address hazards for each of the four types defined in 6401.9(a)(6). This table shows which ones the fictional record actually considered.",
+ checks:["I can see which types the fictional hazard review does not show as considered."]},
+{target:"#h-log",title:"Check the violent incident log",
+ text:"Tick the fields a sample log entry includes. Section 6401.9(d)(2) lists what the log must hold.",
+ checks:["The log omits personal identifying information about the people involved.","It still records who completed the entry (name, job title, date)."]},
+{target:"#h-train",title:"Training content",
+ text:"Training is due when the plan starts, every year after, and when a new hazard appears or the plan changes. It must fit employees' education, literacy and language.",
+ checks:["I checked the six training topics against the sample.","Training includes live questions and answers with a knowledgeable person."]},
+{target:"#h-ret",title:"Records and retention: catch the error",
+ text:"An assistant drafted a records note for Example Co. Compare it with the retention table on the page before anything goes out.",
+ catchIt:{prompt:"Which line in the draft note is wrong?",
+  draft:"Draft note to Example Co.: (1) Keep hazard identification and correction records for 5 years. (2) Keep training records for 1 year. (3) Keep violent incident logs for 1 year.",
+  options:[
+   {t:"Line 1: hazard records, 5 years",correct:false,why:"The table shows 5 years under 6401.9(f)(1), so line 1 matches."},
+   {t:"Line 2: training records, 1 year",correct:false,why:"The table shows 1 year under 6401.9(f)(2), so line 2 matches."},
+   {t:"Line 3: violent incident logs, 1 year",correct:true,why:"6401.9(f)(3) sets 5 years for violent incident logs. The draft copied the training period. Fix it before review."}]},
+ gate:"I corrected line 3 to 5 years and approve the note for the client's own review. Nothing goes out unreviewed."},
+{target:"#h-act",title:"Priority actions and the 30/60/90 roadmap",
+ text:"The roadmap is built from the evidence gaps above. Priority means a missing record, not legal risk.",
+ checks:["I can name the first three gaps Example Co. should close."]},
+{target:"#h-ev",title:"Evidence register: label every claim",
+ text:"Each item carries a label: client-reported, evidence gap, operational observation or verified fact. A client's say-so is not evidence until a record backs it.",
+ checks:["EV-001 (plan at the HR office) is client-reported and still needs to be verified.","EV-003 shows why the log needs identifiers removed."]},
+{target:"#h-next",title:"What Gary M. Gannon would do next",
+ text:"Four illustrative service concepts. Each states its scope limit. None is a compliance service, legal review or certification.",
+ checks:["I see the scope limit on each concept."],
+ gate:"Before anything reaches a client: Gary reviews the work, and counsel reviews coverage and legal questions."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
