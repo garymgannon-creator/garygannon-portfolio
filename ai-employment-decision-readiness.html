@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AI Employment-Decision Readiness Record — Gary M. Gannon</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg-canvas: #F7F9FB;
+    --bg-panel: #FFFFFF;
+    --bg-panel-2: #EEF2F6;
+    --border: #D8DEE4;
+    --text-primary: #14202B;
+    --text-secondary: #4A5A68;
+    --brand-navy: #1B3A5C;
+    --accent: #C9701A;
+    --status-critical: #B3261E;
+    --status-critical-bg: #FBEAE9;
+    --status-warning: #A15C00;
+    --status-warning-bg: #FDF1E0;
+    --status-ok: #1E6B3A;
+    --status-ok-bg: #E9F5EC;
+    --radius: 4px;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-head: Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 600; margin: 0 0 0.4em 0; color: var(--brand-navy); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 90px; }
+  @media (min-width: 640px) { .wrap { padding: 40px 26px 90px; } }
+
+  .banner {
+    background: var(--status-warning-bg);
+    border: 1px solid var(--status-warning);
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    margin-bottom: 26px;
+    color: var(--text-primary);
+  }
+  .banner strong { color: var(--status-warning); }
+
+  .noscript-note {
+    background: var(--status-critical-bg);
+    border: 1px solid var(--status-critical);
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 26px;
+    font-size: 0.95rem;
+  }
+
+  .kicker { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 8px; letter-spacing: 0.04em; }
+  header h1 { font-size: 1.7rem; max-width: 700px; }
+  @media (min-width: 640px) { header h1 { font-size: 1.85rem; } }
+  header p { color: var(--text-secondary); max-width: 680px; margin-top: 10px; font-size: 1.02rem; }
+
+  .progress-block {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 26px 0;
+    box-shadow: 0 2px 6px rgba(20, 32, 43, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .progress-block .count { font-family: var(--font-head); font-size: 1.15rem; color: var(--brand-navy); white-space: nowrap; }
+  .progress-block .bar { flex: 1 1 140px; height: 8px; background: var(--bg-panel-2); border-radius: 4px; overflow: hidden; min-width: 120px; }
+  .progress-block .bar-fill { height: 100%; width: 0%; background: var(--brand-navy); border-radius: 4px; transition: width 0.2s ease; }
+  .progress-block button {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border: 1px solid var(--brand-navy);
+    background: var(--brand-navy);
+    color: #FFFFFF;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .progress-block button:hover { background: #254b73; }
+  .progress-block button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .copy-status { font-size: 0.85rem; color: var(--status-ok); flex-basis: 100%; }
+  .copy-status.err { color: var(--status-warning); }
+
+  .plain-text-out {
+    width: 100%;
+    min-height: 220px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin: 0 0 26px;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+  }
+
+  section.block {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 20px 16px;
+    margin-bottom: 26px;
+  }
+  @media (min-width: 640px) { section.block { padding: 24px 26px 18px; } }
+  section.block h2 { font-size: 1.25rem; }
+  section.block > p.section-note { color: var(--text-secondary); font-size: 0.95rem; margin: 0 0 14px; }
+
+  ul.check-list { list-style: none; margin: 0; padding: 0; }
+  ul.check-list li { border-top: 1px solid var(--border); }
+  ul.check-list li:first-child { border-top: none; }
+  ul.check-list label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 4px; cursor: pointer; }
+  ul.check-list input[type="checkbox"] {
+    accent-color: var(--brand-navy);
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    flex: 0 0 auto;
+  }
+  ul.check-list .item-text { font-size: 0.98rem; }
+  ul.check-list .item-text strong { color: var(--brand-navy); }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    background: var(--status-warning-bg);
+    color: var(--status-warning);
+    border: 1px solid var(--status-warning);
+    border-radius: 999px;
+    padding: 1px 10px;
+    margin-left: 6px;
+    white-space: normal;
+  }
+
+  .table-scroll { overflow-x: auto; margin-top: 16px; }
+  table.sample { border-collapse: collapse; width: 100%; font-size: 0.85rem; min-width: 640px; }
+  table.sample caption { text-align: left; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); padding-bottom: 8px; }
+  table.sample th, table.sample td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+  table.sample th { background: var(--bg-panel-2); font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary); }
+  table.sample td.pending { color: var(--status-warning); font-style: italic; }
+  table.sample td.reviewed { color: var(--status-ok); }
+
+  .gaps-none {
+    background: var(--status-ok-bg);
+    border: 1px solid var(--status-ok);
+    color: var(--status-ok);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 0.95rem;
+  }
+  ul.gaps-list { list-style: none; margin: 0; padding: 0; }
+  ul.gaps-list li {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--status-critical);
+    border-radius: var(--radius);
+    background: var(--bg-canvas);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .gap-head { font-size: 0.95rem; margin-bottom: 8px; }
+  .gap-head .gap-section { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); display: block; margin-bottom: 2px; }
+  .gap-fields { display: flex; gap: 14px; flex-wrap: wrap; }
+  .gap-fields .field { display: flex; flex-direction: column; gap: 2px; }
+  .gap-fields label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); }
+  .gap-fields input {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    min-width: 170px;
+  }
+  .gap-fields input:focus-visible { outline: 2px solid var(--brand-navy); outline-offset: 1px; }
+  .gaps-memo { font-size: 0.85rem; color: var(--text-secondary); margin: 12px 0 0; }
+
+  .limitations {
+    background: var(--bg-panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand-navy);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 26px;
+    font-size: 0.93rem;
+  }
+  .limitations h2 { font-size: 1.05rem; margin-bottom: 8px; }
+  .limitations ul { margin: 0; padding-left: 20px; }
+  .limitations li { margin-bottom: 6px; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  footer .legal { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-primary); margin-bottom: 6px; }
+</style>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Employment-Decision Readiness Record">
+<meta property="og:description" content="A tool-by-tool readiness record for California's CPPA automated decisionmaking rules in employment: ADMT test, pre-use notice, opt-out or appeal, risk assessment dates, and an AB 1405 panel on telling a review from an AI audit. Fictional data.">
+<meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/ai-employment-decision-readiness.html">
+<meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/ai-employment-decision-readiness.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  table.cal { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  table.cal th, table.cal td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.cal th { background: var(--bg-panel-2); font-weight: 600; }
+  table.cal select, .asof input { font: inherit; padding: 3px 6px; border: 1px solid var(--border); border-radius: 4px; max-width: 100%; }
+  td.ok { color: var(--status-ok); background: var(--status-ok-bg); }
+  td.warn { color: var(--status-warning); background: var(--status-warning-bg); }
+  td.bad { color: var(--status-critical); background: var(--status-critical-bg); font-weight: 600; }
+  .table-scroll { overflow-x: auto; }
+  .asof { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+  .lbl { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--border); background: var(--bg-panel-2); color: var(--text-secondary); margin-left: 4px; }
+  .lbl.v { border-color: var(--status-ok); color: var(--status-ok); background: var(--status-ok-bg); }
+  .lbl.g { border-color: var(--brand-navy); color: var(--brand-navy); }
+  .lbl.x { border-color: var(--status-warning); color: var(--status-warning); background: var(--status-warning-bg); }
+  ul.plain { margin: 0; padding-left: 20px; } ul.plain li { margin-bottom: 6px; }
+  .summary-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 14px; }
+  .summary-kpi div { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; background: var(--bg-canvas); text-align: center; }
+  .summary-kpi b { display: block; font-family: var(--font-head); font-size: 1.4rem; color: var(--brand-navy); }
+  .summary-kpi span { font-size: 0.8rem; color: var(--text-secondary); }
+  .aidraft { border: 1px dashed var(--border); border-radius: var(--radius); padding: 10px 14px; background: var(--bg-panel-2); font-size: 0.9rem; }
+  .hbox label { display: block; font-size: 0.8rem; margin-bottom: 4px; }
+  #toolTable { table-layout: fixed; min-width: 760px; } #toolTable select { width: 100%; }
+  #toolTable th:nth-child(1) { width: 24%; } #toolTable th:nth-child(2) { width: 18%; } #toolTable th:nth-child(3) { width: 22%; } #toolTable th:nth-child(4) { width: 36%; }
+  .res { font-weight: 600; padding: 2px 6px; border-radius: 4px; margin-bottom: 6px; } .res.bad { color: var(--status-critical); background: var(--status-critical-bg); } .res.warn { color: var(--status-warning); background: var(--status-warning-bg); } .res.ok { color: var(--status-ok); background: var(--status-ok-bg); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .two div { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; background: var(--bg-canvas); }
+</style>
+<script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+"title": "AI Employment-Decision Readiness Record",
+"minutes": 9,
+"summary": "You tested whether each fictional tool is ADMT used for a significant employment decision, saw how the three human-involvement elements change the answer, caught a vendor claim that a manager's approval click is enough, read the 2027 and 2028 dates, and used the AB 1405 panel to tell a document review from an AI audit.",
+"steps": [
+{
+"target": "#h-a0",
+"title": "Is the employer covered?",
+"text": "The CPPA's ADMT rules apply to a 'business' under the CCPA. One test is annual gross revenue above $26,625,000 (the 2025 CPI-adjusted figure). Applicants and employees who are California residents are consumers under the CCPA.",
+"checks": [
+"Revenue is one of several CCPA business tests; counsel confirms coverage.",
+"The fictional employer reports $48 million in revenue."
+]
+},
+{
+"target": "#h-a1",
+"title": "Tool inventory",
+"text": "Five fictional tools. For each, pick the decision it feeds and tick the human-involvement elements that are really in place. A tool is ADMT when it replaces or substantially replaces human decisionmaking.",
+"checks": [
+"Human involvement needs all three: the reviewer knows how to interpret the output, reviews it and other relevant information, and has authority to make or change the decision (7001(e)(1)).",
+"Spreadsheets and calculators are excluded when they don't replace human decisionmaking (7001(e)(3))."
+]
+},
+{
+"target": "#h-a2",
+"title": "Vendor claim: catch the error",
+"text": "The ranking tool's vendor sent a short compliance summary. Compare it with the definition in section 2.",
+"catchIt": {
+"prompt": "Which line in the vendor summary is wrong?",
+"draft": "Vendor summary: (1) Hiring is a significant decision under the CPPA rules. (2) Because a recruiter clicks 'approve' on every ranked shortlist, our tool is not ADMT. (3) Businesses already using ADMT for significant decisions must comply by January 1, 2027.",
+"options": [
+{
+"t": "Line 1: hiring is a significant decision",
+"correct": false,
+"why": "7001(ddd)(4)(A) lists hiring. Line 1 matches."
+},
+{
+"t": "Line 2: an approval click means not ADMT",
+"correct": true,
+"why": "Human involvement requires a reviewer who knows how to interpret the output, actually reviews it with other relevant information, and has authority to change the decision. A click on a ranked list does not show the first two."
+},
+{
+"t": "Line 3: comply by January 1, 2027",
+"correct": false,
+"why": "7200(b) sets January 1, 2027 for ADMT already in use. Line 3 matches."
+}
+]
+},
+"gate": "I corrected line 2. The employer documents the three human-involvement elements, or treats the tool as ADMT."
+},
+{
+"target": "#h-a3",
+"title": "Dates",
+"text": "Three dates drive the work.",
+"checks": [
+"January 1, 2027: ADMT already in use for significant decisions must comply (7200(b)).",
+"December 31, 2027: risk assessments for processing begun before 2026; April 1, 2028: first submission to the Agency (7155(b), 7157)."
+]
+},
+{
+"target": "#h-a4",
+"title": "Reviewer or auditor?",
+"text": "AB 1405 regulates people who sell covered AI audits; it puts no duty on employers. Use the panel to ask the right questions of anyone offering an 'AI audit'.",
+"checks": [
+"A document review can organize records and gaps; it cannot validate a model or test for bias.",
+"Ask any AI auditor about registration, method, independence and data access."
+],
+"gate": "Before a client uses this: Gary fits the inventory to the employer's real tools, and counsel confirms CCPA coverage, exceptions and notice text."
+}
+]
+};
+</script>
+<script src="assets/walkthrough.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner" role="note">
+    <strong>Prototype on fictional data. Human review required. Not legal advice, a compliance certification, a bias audit or model validation. Research current as of December 6, 2026 (CPPA regulations text effective January 2026 and CPI adjustment page, printed December 5, 2026). Version 2026-12-06, released for the portfolio after owner review by Gary M. Gannon.</strong>
+  </div>
+
+  <noscript>
+    <div class="noscript-note">JavaScript is off in this browser, so the tool results and dates will not appear. The rules, sources and limits below are still readable.</div>
+  </noscript>
+
+  <header>
+    <div class="kicker">GARY M. GANNON · RESPONSIBLE AI READINESS PROTOTYPE</div>
+    <h1>AI Employment-Decision Readiness Record</h1>
+    <p>A front-end working model for a fictional California employer that uses five software tools around hiring, scheduling and performance. It applies the California Privacy Protection Agency's rules on automated decisionmaking technology (ADMT) to each tool: is it ADMT, is the decision significant, what notice, opt-out or appeal and access steps follow, and when a risk assessment is due. A final panel explains what AB 1405 means for anyone buying an "AI audit." Every company, tool and number on this page is fictional.</p>
+  </header>
+
+  <section class="block" aria-labelledby="h-a0">
+    <h2 id="h-a0">1. Is the employer covered?</h2>
+    <div class="asof"><label for="rev"><strong>Annual gross revenue ($):</strong></label> <input type="number" id="rev" min="0" step="100000" value="48000000" style="width:11em"> <span id="revOut" class="section-note"></span></div>
+    <ul class="plain">
+      <li>One test for a CCPA "business" is annual gross revenue above $26,625,000, as adjusted for CPI under Civil Code 1798.199.95(d) (Civil Code 1798.140(d)(1); CPPA CPI adjustment page). <span class="lbl v">Verified Current Requirement</span> The other tests, and whether the employer is a business, are for counsel.</li>
+      <li>"Significant decision" includes employment or independent contracting opportunities or compensation: hiring; allocation or assignment of work and compensation; promotion; and demotion, suspension and termination (CPPA regulations 7001(ddd)(4)). <span class="lbl v">Verified Current Requirement</span></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-a1">
+    <h2 id="h-a1">2. Tool inventory</h2>
+    <div class="summary-kpi" aria-live="polite">
+      <div><b id="kADMT">0</b><span>tools treated as ADMT for a significant decision</span></div>
+      <div><b id="kRA">0</b><span>tools needing a risk assessment</span></div>
+      <div><b id="kNotice">0</b><span>pre-use notices to prepare</span></div>
+    </div>
+    <p class="section-note">ADMT means technology that processes personal information and uses computation to replace or substantially replace human decisionmaking. Human involvement requires all three: the reviewer knows how to interpret and use the output, reviews and analyzes it and other relevant information, and has authority to make or change the decision (7001(e)(1)). <span class="lbl v">Verified Current Requirement</span></p>
+    <div class="table-scroll"><table class="cal" id="toolTable"><thead><tr><th>Fictional tool and use</th><th>Decision it feeds</th><th>Human involvement in place</th><th>Result and next steps</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="block" aria-labelledby="h-a2">
+    <h2 id="h-a2">3. Vendor summary to review</h2>
+    <p>The ranking tool's vendor sent a short compliance summary. A person reviews it before it is relied on.</p>
+    <div class="aidraft"><strong>Vendor summary:</strong> (1) Hiring is a significant decision under the CPPA rules. (2) Because a recruiter clicks "approve" on every ranked shortlist, our tool is not ADMT. (3) Businesses already using ADMT for significant decisions must comply by January 1, 2027.</div>
+    <p class="section-note">Use the guided walkthrough to check the summary against section 2.</p>
+  </section>
+
+  <section class="block" aria-labelledby="h-a3">
+    <h2 id="h-a3">4. Dates</h2>
+    <div class="table-scroll"><table class="cal" id="dateTable"><thead><tr><th>Date</th><th>Days from Dec 6, 2026</th><th>What is due</th><th>Rule</th></tr></thead><tbody></tbody></table></div>
+    <ul class="plain" style="margin-top:10px">
+      <li>A pre-use notice explains the specific purpose in plain language and the right to opt out, or how to appeal to a human reviewer where the appeal exception is used (7220). <span class="lbl v">Verified Current Requirement</span></li>
+      <li>Opt-out exceptions include a human appeal with a reviewer who can overturn the decision, and narrow hiring and work-allocation exceptions where the tool works for its purpose and does not unlawfully discriminate (7221(b)). <span class="lbl v">Verified Current Requirement</span></li>
+      <li>Risk assessments are reviewed at least every three years, updated within 45 days of a material change, and kept for as long as the processing continues or five years after the assessment is completed, whichever is later (7155). <span class="lbl v">Verified Current Requirement</span></li>
+      <li>Civil Rights Council rules on automated-decision systems under FEHA (effective October 1, 2025) add record-keeping duties, reported as four years. <span class="lbl x">Verify</span></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-a4">
+    <h2 id="h-a4">5. Reviewer or auditor? (AB 1405)</h2>
+    <div class="two">
+      <div><strong>A document review (what Gary offers)</strong><br>Organizes the tool inventory, notices, appeal steps, risk-assessment records and gaps, with a human-review design. It does not test a model, measure bias or certify anything.</div>
+      <div><strong>A covered AI audit</strong><br>A technical evaluation of an AI system by an auditor. AB 1405 regulates those auditors, with state registration from January 1, 2029. It places no duty on employers. <span class="lbl x">Verify</span> (statute not re-read for this version)</div>
+    </div>
+    <p style="margin-top:10px"><strong>Questions to ask anyone selling an "AI audit":</strong></p>
+    <ul class="plain">
+      <li>What exactly will you test, with what data, and what method?</li>
+      <li>Are you independent of the vendor whose tool you are testing?</li>
+      <li>Will you be registered when registration applies, and what will your report conclude, and not conclude?</li>
+      <li>Who sees the applicant and employee data, and how is it protected?</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-a5">
+    <h2 id="h-a5">6. Where AI fits, and where it stops</h2>
+    <ul class="plain">
+      <li><strong>AI-supported:</strong> drafting the inventory, plain-language notice drafts and the appeal instructions.</li>
+      <li><strong>AI plus a person:</strong> every notice and risk-assessment draft is checked by the employer and counsel.</li>
+      <li><strong>Person only:</strong> hiring, scheduling, pay, promotion and discipline decisions, and the decision to rely on any exception. Applicant and employee personal data never goes into a public AI tool.</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-src">
+    <h2 id="h-src">Sources</h2>
+    <ul class="plain">
+      <li>California Privacy Protection Agency, CCPA regulations (Cal. Code Regs., tit. 11, § 7000 et seq.), text effective January 2026, printed December 5, 2026: sections 7001(e) and (ddd), 7150, 7155, 7157, 7200, 7220 and 7221. <span class="lbl v">Verified Current Requirement</span></li>
+      <li>CPPA, CPI Adjustment page (cppa.ca.gov/regulations/cpi_adjustment.html), printed December 5, 2026: $26,625,000 for Civil Code 1798.140(d)(1).</li>
+      <li>AB 1405 (AI auditor registration) and the Civil Rights Council ADS rules: summarized from Gary's research records; not re-read for this version. <span class="lbl x">Verify</span></li>
+    </ul>
+  </section>
+
+  <section class="limitations" aria-labelledby="h-lim">
+    <h2 id="h-lim">Limitations</h2>
+    <ul>
+      <li>This record does not decide whether a company is a CCPA business, whether a tool is ADMT, or whether an exception applies. Counsel decides.</li>
+      <li>It is not a bias audit, model validation, technical AI review, privacy assessment or compliance certification, and it is never called an AI audit.</li>
+      <li>In-memory only: nothing is saved or sent. Reloading the page restores the fictional sample.</li>
+    </ul>
+  </section>
+
+<div class="client-line" style="max-width:68ch;margin:24px auto;padding:14px 18px;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;color:#1F2937;font-size:0.92rem;line-height:1.5;">These are the current rules, with citations, for you to review yourself or with your attorney. Penalties depend on facts and are not certain. If you would like help building your tool inventory and documenting the human-review steps you already have, I can assist. Gary M. Gannon does not guarantee eligibility, funding, reimbursement, or approval.</div>
+  <footer>
+    <div class="legal">Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126)</div>
+    <div>Prototype on fictional data. In-memory only; nothing is saved.</div>
+    <div>Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Gannon Compliance Group (launching). ISO/IEC 42001 coursework complete; examination pending.</div>
+    <div>Gary M. Gannon provides non-legal operational-readiness, documentation, workflow-design and training-support services. No technical AI review, model validation, bias testing, privacy assessment or compliance sign-off.</div>
+    <div>Contact: gary.m.gannon@gmail.com · <a href="index.html">Back to the portfolio</a></div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var TOOLS = [{"n": "Applicant ranking tool (fictional vendor)", "use": "Scores and ranks applicants; recruiter interviews the top 10.", "d": "hire", "h": [0, 0, 1], "pre2026": true, "obs": false}, {"n": "Auto-scheduling module", "use": "Assigns shifts and overtime from availability and a reliability score.", "d": "alloc", "h": [1, 0, 0], "pre2026": true, "obs": false}, {"n": "Productivity flag dashboard", "use": "Flags workers for coaching from scanner rates; managers decide, using other records.", "d": "term", "h": [1, 1, 1], "pre2026": false, "obs": true}, {"n": "Payroll spreadsheet", "use": "Calculates pay from approved timecards.", "d": "", "h": [1, 1, 1], "pre2026": true, "obs": false}, {"n": "HR policy chatbot", "use": "Answers employee questions about handbook policies.", "d": "", "h": [1, 1, 1], "pre2026": false, "obs": false}];
+  var D = {"": "None (not a significant decision)", "hire": "Hiring", "alloc": "Allocation or assignment of work", "comp": "Compensation", "promo": "Promotion", "term": "Demotion, suspension or termination"};
+  var TODAY='2026-12-06';
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function parse(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+  function days(a,b){return Math.round((b-a)/864e5);}
+  function nice(d){return d.toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'});}
+  var HL=['Knows how to interpret the output','Reviews output and other information','Has authority to change the decision'];
+  function evalTool(t){
+    var sig=!!t.d, human=t.h[0]&&t.h[1]&&t.h[2];
+    var admt=sig && !human;
+    var ra=admt || t.obs;
+    var steps=[];
+    if(admt){
+      steps.push('Pre-use notice with the specific purpose (7220).');
+      steps.push(t.d==='hire'?'Opt-out, or human appeal, or the narrow hiring exception if it fits (7221(b)(1)-(2)).':(t.d==='alloc'||t.d==='comp')?'Opt-out, or human appeal, or the narrow allocation and compensation exception if it fits (7221(b)(1), (3)).':'Opt-out, or a human appeal with authority to overturn (7221(b)(1)).');
+      steps.push('Access-request process (7222).');
+    }
+    if(ra) steps.push('Risk assessment '+(t.pre2026?'by December 31, 2027 (7155(b))':'before the processing starts (7155(a)(1))')+(t.obs&&!admt?'; inference from systematic observation of workers (7150(b)(4)).':'.'));
+    if(!admt&&sig) steps.push('Keep a record showing the three human-involvement elements.');
+    if(!sig) steps.push('Not a significant decision. Keep it on the inventory and recheck if its use changes.');
+    return {admt:admt,ra:ra,steps:steps};
+  }
+  function render(){
+    var tb=document.querySelector('#toolTable tbody');tb.innerHTML='';var a=0,r=0;
+    TOOLS.forEach(function(t,i){
+      var e=evalTool(t); if(e.admt)a++; if(e.ra)r++;
+      var sel='<select data-i="'+i+'" aria-label="Decision for '+esc(t.n)+'">'+Object.keys(D).map(function(k){return '<option value="'+k+'"'+(t.d===k?' selected':'')+'>'+esc(D[k])+'</option>';}).join('')+'</select>';
+      var hb='<div class="hbox">'+HL.map(function(l,j){return '<label><input type="checkbox" data-i="'+i+'" data-j="'+j+'"'+(t.h[j]?' checked':'')+'> '+l+'</label>';}).join('')+'</div>';
+      var res=e.admt?'ADMT for a significant decision':(t.d?'Human involvement documented: not ADMT':'Not a significant decision');
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td><strong>'+esc(t.n)+'</strong><br>'+esc(t.use)+'</td><td>'+sel+'</td><td>'+hb+'</td><td><div class="res '+(e.admt?'bad':(t.d?'warn':'ok'))+'">'+res+'</div><ul class="plain">'+e.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul></td>';
+      tb.appendChild(tr);
+    });
+    tb.querySelectorAll('select').forEach(function(s){s.addEventListener('change',function(){TOOLS[+s.dataset.i].d=s.value;render();});});
+    tb.querySelectorAll('input[type=checkbox]').forEach(function(c){c.addEventListener('change',function(){TOOLS[+c.dataset.i].h[+c.dataset.j]=c.checked?1:0;render();});});
+    document.getElementById('kADMT').textContent=a;document.getElementById('kRA').textContent=r;document.getElementById('kNotice').textContent=a;
+  }
+  function rev(){var v=+document.getElementById('rev').value||0;document.getElementById('revOut').textContent=v>26625000?'Above the $26,625,000 revenue test.':'At or below the $26,625,000 revenue test; check the other CCPA tests with counsel.';}
+  var DATES=[['2027-01-01','ADMT already used for significant decisions must comply with Article 11','7200(b)'],['2027-12-31','Risk assessments for processing begun before January 1, 2026 and still continuing','7155(b)'],['2028-04-01','First submission of risk-assessment information to the Agency','7157']];
+  var dt=document.querySelector('#dateTable tbody');
+  DATES.forEach(function(r){var tr=document.createElement('tr');tr.innerHTML='<td>'+nice(parse(r[0]))+'</td><td>'+days(parse(TODAY),parse(r[0]))+'</td><td>'+esc(r[1])+'</td><td>'+r[2]+'</td>';dt.appendChild(tr);});
+  document.getElementById('rev').addEventListener('input',rev);
+  rev();render();
+})();
+</script>
+</body>
+</html>
