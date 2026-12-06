@@ -4,7 +4,7 @@
 window.PORTFOLIO_REVIEW = {
   lastReviewed: '2026-12-04',
   cadence: '',
-  pages: {}
+  pages: { 'ppo-compliance-readiness-calendar.html': '2026-12-05' }
 };
 (function () {
   'use strict';
