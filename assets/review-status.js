@@ -4,10 +4,14 @@
 window.PORTFOLIO_REVIEW = {
   lastReviewed: '2026-12-04',
   cadence: '',
+  pages: { 'ppo-compliance-readiness-calendar.html': '2026-12-05', 'ppo-three-lane-task-map.html': '2026-12-06', 'ppo-sb553-guard-at-client-site.html': '2026-12-06' }
+  pages: { 'ppo-sb553-guard-at-client-site.html': '2026-12-06' }
+=======
   pages: { 'ppo-compliance-readiness-calendar.html': '2026-12-05', 'ppo-three-lane-task-map.html': '2026-12-06' }
   pages: { 'ppo-three-lane-task-map.html': '2026-12-06' }
 =======
   pages: { 'ppo-compliance-readiness-calendar.html': '2026-12-05' }
+>>>>>>> origin/main
 >>>>>>> origin/main
 };
 (function () {
