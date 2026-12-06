@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>California Pay Data Report Readiness Checker — Gary M. Gannon</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg-canvas: #F7F9FB;
+    --bg-panel: #FFFFFF;
+    --bg-panel-2: #EEF2F6;
+    --border: #D8DEE4;
+    --text-primary: #14202B;
+    --text-secondary: #4A5A68;
+    --brand-navy: #1B3A5C;
+    --accent: #C9701A;
+    --status-critical: #B3261E;
+    --status-critical-bg: #FBEAE9;
+    --status-warning: #A15C00;
+    --status-warning-bg: #FDF1E0;
+    --status-ok: #1E6B3A;
+    --status-ok-bg: #E9F5EC;
+    --radius: 4px;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-head: Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 600; margin: 0 0 0.4em 0; color: var(--brand-navy); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 90px; }
+  @media (min-width: 640px) { .wrap { padding: 40px 26px 90px; } }
+
+  .banner {
+    background: var(--status-warning-bg);
+    border: 1px solid var(--status-warning);
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    margin-bottom: 26px;
+    color: var(--text-primary);
+  }
+  .banner strong { color: var(--status-warning); }
+
+  .noscript-note {
+    background: var(--status-critical-bg);
+    border: 1px solid var(--status-critical);
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 26px;
+    font-size: 0.95rem;
+  }
+
+  .kicker { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 8px; letter-spacing: 0.04em; }
+  header h1 { font-size: 1.7rem; max-width: 700px; }
+  @media (min-width: 640px) { header h1 { font-size: 1.85rem; } }
+  header p { color: var(--text-secondary); max-width: 680px; margin-top: 10px; font-size: 1.02rem; }
+
+  .progress-block {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 26px 0;
+    box-shadow: 0 2px 6px rgba(20, 32, 43, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .progress-block .count { font-family: var(--font-head); font-size: 1.15rem; color: var(--brand-navy); white-space: nowrap; }
+  .progress-block .bar { flex: 1 1 140px; height: 8px; background: var(--bg-panel-2); border-radius: 4px; overflow: hidden; min-width: 120px; }
+  .progress-block .bar-fill { height: 100%; width: 0%; background: var(--brand-navy); border-radius: 4px; transition: width 0.2s ease; }
+  .progress-block button {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border: 1px solid var(--brand-navy);
+    background: var(--brand-navy);
+    color: #FFFFFF;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .progress-block button:hover { background: #254b73; }
+  .progress-block button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .copy-status { font-size: 0.85rem; color: var(--status-ok); flex-basis: 100%; }
+  .copy-status.err { color: var(--status-warning); }
+
+  .plain-text-out {
+    width: 100%;
+    min-height: 220px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin: 0 0 26px;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+  }
+
+  section.block {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 20px 16px;
+    margin-bottom: 26px;
+  }
+  @media (min-width: 640px) { section.block { padding: 24px 26px 18px; } }
+  section.block h2 { font-size: 1.25rem; }
+  section.block > p.section-note { color: var(--text-secondary); font-size: 0.95rem; margin: 0 0 14px; }
+
+  ul.check-list { list-style: none; margin: 0; padding: 0; }
+  ul.check-list li { border-top: 1px solid var(--border); }
+  ul.check-list li:first-child { border-top: none; }
+  ul.check-list label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 4px; cursor: pointer; }
+  ul.check-list input[type="checkbox"] {
+    accent-color: var(--brand-navy);
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    flex: 0 0 auto;
+  }
+  ul.check-list .item-text { font-size: 0.98rem; }
+  ul.check-list .item-text strong { color: var(--brand-navy); }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    background: var(--status-warning-bg);
+    color: var(--status-warning);
+    border: 1px solid var(--status-warning);
+    border-radius: 999px;
+    padding: 1px 10px;
+    margin-left: 6px;
+    white-space: normal;
+  }
+
+  .table-scroll { overflow-x: auto; margin-top: 16px; }
+  table.sample { border-collapse: collapse; width: 100%; font-size: 0.85rem; min-width: 640px; }
+  table.sample caption { text-align: left; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); padding-bottom: 8px; }
+  table.sample th, table.sample td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+  table.sample th { background: var(--bg-panel-2); font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary); }
+  table.sample td.pending { color: var(--status-warning); font-style: italic; }
+  table.sample td.reviewed { color: var(--status-ok); }
+
+  .gaps-none {
+    background: var(--status-ok-bg);
+    border: 1px solid var(--status-ok);
+    color: var(--status-ok);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 0.95rem;
+  }
+  ul.gaps-list { list-style: none; margin: 0; padding: 0; }
+  ul.gaps-list li {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--status-critical);
+    border-radius: var(--radius);
+    background: var(--bg-canvas);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .gap-head { font-size: 0.95rem; margin-bottom: 8px; }
+  .gap-head .gap-section { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); display: block; margin-bottom: 2px; }
+  .gap-fields { display: flex; gap: 14px; flex-wrap: wrap; }
+  .gap-fields .field { display: flex; flex-direction: column; gap: 2px; }
+  .gap-fields label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); }
+  .gap-fields input {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    min-width: 170px;
+  }
+  .gap-fields input:focus-visible { outline: 2px solid var(--brand-navy); outline-offset: 1px; }
+  .gaps-memo { font-size: 0.85rem; color: var(--text-secondary); margin: 12px 0 0; }
+
+  .limitations {
+    background: var(--bg-panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand-navy);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 26px;
+    font-size: 0.93rem;
+  }
+  .limitations h2 { font-size: 1.05rem; margin-bottom: 8px; }
+  .limitations ul { margin: 0; padding-left: 20px; }
+  .limitations li { margin-bottom: 6px; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  footer .legal { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-primary); margin-bottom: 6px; }
+</style>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="California Pay Data Report Readiness Checker">
+<meta property="og:description" content="Government Code 12999 as amended by SB 1237: the 100-employee tests, the May 12, 2027 filing calendar, the 23 job categories, a completeness check and the penalty ceilings, on a fictional 140-person employer.">
+<meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/pay-data-report-readiness-checker.html">
+<meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/pay-data-report-readiness-checker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  table.cal { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.cal th, table.cal td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.cal th { background: var(--bg-panel-2); font-weight: 600; }
+  table.cal select, .asof input { font: inherit; padding: 3px 6px; border: 1px solid var(--border); border-radius: 4px; max-width: 100%; }
+  td.ok { color: var(--status-ok); background: var(--status-ok-bg); }
+  td.bad { color: var(--status-critical); background: var(--status-critical-bg); font-weight: 600; }
+  .table-scroll { overflow-x: auto; }
+  .asof { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+  .lbl { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--border); background: var(--bg-panel-2); color: var(--text-secondary); margin-left: 4px; }
+  .lbl.v { border-color: var(--status-ok); color: var(--status-ok); background: var(--status-ok-bg); }
+  .lbl.g { border-color: var(--brand-navy); color: var(--brand-navy); }
+  .lbl.x { border-color: var(--status-warning); color: var(--status-warning); background: var(--status-warning-bg); }
+  ul.plain { margin: 0; padding-left: 20px; } ul.plain li { margin-bottom: 6px; }
+  .summary-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 14px; }
+  .summary-kpi div { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; background: var(--bg-canvas); text-align: center; }
+  .summary-kpi b { display: block; font-family: var(--font-head); font-size: 1.4rem; color: var(--brand-navy); }
+  .summary-kpi span { font-size: 0.8rem; color: var(--text-secondary); }
+  .aidraft { border: 1px dashed var(--border); border-radius: var(--radius); padding: 10px 14px; background: var(--bg-panel-2); font-size: 0.9rem; }
+</style>
+<script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+"title": "California Pay Data Report Readiness Checker",
+"minutes": 8,
+"summary": "You tested the 100-employee thresholds, read the May 12, 2027 filing calendar, mapped roles to the 23 job categories, caught an AI note that folded contracted workers into the main report, checked report completeness and read the penalty ceiling as arithmetic, not a prediction.",
+"steps": [
+{
+"target": "#h-p0",
+"title": "Who has to file",
+"text": "Government Code 12999, as amended by SB 1237 (Ch. 1019, Stats. 2026), is operative January 1, 2027. Enter the fictional employer's counts and read both tests.",
+"checks": [
+"A private employer with 100 or more employees files a pay data report.",
+"An employer with 100 or more workers hired through labor contractors in the prior year files a separate report and names the contractors."
+]
+},
+{
+"target": "#h-p1",
+"title": "Filing calendar",
+"text": "The report is due the second Wednesday of May, covering the prior calendar year. The page works the date out and back-plans the work.",
+"checks": [
+"The 2027 filing is due Wednesday, May 12, 2027.",
+"The milestone dates before it are a proposed plan, not legal deadlines."
+]
+},
+{
+"target": "#h-p2",
+"title": "Map roles to job categories",
+"text": "Each role goes into one of the 23 categories in 12999(b)(1). One role is not mapped yet; pick a category and watch the count.",
+"checks": [
+"Every employee in the snapshot must land in one category.",
+"A person confirms each mapping against the job's actual duties."
+]
+},
+{
+"target": "#h-p3",
+"title": "AI note: catch the error",
+"text": "An AI assistant wrote a short readiness note for the HR lead. Compare it with section 1.",
+"catchIt": {
+"prompt": "Which line in the AI note is wrong?",
+"draft": "AI readiness note: (1) We have 140 payroll employees, so we file a pay data report. (2) The 112 workers we used through the staffing agency last year can be added to our main report, so no separate report is needed. (3) The report is due Wednesday, May 12, 2027.",
+"options": [
+{
+"t": "Line 1: 140 employees means we file",
+"correct": false,
+"why": "140 is at least 100 employees, so 12999(a)(1) applies. Line 1 matches."
+},
+{
+"t": "Line 2: contracted workers go in the main report",
+"correct": true,
+"why": "12999(a)(2) requires a separate pay data report for 100 or more workers hired through labor contractors, and the report names the contractors' owners."
+},
+{
+"t": "Line 3: due May 12, 2027",
+"correct": false,
+"why": "May 12, 2027 is the second Wednesday of May 2027. Line 3 matches."
+}
+]
+},
+"gate": "I corrected line 2. The employer prepares a separate labor-contractor report and requests the contractors' pay data in writing."
+},
+{
+"target": "#h-p4",
+"title": "Completeness check",
+"text": "Nine items drawn from 12999(a) to (c). Tick what the fictional employer has finished.",
+"checks": [
+"Median and mean hourly rate and hours worked are often the last items done.",
+"Demographic data stays separate from personnel files."
+]
+},
+{
+"target": "#h-p5",
+"title": "Penalty ceiling",
+"text": "The court may impose up to $100 per employee for a failure to file and up to $1,000 per employee for a later failure, on the department's request.",
+"checks": [
+"These are ceilings, not predictions.",
+"Counsel reviews the report before it is filed."
+],
+"gate": "Before a client uses this: Gary fits it to the employer's HRIS export, the employer's people confirm every mapping, and counsel reviews before filing."
+}
+]
+};
+</script>
+<script src="assets/walkthrough.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner" role="note">
+    <strong>Prototype on fictional data. Human review required. Not legal advice or compliance certification. Research current as of December 6, 2026 (SB 1237, Ch. 1019, Stats. 2026, chaptered text printed December 5, 2026; Government Code 12999 versions on leginfo printed December 5, 2026). Version 2026-12-06, released for the portfolio after owner review by Gary M. Gannon.</strong>
+  </div>
+
+  <noscript>
+    <div class="noscript-note">JavaScript is off in this browser, so the threshold tests, dates and totals will not appear. The rules, sources and limits below are still readable.</div>
+  </noscript>
+
+  <header>
+    <div class="kicker">GARY M. GANNON · CALIFORNIA HR READINESS PROTOTYPE</div>
+    <h1>California Pay Data Report Readiness Checker</h1>
+    <p>A front-end working model for a fictional California employer with 140 payroll employees and 112 workers supplied through a staffing agency last year. It walks through Government Code 12999 as amended by SB 1237 (operative January 1, 2027): who files, when, the 23 job categories, what the report must contain, and the penalty ceilings. Every name and number on this page is fictional.</p>
+  </header>
+
+  <section class="block" aria-labelledby="h-p0">
+    <h2 id="h-p0">1. Who has to file</h2>
+    <div class="asof"><label for="emp"><strong>Payroll employees:</strong></label> <input type="number" id="emp" min="0" value="140" style="width:7em"> <label for="lc"><strong>Workers through labor contractors, prior year:</strong></label> <input type="number" id="lc" min="0" value="112" style="width:7em"></div>
+    <div class="summary-kpi" aria-live="polite">
+      <div><b id="kMain">-</b><span>main pay data report</span></div>
+      <div><b id="kLC">-</b><span>separate labor-contractor report</span></div>
+      <div><b id="kDue">-</b><span>days to the May 12, 2027 filing</span></div>
+      <div><b id="kOp">-</b><span>days to January 1, 2027</span></div>
+    </div>
+    <ul class="plain">
+      <li>A private employer with 100 or more employees files a pay data report covering the prior calendar year (12999(a)(1)). <span class="lbl v">Verified Current Requirement</span></li>
+      <li>A private employer with 100 or more employees hired through labor contractors in the prior calendar year files a separate report and discloses the ownership names of all labor contractors used. The labor contractor must supply the pay data (12999(a)(2)). <span class="lbl v">Verified Current Requirement</span></li>
+      <li>"Employee" means an individual on the employer's payroll, including part-time, for whom the employer must withhold federal Social Security taxes (12999(l)(1)). How the department counts employees outside California is not shown here. <span class="lbl x">Verify</span></li>
+    </ul>
+    <p class="section-note">Day counts are measured from December 6, 2026.</p>
+  </section>
+
+  <section class="block" aria-labelledby="h-p1">
+    <h2 id="h-p1">2. Filing calendar</h2>
+    <div class="table-scroll"><table class="cal" id="calTable"><thead><tr><th>Date</th><th>Step</th><th>Basis</th></tr></thead><tbody></tbody></table></div>
+    <p class="section-note">Only the filing date and the snapshot window come from the statute. The other dates are a proposed work plan.</p>
+  </section>
+
+  <section class="block" aria-labelledby="h-p2">
+    <h2 id="h-p2">3. Map roles to the 23 job categories</h2>
+    <div class="summary-kpi" aria-live="polite">
+      <div><b id="kMapped">0</b><span>employees mapped</span></div>
+      <div><b id="kUnmapped">0</b><span>employees not yet mapped</span></div>
+      <div><b id="kCats">0</b><span>categories in use</span></div>
+    </div>
+    <div class="table-scroll"><table class="cal" id="mapTable"><thead><tr><th>Fictional role</th><th>Employees in snapshot</th><th>Job category (12999(b)(1))</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="block" aria-labelledby="h-p3">
+    <h2 id="h-p3">4. AI readiness note to review</h2>
+    <p>An AI assistant drafted a readiness note for the HR lead. A person reviews it before it goes to the owner.</p>
+    <div class="aidraft"><strong>AI readiness note:</strong> (1) We have 140 payroll employees, so we file a pay data report. (2) The 112 workers we used through the staffing agency last year can be added to our main report, so no separate report is needed. (3) The report is due Wednesday, May 12, 2027.</div>
+    <p class="section-note">Use the guided walkthrough to check the note against section 1.</p>
+  </section>
+
+  <section class="block" aria-labelledby="h-p4">
+    <h2 id="h-p4">5. Report completeness</h2>
+    <div class="summary-kpi" aria-live="polite"><div><b id="kDone">0</b><span>items finished</span></div><div><b id="kOpen">0</b><span>items open</span></div></div>
+    <div class="table-scroll"><table class="cal" id="chkTable"><thead><tr><th>Done</th><th>Item</th><th>Statute</th></tr></thead><tbody></tbody></table></div>
+    <p class="section-note">The report may include optional clarifying remarks (12999(d)).</p>
+  </section>
+
+  <section class="block" aria-labelledby="h-p5">
+    <h2 id="h-p5">6. Penalty ceiling (arithmetic, not a prediction)</h2>
+    <div class="summary-kpi" aria-live="polite">
+      <div><b id="kPen1">-</b><span>ceiling for a failure to file (up to $100 per employee)</span></div>
+      <div><b id="kPen2">-</b><span>ceiling for a later failure (up to $1,000 per employee)</span></div>
+    </div>
+    <ul class="plain">
+      <li>On the department's request, a court shall impose a civil penalty not to exceed $100 per employee for a failure to file and not to exceed $1,000 per employee for a subsequent failure (12999(f)). Before SB 1237, the subsequent-failure ceiling was $200. <span class="lbl v">Verified Current Requirement</span></li>
+      <li>If a labor contractor did not supply its pay data, the court may apportion penalties to that contractor (12999(f)).</li>
+      <li>The department may also seek a court order to comply and recover its costs (12999(f)).</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-p6">
+    <h2 id="h-p6">7. Where AI fits, and where it stops</h2>
+    <ul class="plain">
+      <li><strong>AI-supported:</strong> suggesting a job category from a job description, listing missing fields, drafting the request letter to labor contractors.</li>
+      <li><strong>AI plus a person:</strong> every category suggestion is confirmed by a person who knows the job's actual duties; median and mean rates are calculated in the payroll system or a spreadsheet and checked.</li>
+      <li><strong>Person only:</strong> handling demographic data, final mappings, and filing. Demographic data never goes into a public AI tool.</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-p7">
+    <h2 id="h-p7">8. Not yet verified (drives no status)</h2>
+    <ul class="plain">
+      <li>The Civil Rights Department's pay data page, portal, file template and the list of federal OES pay bands for the 2027 filing. <span class="lbl x">Not retrieved</span></li>
+      <li>How the department treats employers with most of their workforce outside California. <span class="lbl x">Verify</span></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-src">
+    <h2 id="h-src">Sources</h2>
+    <ul class="plain">
+      <li>SB 1237, Stats. 2026, Ch. 1019, amending Government Code 12999 as added by Stats. 2025, Ch. 760; chaptered text (LegiScan) printed December 5, 2026; operative January 1, 2027 (12999(o)). <span class="lbl v">Verified Current Requirement</span></li>
+      <li>Government Code 12999, current and January 1, 2027 versions, leginfo.legislature.ca.gov, printed December 5, 2026.</li>
+      <li>Job-category names are shown as printed in the chaptered text.</li>
+    </ul>
+  </section>
+
+  <section class="limitations" aria-labelledby="h-lim">
+    <h2 id="h-lim">Limitations</h2>
+    <ul>
+      <li>This checker does not decide whether an employer must file, how a role is classified or whether a report is complete or accurate. It is not a pay equity analysis or a compliance certification.</li>
+      <li>Penalty figures are statutory ceilings applied to fictional counts, not a prediction.</li>
+      <li>In-memory only: nothing is saved or sent. Reloading the page restores the fictional sample.</li>
+    </ul>
+  </section>
+
+<div class="client-line" style="max-width:68ch;margin:24px auto;padding:14px 18px;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;color:#1F2937;font-size:0.92rem;line-height:1.5;">These are the current rules, with citations, for you to review yourself or with your attorney. Penalties depend on facts and are not certain. If you would like help organizing your payroll and HRIS data and documenting the steps before you file, I can assist. Gary M. Gannon does not guarantee eligibility, funding, reimbursement, or approval.</div>
+  <footer>
+    <div class="legal">Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126)</div>
+    <div>Prototype on fictional data. In-memory only; nothing is saved.</div>
+    <div>Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Gannon Compliance Group (launching).</div>
+    <div>Gary M. Gannon provides non-legal operational-readiness, documentation, workflow-design and training-support services. No pay equity determination, statistical analysis for litigation or compliance sign-off.</div>
+    <div>Contact: gary.m.gannon@gmail.com · <a href="index.html">Back to the portfolio</a></div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var CATS = ["Chief executives", "Management occupations, except chief executives", "Business and financial operations occupations", "Computer and mathematical occupations", "Architecture and engineering occupations", "Life, physical, and social science occupations", "Community and social science occupations", "Legal occupations", "Educational instruction and library occupations", "Art, design, entertainment, sports, and media occupations", "Health care practitioners and technical occupations", "Health care support occupations", "Protective service occupations", "Food preparation and serving-related occupations", "Building and ground cleaning and maintenance occupations", "Personal care and service occupations", "Sales and related occupations", "Office and administrative support occupations", "Farming, fishing, and forestry occupations", "Construction and extraction occupations", "Installation, maintenance, and repair occupations", "Production occupations", "Transportation and material moving occupations"];
+  var LET = "ABCDEFGHIJKLMNOPQRSTUVW";
+  var ROLES = [["President", 1, "A"], ["Operations managers", 4, "B"], ["Payroll and accounting clerks", 5, "R"], ["Bookkeeper and analyst", 3, "C"], ["Warehouse workers", 62, "W"], ["Forklift operators", 18, "W"], ["Maintenance technicians", 6, "U"], ["Security officers (in-house)", 8, "M"], ["Customer service representatives", 14, "R"], ["Shipping supervisors", 5, ""], ["Janitorial staff", 7, "O"], ["Inside sales", 7, "Q"]];
+  var CHECKS = [["The snapshot uses one pay period of the employer's choice between October 1 and December 31 of the reporting year", "12999(b)(4)", 1], ["Every employee in the snapshot is counted by race, ethnicity and sex in one of the 23 job categories", "12999(b)(1)", 1], ["Annual W-2 earnings for the whole reporting year are tabulated into the federal OES pay bands", "12999(b)(2), (b)(5)", 1], ["Median and mean hourly rate are calculated for each race, ethnicity and sex combination within each job category", "12999(b)(3)", 0], ["Total hours worked are included for employees counted in each pay band", "12999(b)(6)", 0], ["The NAICS code is on the report", "12999(b)(7)", 1], ["A report is prepared for each establishment", "12999(c)", 1], ["Demographic data is collected and stored separately from personnel records", "12999(a)(3)", 0], ["Labor contractors have been asked in writing for their pay data, with a date", "12999(a)(2)", 0]];
+  var TODAY = '2026-12-06';
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function parse(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+  function addDays(d,n){return new Date(d.getTime()+n*864e5);}
+  function days(a,b){return Math.round((b-a)/864e5);}
+  function nice(d){return d.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',year:'numeric',month:'long',day:'numeric'});}
+  function money(n){return '$'+n.toLocaleString('en-US');}
+  function secondWed(y){var d=new Date(Date.UTC(y,4,1));while(d.getUTCDay()!==3)d=addDays(d,1);return addDays(d,7);}
+  var due=secondWed(2027);
+  function thresholds(){
+    var e=Math.max(0,+document.getElementById('emp').value||0), l=Math.max(0,+document.getElementById('lc').value||0);
+    document.getElementById('kMain').textContent=e>=100?'Required':'Not required';
+    document.getElementById('kLC').textContent=l>=100?'Required':'Not required';
+    document.getElementById('kDue').textContent=days(parse(TODAY),due);
+    document.getElementById('kOp').textContent=days(parse(TODAY),parse('2027-01-01'));
+    document.getElementById('kPen1').textContent=money(e*100);
+    document.getElementById('kPen2').textContent=money(e*1000);
+  }
+  var CAL=[[parse('2026-10-01'),'Snapshot window opens: pick one pay period between October 1 and December 31, 2026','12999(b)(4)'],
+    [parse('2026-12-31'),'Snapshot window closes','12999(b)(4)'],
+    [parse('2027-01-01'),'SB 1237 version of section 12999 becomes operative','12999(o)'],
+    [parse('2027-01-15'),'Written request to each labor contractor for its pay data','Proposed plan'],
+    [parse('2027-02-15'),'HRIS and W-2 export for the full 2026 reporting year','Proposed plan'],
+    [parse('2027-03-31'),'Job-category mapping and rates checked by a person','Proposed plan'],
+    [parse('2027-04-21'),'Counsel review of the draft reports','Proposed plan'],
+    [due,'Filing due: second Wednesday of May','12999(a)(1), (a)(2)']];
+  var tb=document.querySelector('#calTable tbody');
+  CAL.forEach(function(r){var tr=document.createElement('tr');tr.innerHTML='<td>'+nice(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+(r[2]==='Proposed plan'?'<span class="lbl x">Proposed plan</span>':esc(r[2]))+'</td>';tb.appendChild(tr);});
+  function renderMap(){
+    var tb=document.querySelector('#mapTable tbody');tb.innerHTML='';var m=0,u=0,used={};
+    ROLES.forEach(function(r,i){
+      if(r[2]){m+=r[1];used[r[2]]=1;}else u+=r[1];
+      var opts='<option value="">Not mapped</option>'+CATS.map(function(c,j){return '<option value="'+LET[j]+'"'+(r[2]===LET[j]?' selected':'')+'>('+LET[j]+') '+esc(c)+'</option>';}).join('');
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>'+esc(r[0])+'</td><td>'+r[1]+'</td><td class="'+(r[2]?'':'bad')+'"><select aria-label="Category for '+esc(r[0])+'" data-i="'+i+'">'+opts+'</select></td>';
+      tb.appendChild(tr);
+    });
+    tb.querySelectorAll('select').forEach(function(s){s.addEventListener('change',function(){ROLES[+s.dataset.i][2]=s.value;renderMap();});});
+    document.getElementById('kMapped').textContent=m;document.getElementById('kUnmapped').textContent=u;document.getElementById('kCats').textContent=Object.keys(used).length;
+  }
+  function renderChk(){
+    var tb=document.querySelector('#chkTable tbody');tb.innerHTML='';var n=0;
+    CHECKS.forEach(function(c,i){if(c[2])n++;var tr=document.createElement('tr');tr.innerHTML='<td class="'+(c[2]?'ok':'bad')+'"><label><input type="checkbox" data-i="'+i+'"'+(c[2]?' checked':'')+'> '+(c[2]?'Yes':'Open')+'</label></td><td>'+esc(c[0])+'</td><td>'+esc(c[1])+'</td>';tb.appendChild(tr);});
+    tb.querySelectorAll('input').forEach(function(x){x.addEventListener('change',function(){CHECKS[+x.dataset.i][2]=x.checked?1:0;renderChk();});});
+    document.getElementById('kDone').textContent=n;document.getElementById('kOpen').textContent=CHECKS.length-n;
+  }
+  document.getElementById('emp').addEventListener('input',thresholds);
+  document.getElementById('lc').addEventListener('input',thresholds);
+  thresholds();renderMap();renderChk();
+})();
+</script>
+</body>
+</html>
