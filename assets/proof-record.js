@@ -1,4 +1,8 @@
-/* "Document, document, document." Adds a Print proof record button to every prototype page.
+/* "Document, document, document." Adds an optional, strongly suggested proof-record reminder
+   (top and bottom of the page), a Print proof record button, and a Set a reminder button that
+   downloads a calendar file (.ics) the person imports into their own calendar. Printing is never
+   required: it is the organization's decision, with its counsel advising what to print, how often
+   and where to keep it.
    The printed record carries the page title, the date and time printed, the reviewer's name
    and role, a short attestation, the page's own entries (checkboxes and fields print as set),
    and the limits of the record. Nothing is sent anywhere: the record exists only on paper or
@@ -21,7 +25,11 @@
       '#pr-dlg button{padding:9px 14px;border-radius:4px;border:1px solid #14202B;font:600 14px "IBM Plex Sans","Segoe UI",sans-serif;cursor:pointer}' +
       '#pr-dlg .pr-go{background:#14202B;color:#fff}#pr-dlg .pr-cancel{background:#fff;color:#14202B}' +
       '#pr-head,#pr-foot{display:none}' +
-      '@media print{#pr-btn,#pr-dlg{display:none!important}#pr-head,#pr-foot{display:block!important;border:2px solid #14202B;padding:10px 14px;margin:0 0 14px;font:12px/1.45 "IBM Plex Sans","Segoe UI",sans-serif;color:#000;page-break-inside:avoid}#pr-foot{margin:14px 0 0}#pr-head h2{font-size:15px;margin:0 0 6px}#pr-head table{border-collapse:collapse;width:100%}#pr-head td{border:1px solid #888;padding:3px 6px;vertical-align:top}}';
+      '.pr-note{border-left:4px solid #C9701A;background:#FBF4EC;color:#14202B;padding:10px 14px;margin:12px 0;font:14px/1.5 "IBM Plex Sans","Segoe UI",sans-serif;border-radius:3px}' +
+      '.pr-note button{margin:6px 8px 0 0;padding:6px 10px;border-radius:4px;border:1px solid #14202B;background:#fff;color:#14202B;font:600 13px "IBM Plex Sans","Segoe UI",sans-serif;cursor:pointer}' +
+      '.pr-note button:focus{outline:3px solid #C9701A;outline-offset:2px}' +
+      '#pr-dlg select{width:100%;padding:8px;border:1px solid #6B7785;border-radius:4px;font:inherit}' +
+      '@media print{#pr-btn,#pr-dlg,.pr-note{display:none!important}#pr-head,#pr-foot{display:block!important;border:2px solid #14202B;padding:10px 14px;margin:0 0 14px;font:12px/1.45 "IBM Plex Sans","Segoe UI",sans-serif;color:#000;page-break-inside:avoid}#pr-foot{margin:14px 0 0}#pr-head h2{font-size:15px;margin:0 0 6px}#pr-head table{border-collapse:collapse;width:100%}#pr-head td{border:1px solid #888;padding:3px 6px;vertical-align:top}}';
     document.head.appendChild(st);
   }
   function stamp() {
@@ -66,9 +74,55 @@
       setTimeout(function () { window.print(); }, 50);
     };
   }
+  function pageTitle() { return ((document.querySelector('h1') || {}).textContent || document.title).trim(); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ics(freq) {
+    var d = new Date(); d.setDate(d.getDate() + 1);
+    var day = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+    var now = new Date(), stampUtc = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + 'T' + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + '00Z';
+    var rule = { weekly: 'FREQ=WEEKLY', monthly: 'FREQ=MONTHLY', quarterly: 'FREQ=MONTHLY;INTERVAL=3', annually: 'FREQ=YEARLY' }[freq] || 'FREQ=MONTHLY';
+    var t = pageTitle().replace(/[,;\\]/g, ' ');
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Portfolio prototype//Proof record reminder//EN', 'BEGIN:VEVENT',
+      'UID:' + now.getTime() + '-proof-record', 'DTSTAMP:' + stampUtc, 'DTSTART;VALUE=DATE:' + day, 'RRULE:' + rule,
+      'SUMMARY:Print and file proof record: ' + t,
+      'DESCRIPTION:Open the page\\, complete the checks\\, print a dated proof record\\, sign it and file it where your counsel advised. Optional reminder. Your organization decides what to keep.',
+      'BEGIN:VALARM', 'TRIGGER:PT9H', 'ACTION:DISPLAY', 'DESCRIPTION:Proof record reminder', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+    var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'proof-record-reminder.ics';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 500);
+  }
+  function remind(from) {
+    var dlg = document.createElement('div'); dlg.id = 'pr-dlg'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'pr-rt');
+    dlg.innerHTML = '<div class="pr-box"><h2 id="pr-rt" style="margin:0 0 4px;font-size:18px">Set a proof-record reminder</h2>' +
+      '<p style="margin:0">This downloads a calendar file you open in Outlook, Google Calendar or Apple Calendar. It repeats until you delete it. Nothing is sent or stored here. Ask your counsel how often records should be made.</p>' +
+      '<label for="pr-f">How often</label><select id="pr-f"><option value="weekly">Weekly</option><option value="monthly" selected>Monthly</option><option value="quarterly">Quarterly</option><option value="annually">Annually</option></select>' +
+      '<div class="pr-row"><button type="button" class="pr-cancel">Cancel</button><button type="button" class="pr-go">Download reminder</button></div></div>';
+    document.body.appendChild(dlg);
+    var f = dlg.querySelector('#pr-f'); f.focus();
+    function close() { if (dlg.parentNode) { dlg.parentNode.removeChild(dlg); } if (from) { from.focus(); } }
+    dlg.querySelector('.pr-cancel').onclick = close;
+    dlg.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); } });
+    dlg.querySelector('.pr-go').onclick = function () { ics(f.value); close(); };
+  }
+  function note(where) {
+    var n = document.createElement('aside'); n.className = 'pr-note'; n.setAttribute('aria-label', 'Record-keeping suggestion');
+    n.innerHTML = '<strong>Recommended: keep proof of what was done.</strong> ' +
+      (where === 'top'
+        ? 'If a claim, inspection or question ever comes, the strongest answer is a dated record that shows the training given, the checks made and the actions people took. Printing is optional and your organization\'s decision. Ask your counsel which items to print, how often, and where to keep them.'
+        : 'Before you leave this page, consider printing a dated, signed record of the entries above and filing it where your counsel advised. Optional; your decision.') +
+      '<br><button type="button" class="pr-p">Print proof record</button><button type="button" class="pr-rm">Set a reminder</button>';
+    n.querySelector('.pr-p').onclick = open;
+    n.querySelector('.pr-rm').onclick = function () { remind(this); };
+    return n;
+  }
   function start() {
     if (document.getElementById('pr-btn')) { return; }
     css();
+    var m = document.querySelector('main') || document.body;
+    var h1 = m.querySelector('h1');
+    var top = note('top');
+    if (h1 && h1.parentNode) { h1.parentNode.insertBefore(top, h1.nextSibling); } else { m.insertBefore(top, m.firstChild); }
+    m.appendChild(note('bottom'));
     var b = document.createElement('button'); b.id = 'pr-btn'; b.type = 'button'; b.textContent = 'Print proof record';
     b.setAttribute('aria-label', 'Print a dated proof record of this page');
     b.onclick = open; document.body.appendChild(b);
