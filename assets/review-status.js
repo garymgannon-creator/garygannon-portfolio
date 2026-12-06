@@ -4,7 +4,7 @@
 window.PORTFOLIO_REVIEW = {
   lastReviewed: '2026-12-04',
   cadence: '',
-  pages: {}
+  pages: { 'ppo-sb553-guard-at-client-site.html': '2026-12-06' }
 };
 (function () {
   'use strict';
