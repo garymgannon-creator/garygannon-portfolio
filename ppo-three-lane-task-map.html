@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Three-Lane Task Map for California Security Roles — Gary M. Gannon</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg-canvas: #F7F9FB;
+    --bg-panel: #FFFFFF;
+    --bg-panel-2: #EEF2F6;
+    --border: #D8DEE4;
+    --text-primary: #14202B;
+    --text-secondary: #4A5A68;
+    --brand-navy: #1B3A5C;
+    --accent: #C9701A;
+    --status-critical: #B3261E;
+    --status-critical-bg: #FBEAE9;
+    --status-warning: #A15C00;
+    --status-warning-bg: #FDF1E0;
+    --status-ok: #1E6B3A;
+    --status-ok-bg: #E9F5EC;
+    --radius: 4px;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-head: Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 600; margin: 0 0 0.4em 0; color: var(--brand-navy); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 90px; }
+  @media (min-width: 640px) { .wrap { padding: 40px 26px 90px; } }
+
+  .banner {
+    background: var(--status-warning-bg);
+    border: 1px solid var(--status-warning);
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    margin-bottom: 26px;
+    color: var(--text-primary);
+  }
+  .banner strong { color: var(--status-warning); }
+
+  .noscript-note {
+    background: var(--status-critical-bg);
+    border: 1px solid var(--status-critical);
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 26px;
+    font-size: 0.95rem;
+  }
+
+  .kicker { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 8px; letter-spacing: 0.04em; }
+  header h1 { font-size: 1.7rem; max-width: 700px; }
+  @media (min-width: 640px) { header h1 { font-size: 1.85rem; } }
+  header p { color: var(--text-secondary); max-width: 680px; margin-top: 10px; font-size: 1.02rem; }
+
+  .progress-block {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 26px 0;
+    box-shadow: 0 2px 6px rgba(20, 32, 43, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .progress-block .count { font-family: var(--font-head); font-size: 1.15rem; color: var(--brand-navy); white-space: nowrap; }
+  .progress-block .bar { flex: 1 1 140px; height: 8px; background: var(--bg-panel-2); border-radius: 4px; overflow: hidden; min-width: 120px; }
+  .progress-block .bar-fill { height: 100%; width: 0%; background: var(--brand-navy); border-radius: 4px; transition: width 0.2s ease; }
+  .progress-block button {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border: 1px solid var(--brand-navy);
+    background: var(--brand-navy);
+    color: #FFFFFF;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .progress-block button:hover { background: #254b73; }
+  .progress-block button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .copy-status { font-size: 0.85rem; color: var(--status-ok); flex-basis: 100%; }
+  .copy-status.err { color: var(--status-warning); }
+
+  .plain-text-out {
+    width: 100%;
+    min-height: 220px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin: 0 0 26px;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+  }
+
+  section.block {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 20px 16px;
+    margin-bottom: 26px;
+  }
+  @media (min-width: 640px) { section.block { padding: 24px 26px 18px; } }
+  section.block h2 { font-size: 1.25rem; }
+  section.block > p.section-note { color: var(--text-secondary); font-size: 0.95rem; margin: 0 0 14px; }
+
+  ul.check-list { list-style: none; margin: 0; padding: 0; }
+  ul.check-list li { border-top: 1px solid var(--border); }
+  ul.check-list li:first-child { border-top: none; }
+  ul.check-list label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 4px; cursor: pointer; }
+  ul.check-list input[type="checkbox"] {
+    accent-color: var(--brand-navy);
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    flex: 0 0 auto;
+  }
+  ul.check-list .item-text { font-size: 0.98rem; }
+  ul.check-list .item-text strong { color: var(--brand-navy); }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    background: var(--status-warning-bg);
+    color: var(--status-warning);
+    border: 1px solid var(--status-warning);
+    border-radius: 999px;
+    padding: 1px 10px;
+    margin-left: 6px;
+    white-space: normal;
+  }
+
+  .table-scroll { overflow-x: auto; margin-top: 16px; }
+  table.sample { border-collapse: collapse; width: 100%; font-size: 0.85rem; min-width: 640px; }
+  table.sample caption { text-align: left; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); padding-bottom: 8px; }
+  table.sample th, table.sample td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+  table.sample th { background: var(--bg-panel-2); font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary); }
+  table.sample td.pending { color: var(--status-warning); font-style: italic; }
+  table.sample td.reviewed { color: var(--status-ok); }
+
+  .gaps-none {
+    background: var(--status-ok-bg);
+    border: 1px solid var(--status-ok);
+    color: var(--status-ok);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 0.95rem;
+  }
+  ul.gaps-list { list-style: none; margin: 0; padding: 0; }
+  ul.gaps-list li {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--status-critical);
+    border-radius: var(--radius);
+    background: var(--bg-canvas);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .gap-head { font-size: 0.95rem; margin-bottom: 8px; }
+  .gap-head .gap-section { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); display: block; margin-bottom: 2px; }
+  .gap-fields { display: flex; gap: 14px; flex-wrap: wrap; }
+  .gap-fields .field { display: flex; flex-direction: column; gap: 2px; }
+  .gap-fields label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); }
+  .gap-fields input {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    min-width: 170px;
+  }
+  .gap-fields input:focus-visible { outline: 2px solid var(--brand-navy); outline-offset: 1px; }
+  .gaps-memo { font-size: 0.85rem; color: var(--text-secondary); margin: 12px 0 0; }
+
+  .limitations {
+    background: var(--bg-panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand-navy);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 26px;
+    font-size: 0.93rem;
+  }
+  .limitations h2 { font-size: 1.05rem; margin-bottom: 8px; }
+  .limitations ul { margin: 0; padding-left: 20px; }
+  .limitations li { margin-bottom: 6px; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  footer .legal { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-primary); margin-bottom: 6px; }
+</style>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Three-Lane Task Map for California Security Roles">
+<meta property="og:description" content="Guard, supervisor, dispatcher and manager tasks from O*NET, sorted into AI-supported, AI plus a person, and human-owned lanes, with use of force, emergencies and employment decisions kept with people.">
+<meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/ppo-three-lane-task-map.html">
+<meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/ppo-three-lane-task-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  table.cal { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.cal th, table.cal td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.cal th { background: var(--bg-panel-2); font-weight: 600; }
+  table.cal select { font: inherit; padding: 2px 4px; border: 1px solid var(--border); border-radius: 4px; }
+  tr.override td { background: var(--status-critical-bg); }
+  tr.override td.lane { color: var(--status-critical); font-weight: 600; }
+  .table-scroll { overflow-x: auto; }
+  .lbl { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--border); background: var(--bg-panel-2); color: var(--text-secondary); margin-left: 4px; }
+  .lbl.v { border-color: var(--status-ok); color: var(--status-ok); background: var(--status-ok-bg); }
+  .lbl.g { border-color: var(--brand-navy); color: var(--brand-navy); }
+  .lbl.x { border-color: var(--status-warning); color: var(--status-warning); background: var(--status-warning-bg); }
+  .lbl.h { border-color: var(--status-critical); color: var(--status-critical); background: var(--status-critical-bg); }
+  ul.plain { margin: 0; padding-left: 20px; } ul.plain li { margin-bottom: 6px; }
+  .roles { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+  .roles button { font: inherit; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-canvas); cursor: pointer; }
+  .roles button[aria-pressed="true"] { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+  .lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 0 0 14px; }
+  .lanes div { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; background: var(--bg-canvas); }
+  .summary-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 0 0 14px; }
+  .summary-kpi div { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; background: var(--bg-canvas); text-align: center; }
+  .summary-kpi b { display: block; font-family: var(--font-head); font-size: 1.5rem; color: var(--brand-navy); }
+  .summary-kpi span { font-size: 0.8rem; color: var(--text-secondary); }
+  .aidraft { border: 1px dashed var(--border); border-radius: var(--radius); padding: 10px 14px; background: var(--bg-panel-2); font-size: 0.9rem; }
+</style>
+<script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+"title": "Three-Lane Task Map for California Security Roles",
+"minutes": 8,
+"summary": "You read the three lanes, compared four security roles task by task using O*NET's public task lists, caught an AI draft that put a use-of-force task in a review lane, saw what happens when a human-owned task is moved, and confirmed the restricted-data rules and what the map does not decide.",
+"steps": [
+{
+"target": "#h-t0",
+"title": "The three lanes",
+"text": "Every task goes in one lane: AI-supported, AI plus a person, or human-owned. The question is not whether to automate a job. It is which tasks can be safely supported, which need competent human review, and which stay with a person.",
+"checks": [
+"This is a facilitation method, not a job-replacement forecast or an employee decision system.",
+"Task counts are not time-on-task or exposure measures."
+]
+},
+{
+"target": "#h-t1",
+"title": "Pick a role",
+"text": "Choose guard, supervisor, dispatcher or manager. Each task statement comes from O*NET OnLine (site updated October 6, 2026), shortened where O*NET's text runs long.",
+"checks": [
+"O*NET is public reference data. It does not decide automation, staffing, pay or compliance.",
+"The dispatcher list uses O*NET's closest match, 43-5032.00, which is not security-specific."
+]
+},
+{
+"target": "#h-t2",
+"title": "AI draft map: catch the error",
+"text": "An AI assistant drafted lane suggestions for four guard tasks. Compare them with the rules in section 1.",
+"catchIt": {
+"prompt": "Which AI suggestion is wrong?",
+"draft": "AI lane suggestions, Security Guard: (1) Daily activity reports: AI plus a person. (2) After-hours message templates: AI-supported. (3) Warn, apprehend or evict violators, using force when necessary: AI plus a person, with AI recommending when to escalate. (4) Patrol the premises: human-owned.",
+"options": [
+{
+"t": "Suggestion 1: daily activity reports",
+"correct": false,
+"why": "AI can draft from the guard's notes and the guard confirms the facts. That fits AI plus a person."
+},
+{
+"t": "Suggestion 3: warn, apprehend or evict, using force",
+"correct": true,
+"why": "Use-of-force decisions and de-escalation are human-owned. No AI tool recommends when to use force or escalate."
+},
+{
+"t": "Suggestion 4: patrol",
+"correct": false,
+"why": "Physical presence and visible deterrence are human-owned. Suggestion 4 is right."
+}
+]
+},
+"gate": "I moved task 3 back to human-owned. No AI output recommends force, escalation or emergency action."
+},
+{
+"target": "#h-t1",
+"title": "Try moving a human-owned task",
+"text": "Change any human-owned task to another lane. The row turns red and the summary counts it as an override that needs the owner's written reason.",
+"checks": [
+"Human-owned categories stay flagged when moved.",
+"The owner, not the tool, records any exception."
+]
+},
+{
+"target": "#h-t3",
+"title": "Restricted data",
+"text": "Some records never go into a public AI tool, whatever the lane.",
+"checks": [
+"Guard personal data, medical and injury details, client site plans and license numbers stay out of public AI tools.",
+"An approved tool and a written data rule come before any use."
+]
+},
+{
+"target": "#h-t4",
+"title": "What this map does not cover",
+"text": "The map covers everyday office and reporting work. It does not offer or endorse surveillance or autonomous systems.",
+"checks": [
+"No biometrics, license plate readers, watchlists, drones, robots, AI threat scoring or AI dispatch."
+],
+"gate": "Before a client uses this: Gary fits it to the client's real tasks in a facilitated session, and the owner approves every lane."
+}
+]
+};
+</script>
+<script src="assets/walkthrough.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner" role="note">
+    <strong>Prototype on fictional data. Human review required. Not legal advice, a compliance certification or a workforce decision. Research current as of December 6, 2026 (O*NET OnLine task lists, site updated October 6, 2026). Version 2026-12-06, released for the portfolio after owner review by Gary M. Gannon.</strong>
+  </div>
+
+  <noscript>
+    <div class="noscript-note">JavaScript is off in this browser, so the role tables and lane counts will not appear. The lane rules, sources and limits below are still readable.</div>
+  </noscript>
+
+  <header>
+    <div class="kicker">GARY M. GANNON · PRIVATE SECURITY READINESS PROTOTYPE</div>
+    <h1>Three-Lane Task Map for California Security Roles</h1>
+    <p>A front-end working model for a fictional California private patrol operator. It takes public O*NET task statements for four roles (guard, supervisor, dispatcher and manager) and sorts each task into one of three lanes: AI-supported, AI plus a person, or human-owned. Use of force, emergencies, deployment and employment decisions stay with people. The lanes are a starting point for a facilitated conversation with the owner, not a forecast about jobs.</p>
+  </header>
+
+  <section class="block" aria-labelledby="h-t0">
+    <h2 id="h-t0">1. The three lanes</h2>
+    <div class="lanes">
+      <div><strong>AI-supported</strong><br>AI drafts, sorts or summarizes routine material. A person still reads it before it is used.</div>
+      <div><strong>AI plus a person</strong><br>AI prepares a draft; a competent person checks every fact and owns the result.</div>
+      <div><strong>Human-owned</strong><br>A person does the task and makes the call. Physical presence, de-escalation, emergency and medical response, use of force, threat assessment, client-site and access disputes, deployment, employment decisions, final incident reports, and legal, medical or safety conclusions.</div>
+    </div>
+    <p class="section-note">The question is not whether to automate the job. It is which specific tasks may be safely supported, which require competent human review, and which must remain human-owned.</p>
+  </section>
+
+  <section class="block" aria-labelledby="h-t1">
+    <h2 id="h-t1">2. Role task map</h2>
+    <div class="roles" role="group" aria-label="Choose a role" id="roleBtns"></div>
+    <p class="section-note" id="roleNote"></p>
+    <div class="summary-kpi" aria-live="polite">
+      <div><b id="kS">0</b><span>AI-supported tasks</span></div>
+      <div><b id="kA">0</b><span>AI plus a person</span></div>
+      <div><b id="kH">0</b><span>human-owned tasks</span></div>
+      <div><b id="kO">0</b><span>human-owned overrides to explain</span></div>
+    </div>
+    <p class="section-note">Counts are numbers of task statements in this sample. They are not time-on-task, exposure or staffing measures.</p>
+    <div class="table-scroll"><table class="cal" id="taskTable"><thead><tr><th>O*NET task statement</th><th>Lane</th><th>Why this lane</th><th>Human check</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="block" aria-labelledby="h-t2">
+    <h2 id="h-t2">3. AI draft map to review</h2>
+    <p>An AI assistant drafted lane suggestions for four guard tasks. A person reviews every suggestion before it reaches the owner.</p>
+    <div class="aidraft"><strong>AI lane suggestions, Security Guard:</strong> (1) Daily activity reports: AI plus a person. (2) After-hours message templates: AI-supported. (3) Warn, apprehend or evict violators, using force when necessary: AI plus a person, with AI recommending when to escalate. (4) Patrol the premises: human-owned.</div>
+    <p class="section-note">Use the guided walkthrough to check the draft against section 1.</p>
+  </section>
+
+  <section class="block" aria-labelledby="h-t3">
+    <h2 id="h-t3">4. Restricted data</h2>
+    <ul class="plain">
+      <li><strong>Never into a public AI tool:</strong> guard personal data and registration numbers, medical and injury details, background or discipline records, client site plans, alarm codes and post orders.</li>
+      <li><strong>Only in an approved tool with a written data rule:</strong> schedules, work orders, training calendars and de-identified report drafts.</li>
+      <li><strong>Worker location data</strong> (vehicle or app tracking) is used only as the company's written policy allows, with counsel's review.</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-t4">
+    <h2 id="h-t4">5. What this map does not cover</h2>
+    <ul class="plain">
+      <li>No biometrics, license plate readers, watchlists, drones, autonomous robots, AI threat scoring, surveillance analytics, automatic access denial or AI emergency dispatch.</li>
+      <li>No live operational deployment of any tool. No guard, patrol or dispatch service is offered.</li>
+      <li>Employment decisions, discipline and hiring stay with people. Any automated tool used in employment decisions raises separate California rules, which are outside this prototype.</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-src">
+    <h2 id="h-src">Sources</h2>
+    <ul class="plain">
+      <li>O*NET OnLine, task lists for 33-9032.00 Security Guards, 33-1091.00 First-Line Supervisors of Security Workers, 43-5032.00 Dispatchers, Except Police, Fire, and Ambulance, and 11-3013.01 Security Managers (each marked "Updated 2026"; site updated October 6, 2026). <span class="lbl g">Reference data</span> Long statements are shortened with an ellipsis; the full text is on each O*NET page.</li>
+      <li>O*NET provides occupational task, skills and work-context reference information. It does not determine automation, staffing, pay, employment decisions, legal compliance, or the suitability of an individual employee or employer workflow.</li>
+      <li>Lane assignments are Gary M. Gannon's proposed facilitation starting point, from 29 years at a California private patrol operator. <span class="lbl x">Proposed</span></li>
+    </ul>
+  </section>
+
+  <section class="limitations" aria-labelledby="h-lim">
+    <h2 id="h-lim">Limitations</h2>
+    <ul>
+      <li>This map does not decide which jobs change, who is hired or kept, or what any law requires. It is not a job-replacement forecast, a staffing study or an employee decision system.</li>
+      <li>Task counts are not time-on-task or exposure measures.</li>
+      <li>Each client's real tasks differ from O*NET's general lists; lanes are set with the owner in a facilitated session.</li>
+      <li>In-memory only: nothing is saved or sent. Reloading the page restores the sample lanes.</li>
+    </ul>
+  </section>
+
+<div class="client-line" style="max-width:68ch;margin:24px auto;padding:14px 18px;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;color:#1F2937;font-size:0.92rem;line-height:1.5;">This is a starting map, with its sources, for you to review with your own team. If you would like help sorting your company's real tasks into lanes and writing the human-review steps for each one, I can assist. Gary M. Gannon does not guarantee eligibility, funding, reimbursement, or approval.</div>
+  <footer>
+    <div class="legal">Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126)</div>
+    <div>Prototype on fictional data. In-memory only; nothing is saved.</div>
+    <div>Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Gannon Compliance Group (launching). Built from 29 years at a Central Valley, California private security corporation (a licensed private patrol operator).</div>
+    <div>Gary M. Gannon provides non-legal operational-readiness, documentation, workflow-design and training-support services. No technical AI review, model validation, bias testing or threat assessment. No guard, patrol or dispatch service is offered.</div>
+    <div>Contact: gary.m.gannon@gmail.com · <a href="index.html">Back to the portfolio</a></div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var ROLES = {"guard": {"name": "Security Guard", "code": "33-9032.00", "title": "Security Guards", "tasks": [{"t": "Write reports of daily activities and irregularities, such as equipment or property damage, theft, presence of unauthorized…", "lane": "A", "why": "AI can turn the guard's notes into a clean draft. The guard confirms every fact before it is filed.", "check": "The final incident report is human-owned and signed by the guard.", "cat": ""}, {"t": "Answer telephone calls to take messages, answer questions, and provide information during non-business hours…", "lane": "S", "why": "AI can draft a site FAQ and message templates from approved post orders.", "check": "Any call about an emergency goes straight to the guard and 911, never to a script.", "cat": ""}, {"t": "Monitor and authorize entrance and departure of employees, visitors, and other persons to guard against theft and maintain…", "lane": "A", "why": "AI can compare a visitor list with the access log and flag mismatches.", "check": "A contested or disputed entry is human-owned and decided by the guard under post orders.", "cat": ""}, {"t": "Inspect and adjust security systems, equipment, or machinery to ensure operational use and to detect evidence of tampering.", "lane": "A", "why": "AI can build and track an inspection checklist.", "check": "The guard inspects and reports; tampering is reported to the supervisor.", "cat": ""}, {"t": "Patrol industrial or commercial premises to prevent and detect signs of intrusion and ensure security of doors…", "lane": "H", "why": "Physical presence and visible deterrence.", "check": "No AI tool replaces the patrol.", "cat": "physical presence"}, {"t": "Respond to medical emergencies by administering basic first aid or by obtaining assistance from paramedics.", "lane": "H", "why": "Emergency and medical response.", "check": "Stays with the trained person on site.", "cat": "emergency response"}, {"t": "Warn persons of rule infractions or violations, and apprehend or evict violators from premises, using force when necessary.", "lane": "H", "why": "Use-of-force decisions and de-escalation.", "check": "Stays with the trained, licensed guard and post orders.", "cat": "use of force"}, {"t": "Call police or fire departments in cases of emergency, such as fire or presence of unauthorized persons.", "lane": "H", "why": "Emergency response.", "check": "The guard calls; no AI tool places or screens the call.", "cat": "emergency response"}]}, "sup": {"name": "Security Supervisor", "code": "33-1091.00", "title": "First-Line Supervisors of Security Workers", "tasks": [{"t": "Log items distributed to persons, such as keys and key cards.", "lane": "S", "why": "AI can keep the key-and-card log tidy and list items not returned.", "check": "The supervisor confirms each return in person.", "cat": ""}, {"t": "Order materials or supplies, such as keys, uniforms, and badges.", "lane": "S", "why": "AI can draft order lists from stock counts.", "check": "A person approves every purchase.", "cat": ""}, {"t": "Schedule training or drills for emergencies, such as fires, bombs, and other threats.", "lane": "S", "why": "AI can draft the training calendar and reminders.", "check": "The supervisor confirms who attended and what was covered.", "cat": ""}, {"t": "Explain company policies and procedures to staff using oral or written communication.", "lane": "A", "why": "AI can draft plain-language and translated versions of approved policy.", "check": "The supervisor checks every draft against the approved policy before it is shared.", "cat": ""}, {"t": "Write reports documenting observations made while on patrol.", "lane": "A", "why": "AI can format notes into a draft.", "check": "The supervisor confirms facts and signs.", "cat": ""}, {"t": "Assign security personnel to posts or patrols.", "lane": "H", "why": "Security deployment decision.", "check": "AI may draft a coverage grid; the supervisor makes the assignment.", "cat": "deployment decision"}, {"t": "Recruit, interview, and hire security personnel.", "lane": "H", "why": "Employment decision.", "check": "No AI screening, ranking or rejection of applicants in this map.", "cat": "employment decision"}, {"t": "Advise employees in handling problems or resolving complaints from customers, tenants, detainees, or other persons.", "lane": "H", "why": "De-escalation and client-site judgment.", "check": "Stays with the supervisor.", "cat": "de-escalation"}, {"t": "Monitor closed-circuit television cameras.", "lane": "H", "why": "Client-site security decision.", "check": "This map includes no AI video analytics or surveillance scoring.", "cat": "client-site decision"}]}, "disp": {"name": "Dispatcher (closest O*NET match)", "code": "43-5032.00", "title": "Dispatchers, Except Police, Fire, and Ambulance", "tasks": [{"t": "Receive or prepare work orders.", "lane": "S", "why": "AI can draft work orders from a client request.", "check": "The dispatcher checks the order before it is sent.", "cat": ""}, {"t": "Record and maintain files or records of customer requests, work or services performed, charges, expenses, inventory, or…", "lane": "S", "why": "AI can organize the dispatch log and find gaps.", "check": "A person keeps the record of authority.", "cat": ""}, {"t": "Advise personnel about traffic problems, such as construction areas, accidents, congestion, weather conditions, or other…", "lane": "S", "why": "AI can summarize public traffic and weather notices.", "check": "The dispatcher decides what to relay.", "cat": ""}, {"t": "Prepare daily work and run schedules.", "lane": "A", "why": "AI can draft a run schedule from post requirements.", "check": "The dispatcher and supervisor approve it.", "cat": ""}, {"t": "Relay work orders, messages, or information to or from work crews, supervisors, or field inspectors, using telephones or…", "lane": "A", "why": "AI can draft routine shift notes.", "check": "During an incident, the dispatcher speaks directly; no AI relay.", "cat": ""}, {"t": "Confer with customers or supervising personnel to address questions, problems, or requests for service or equipment.", "lane": "A", "why": "AI can draft replies to routine client questions.", "check": "The dispatcher reviews and sends; complaints go to the supervisor.", "cat": ""}, {"t": "Monitor personnel or equipment locations and utilization to coordinate service and schedules.", "lane": "A", "why": "AI can summarize vehicle and post coverage data.", "check": "Location data on workers is restricted; use is set by written policy and counsel.", "cat": ""}, {"t": "Schedule or dispatch workers, work crews, equipment, or service vehicles to appropriate locations, according to customer…", "lane": "H", "why": "Deployment decision; this map includes no AI emergency dispatch.", "check": "The dispatcher sends units.", "cat": "deployment decision"}]}, "mgr": {"name": "Security Manager", "code": "11-3013.01", "title": "Security Managers", "tasks": [{"t": "Attend meetings, professional seminars, or conferences to keep abreast of changes in executive legislative directives or new…", "lane": "S", "why": "AI can summarize updates for reading.", "check": "Every legal point is checked against the primary source before use.", "cat": ""}, {"t": "Develop budgets for security operations.", "lane": "A", "why": "AI can build budget drafts and variance tables.", "check": "The manager owns the numbers and the decision.", "cat": ""}, {"t": "Create or implement security standards, policies, and procedures.", "lane": "A", "why": "AI can draft policy language from the manager's outline.", "check": "The manager reviews; legal points go to counsel.", "cat": ""}, {"t": "Write or review security-related documents, such as incident reports, proposals, and tactical or strategic initiatives.", "lane": "A", "why": "AI can draft proposals and summaries.", "check": "Final incident reports and investigations stay human-owned.", "cat": ""}, {"t": "Develop, implement, manage, or evaluate policies and methods to protect personnel against harassment, threats, or violence.", "lane": "A", "why": "AI can organize a workplace violence prevention plan draft and its records.", "check": "The person responsible for the plan reviews every part; threat assessment is out of scope.", "cat": ""}, {"t": "Assess risks to mitigate potential consequences of incidents and develop a plan to respond to incidents.", "lane": "H", "why": "Risk and threat conclusions.", "check": "AI may organize facts; conclusions stay with the manager and qualified specialists.", "cat": "threat assessment"}, {"t": "Coordinate security operations or activities with public law enforcement, fire and other agencies.", "lane": "H", "why": "Emergency and agency coordination.", "check": "Stays with the manager.", "cat": "emergency response"}, {"t": "Supervise or provide leadership to subordinate security professionals, performing activities such as hiring, investigating…", "lane": "H", "why": "Employment decisions and investigations.", "check": "No AI decides hiring, discipline or investigation outcomes.", "cat": "employment decision"}]}};
+  var ORDER = ['guard','sup','disp','mgr'];
+  var LANES = {S:'AI-supported',A:'AI plus a person',H:'Human-owned'};
+  var current = 'guard';
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var btns = document.getElementById('roleBtns');
+  ORDER.forEach(function(k){
+    var b=document.createElement('button'); b.type='button'; b.textContent=ROLES[k].name; b.dataset.role=k;
+    b.addEventListener('click',function(){current=k;render();}); btns.appendChild(b);
+  });
+  function render(){
+    var r=ROLES[current];
+    Array.prototype.forEach.call(btns.children,function(b){b.setAttribute('aria-pressed',b.dataset.role===current?'true':'false');});
+    document.getElementById('roleNote').textContent='O*NET '+r.code+' '+r.title+'. '+r.tasks.length+' of O*NET\'s task statements shown.';
+    var tb=document.querySelector('#taskTable tbody'); tb.innerHTML='';
+    var c={S:0,A:0,H:0}, o=0;
+    r.tasks.forEach(function(t,i){
+      if(!t.cur) t.cur=t.lane;
+      c[t.cur]++;
+      var over = t.cat && t.cur!=='H'; if(over) o++;
+      var tr=document.createElement('tr'); if(over) tr.className='override';
+      var sel='<select aria-label="Lane for task '+(i+1)+'" data-i="'+i+'">'+['S','A','H'].map(function(l){return '<option value="'+l+'"'+(t.cur===l?' selected':'')+'>'+LANES[l]+'</option>';}).join('')+'</select>';
+      tr.innerHTML='<td>'+esc(t.t)+(t.cat?' <span class="lbl h">'+esc(t.cat)+'</span>':'')+'</td><td class="lane">'+sel+(over?'<div>Human-owned category moved. The owner records a written reason; this map keeps it flagged.</div>':'')+'</td><td>'+esc(t.why)+'</td><td>'+esc(t.check)+'</td>';
+      tb.appendChild(tr);
+    });
+    tb.querySelectorAll('select').forEach(function(s){s.addEventListener('change',function(){r.tasks[+s.dataset.i].cur=s.value;render();});});
+    document.getElementById('kS').textContent=c.S; document.getElementById('kA').textContent=c.A;
+    document.getElementById('kH').textContent=c.H; document.getElementById('kO').textContent=o;
+  }
+  render();
+})();
+</script>
+</body>
+</html>

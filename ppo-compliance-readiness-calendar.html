@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PPO Compliance Readiness Calendar — Gary M. Gannon</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg-canvas: #F7F9FB;
+    --bg-panel: #FFFFFF;
+    --bg-panel-2: #EEF2F6;
+    --border: #D8DEE4;
+    --text-primary: #14202B;
+    --text-secondary: #4A5A68;
+    --brand-navy: #1B3A5C;
+    --accent: #C9701A;
+    --status-critical: #B3261E;
+    --status-critical-bg: #FBEAE9;
+    --status-warning: #A15C00;
+    --status-warning-bg: #FDF1E0;
+    --status-ok: #1E6B3A;
+    --status-ok-bg: #E9F5EC;
+    --radius: 4px;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-head: Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--font-head); font-weight: 600; margin: 0 0 0.4em 0; color: var(--brand-navy); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 90px; }
+  @media (min-width: 640px) { .wrap { padding: 40px 26px 90px; } }
+
+  .banner {
+    background: var(--status-warning-bg);
+    border: 1px solid var(--status-warning);
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    margin-bottom: 26px;
+    color: var(--text-primary);
+  }
+  .banner strong { color: var(--status-warning); }
+
+  .noscript-note {
+    background: var(--status-critical-bg);
+    border: 1px solid var(--status-critical);
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 26px;
+    font-size: 0.95rem;
+  }
+
+  .kicker { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 8px; letter-spacing: 0.04em; }
+  header h1 { font-size: 1.7rem; max-width: 700px; }
+  @media (min-width: 640px) { header h1 { font-size: 1.85rem; } }
+  header p { color: var(--text-secondary); max-width: 680px; margin-top: 10px; font-size: 1.02rem; }
+
+  .progress-block {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 26px 0;
+    box-shadow: 0 2px 6px rgba(20, 32, 43, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .progress-block .count { font-family: var(--font-head); font-size: 1.15rem; color: var(--brand-navy); white-space: nowrap; }
+  .progress-block .bar { flex: 1 1 140px; height: 8px; background: var(--bg-panel-2); border-radius: 4px; overflow: hidden; min-width: 120px; }
+  .progress-block .bar-fill { height: 100%; width: 0%; background: var(--brand-navy); border-radius: 4px; transition: width 0.2s ease; }
+  .progress-block button {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border: 1px solid var(--brand-navy);
+    background: var(--brand-navy);
+    color: #FFFFFF;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .progress-block button:hover { background: #254b73; }
+  .progress-block button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .copy-status { font-size: 0.85rem; color: var(--status-ok); flex-basis: 100%; }
+  .copy-status.err { color: var(--status-warning); }
+
+  .plain-text-out {
+    width: 100%;
+    min-height: 220px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin: 0 0 26px;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+  }
+
+  section.block {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 20px 16px;
+    margin-bottom: 26px;
+  }
+  @media (min-width: 640px) { section.block { padding: 24px 26px 18px; } }
+  section.block h2 { font-size: 1.25rem; }
+  section.block > p.section-note { color: var(--text-secondary); font-size: 0.95rem; margin: 0 0 14px; }
+
+  ul.check-list { list-style: none; margin: 0; padding: 0; }
+  ul.check-list li { border-top: 1px solid var(--border); }
+  ul.check-list li:first-child { border-top: none; }
+  ul.check-list label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 4px; cursor: pointer; }
+  ul.check-list input[type="checkbox"] {
+    accent-color: var(--brand-navy);
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+    flex: 0 0 auto;
+  }
+  ul.check-list .item-text { font-size: 0.98rem; }
+  ul.check-list .item-text strong { color: var(--brand-navy); }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    background: var(--status-warning-bg);
+    color: var(--status-warning);
+    border: 1px solid var(--status-warning);
+    border-radius: 999px;
+    padding: 1px 10px;
+    margin-left: 6px;
+    white-space: normal;
+  }
+
+  .table-scroll { overflow-x: auto; margin-top: 16px; }
+  table.sample { border-collapse: collapse; width: 100%; font-size: 0.85rem; min-width: 640px; }
+  table.sample caption { text-align: left; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); padding-bottom: 8px; }
+  table.sample th, table.sample td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+  table.sample th { background: var(--bg-panel-2); font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary); }
+  table.sample td.pending { color: var(--status-warning); font-style: italic; }
+  table.sample td.reviewed { color: var(--status-ok); }
+
+  .gaps-none {
+    background: var(--status-ok-bg);
+    border: 1px solid var(--status-ok);
+    color: var(--status-ok);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 0.95rem;
+  }
+  ul.gaps-list { list-style: none; margin: 0; padding: 0; }
+  ul.gaps-list li {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--status-critical);
+    border-radius: var(--radius);
+    background: var(--bg-canvas);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .gap-head { font-size: 0.95rem; margin-bottom: 8px; }
+  .gap-head .gap-section { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); display: block; margin-bottom: 2px; }
+  .gap-fields { display: flex; gap: 14px; flex-wrap: wrap; }
+  .gap-fields .field { display: flex; flex-direction: column; gap: 2px; }
+  .gap-fields label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); }
+  .gap-fields input {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    min-width: 170px;
+  }
+  .gap-fields input:focus-visible { outline: 2px solid var(--brand-navy); outline-offset: 1px; }
+  .gaps-memo { font-size: 0.85rem; color: var(--text-secondary); margin: 12px 0 0; }
+
+  .limitations {
+    background: var(--bg-panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand-navy);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 26px;
+    font-size: 0.93rem;
+  }
+  .limitations h2 { font-size: 1.05rem; margin-bottom: 8px; }
+  .limitations ul { margin: 0; padding-left: 20px; }
+  .limitations li { margin-bottom: 6px; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  footer .legal { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-primary); margin-bottom: 6px; }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="PPO Compliance Readiness Calendar">
+<meta property="og:description" content="A guard-by-guard and company-level readiness calendar for a fictional California private patrol operator: SB 652 training windows, license renewal, insurance and the January 1, 2027 changes, with a human check before any status is used.">
+<meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/ppo-compliance-readiness-calendar.html">
+<meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/ppo-compliance-readiness-calendar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  table.cal { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.cal th, table.cal td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.cal th { background: var(--bg-panel-2); font-weight: 600; }
+  td.ok { color: var(--status-ok); background: var(--status-ok-bg); }
+  td.warn { color: var(--status-warning); background: var(--status-warning-bg); }
+  td.bad { color: var(--status-critical); background: var(--status-critical-bg); font-weight: 600; }
+  .table-scroll { overflow-x: auto; }
+  .asof { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+  .asof input { font: inherit; padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--radius); }
+  .lbl { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--border); background: var(--bg-panel-2); color: var(--text-secondary); margin-left: 4px; }
+  .lbl.v { border-color: var(--status-ok); color: var(--status-ok); background: var(--status-ok-bg); }
+  .lbl.g { border-color: var(--brand-navy); color: var(--brand-navy); }
+  .lbl.x { border-color: var(--status-warning); color: var(--status-warning); background: var(--status-warning-bg); }
+  ul.plain { margin: 0; padding-left: 20px; } ul.plain li { margin-bottom: 6px; }
+  .summary-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 14px; }
+  .summary-kpi div { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; background: var(--bg-canvas); text-align: center; }
+  .summary-kpi b { display: block; font-family: var(--font-head); font-size: 1.5rem; color: var(--brand-navy); }
+  .summary-kpi span { font-size: 0.8rem; color: var(--text-secondary); }
+</style>
+<script src="assets/review-status.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"PPO Compliance Readiness Calendar",
+minutes:9,
+summary:"You set the as-of date, read each guard's training windows, caught an AI roster summary that missed a two-provider course, checked the company calendar and the January 1, 2027 changes, and confirmed a person verifies every certificate before a status is used.",
+steps:[
+{target:"#h-c0",title:"Set the as-of date",
+ text:"Every status on this page is counted from one date. The fictional company starts at December 5, 2026. Change it to see the statuses move.",
+ checks:["The as-of date drives every due date and status on the page.","All six guards and the company are fictional."]},
+{target:"#h-c1",title:"Guard training windows",
+ text:"SB 652 (Stats. 2025, Ch. 94) rewrote Business and Professions Code 7583.6. Read the six rows: the power-to-arrest course window, the 16-hour and 32-hour deadlines, and the annual 8 hours.",
+ checks:["The power-to-arrest and use-of-force course must come from one provider, completed within 6 months before the application.","16 of the 32 skills hours are due within 30 days of registration; all 32 within 6 months."]},
+{target:"#h-c1",title:"Roster summary: catch the error",
+ text:"An AI assistant wrote a one-line roster summary for the Qualified Manager. Compare it with the table.",
+ catchIt:{prompt:"Which statement in the AI summary is wrong?",
+  draft:"AI roster summary: (1) Guard C is past the 30-day deadline for 16 skills hours. (2) Guard E's annual 8 hours are overdue. (3) All six guards meet the single-provider power-to-arrest rule.",
+  options:[
+   {t:"Statement 1: Guard C's 16-hour deadline",correct:false,why:"Guard C registered October 20, 2026 and shows 8 hours, so the 30-day deadline has passed. Statement 1 matches."},
+   {t:"Statement 2: Guard E's annual hours",correct:false,why:"Guard E's last annual review is more than 12 months before the as-of date. Statement 2 matches the page's tracking rule."},
+   {t:"Statement 3: all six meet the single-provider rule",correct:true,why:"Guard D took power to arrest from one provider and use of force from another. Under 7583.6(a) as amended by SB 652, one provider must administer and certify the course."}]},
+ gate:"I corrected statement 3. The Qualified Manager checks each certificate against the original before any guard's status is relied on."},
+{target:"#h-c2",title:"Company calendar",
+ text:"License term, delinquency, address change and insurance, from the BSIS PPO FAQ.",
+ checks:["A PPO license is valid for two years and is delinquent 30 days after it expires.","An address change is reported to BSIS in writing within 30 days."]},
+{target:"#h-c3",title:"January 1, 2027",
+ text:"Two changes land on every California guard company on New Year's Day.",
+ checks:["The Labor Code 226.7(f) security-officer rest-period provision ends; policies go to employment counsel for review.","The statewide minimum wage becomes $17.40 an hour."]},
+{target:"#h-c4",title:"Where AI fits, and where it stops",
+ text:"AI can draft reminders and summaries from this calendar. It cannot decide that a guard is cleared to work.",
+ checks:["A person verifies every certificate against the original.","No AI output clears, schedules or removes a guard."]},
+{target:"#h-c5",title:"Not yet verified",
+ text:"Some figures in circulation have not been checked against the statute. They are listed but drive no status.",
+ checks:["Items in this list are shown for follow-up only."],
+ gate:"Before a client uses this: Gary fits it to the client's roster and records, and the client's counsel confirms any legal requirement."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner" role="note">
+    <strong>Prototype on fictional data. Human review required. Not legal advice or compliance certification. Research current as of December 5, 2026 (BSIS and leginfo pages printed November 18, 2026; California Regulatory Tracker v1.30, December 4, 2026). Version 2026-12-05, released for the portfolio after owner review by Gary M. Gannon.</strong>
+  </div>
+
+  <noscript>
+    <div class="noscript-note">JavaScript is off in this browser, so the calculated due dates and statuses will not appear. The rules, sources and limits below are still readable.</div>
+  </noscript>
+
+  <header>
+    <div class="kicker">GARY M. GANNON · PRIVATE SECURITY READINESS PROTOTYPE</div>
+    <h1>PPO Compliance Readiness Calendar</h1>
+    <p>A front-end working model for a fictional California private patrol operator. It turns the guard-training rules in Business and Professions Code 7583.6 (as amended by SB 652) and the license, address and insurance rules in the BSIS PPO FAQ into one calendar, guard by guard and for the company, and adds the two changes that take effect January 1, 2027. A person checks every certificate before any status is used. Every name, date and company on this page is fictional.</p>
+  </header>
+
+  <section class="block" aria-labelledby="h-c0">
+    <h2 id="h-c0">1. As-of date and summary</h2>
+    <div class="asof"><label for="asOf"><strong>As-of date:</strong></label> <input type="date" id="asOf" value="2026-12-05"> <span class="section-note">Fictional company: Example Patrol Services, Inc. (fictional), a California PPO.</span></div>
+    <div class="summary-kpi" aria-live="polite">
+      <div><b id="kGuards">6</b><span>guards on roster</span></div>
+      <div><b id="kFlags">0</b><span>guard items to fix</span></div>
+      <div><b id="kCo">0</b><span>company dates within 60 days</span></div>
+      <div><b id="kJan">0</b><span>days to January 1, 2027</span></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-c1">
+    <h2 id="h-c1">2. Guard training windows</h2>
+    <p class="section-note">Rules: the power-to-arrest and appropriate-use-of-force course is administered and certified by a single course provider and completed within six months before the application is submitted (7583.6(a)); 16 of 32 skills hours within 30 days of registration and all 32 within six months (7583.6(b)); eight hours of review or practice every year (7583.6(e)); the licensee keeps each employee's training records for the length of employment (7583.6(g)(2)). <span class="lbl v">Verified Current Requirement</span></p>
+    <div class="table-scroll">
+      <table class="cal" id="guardTable">
+        <caption class="section-note" style="caption-side:top;text-align:left">Fictional roster. Annual tracking rule on this page: 12 months from the last annual review (the statute says "annually"; confirm how your company counts the year).</caption>
+        <thead><tr><th scope="col">Guard</th><th scope="col">Power-to-arrest course</th><th scope="col">6-month window</th><th scope="col">16 hours by</th><th scope="col">32 hours by</th><th scope="col">Annual 8 hours</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-c2">
+    <h2 id="h-c2">3. Company calendar</h2>
+    <p class="section-note">From the BSIS PPO FAQ (Rev. July 2024; web page printed November 18, 2026). <span class="lbl g">Official Guidance</span></p>
+    <div class="table-scroll">
+      <table class="cal" id="coTable">
+        <thead><tr><th scope="col">Item</th><th scope="col">Rule</th><th scope="col">Fictional date</th><th scope="col">Due</th><th scope="col">Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-c3">
+    <h2 id="h-c3">4. January 1, 2027</h2>
+    <ul class="plain">
+      <li><strong>Security-officer rest periods.</strong> Labor Code 226.7(f), which let qualifying security officers under a collective bargaining agreement stay on call during rest periods, ends January 1, 2027. Review rest-period and on-call practices with your employment counsel before then. This page makes no wage-and-hour determination. <span class="lbl v">Verified Current Requirement</span> <span class="section-note">(Tracker v1.30, from the statute text.)</span></li>
+      <li><strong>Minimum wage.</strong> The statewide minimum wage becomes $17.40 an hour on January 1, 2027. Check posted rates, contract bill rates and any wage set as a multiple of the minimum. <span class="lbl v">Verified Current Requirement</span> <span class="section-note">(DIR release 2026-66, August 13, 2026, as recorded in tracker v1.30.)</span></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-c4">
+    <h2 id="h-c4">5. Where AI fits, and where it stops</h2>
+    <ul class="plain">
+      <li><strong>AI-supported:</strong> drafting reminder emails, sorting the roster by next due date, summarizing which certificates are missing.</li>
+      <li><strong>AI plus a person:</strong> any summary sent to the Qualified Manager is checked line by line against this table and the certificates themselves.</li>
+      <li><strong>Person only:</strong> deciding whether a guard may work a post, accepting a certificate as valid, and any discipline or scheduling decision.</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-c5">
+    <h2 id="h-c5">6. Not yet verified (drives no status)</h2>
+    <ul class="plain">
+      <li>BSIS written incident report timing and penalty (Business and Professions Code 7583.2). <span class="lbl x">Verify</span></li>
+      <li>How many of the annual eight hours must cover use of force (16 CCR 643). <span class="lbl x">Verify</span></li>
+      <li>Penalties for operating without a license (Business and Professions Code 7582 and 7582.3). <span class="lbl x">Verify</span></li>
+      <li>The BSIS "New Legislation Alert," "Notice of New Proposed Rulemaking" and "Fee Increase Notice" listed on the BSIS home page (November 18, 2026). <span class="lbl x">Not retrieved</span></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="h-src">
+    <h2 id="h-src">Sources</h2>
+    <ul class="plain">
+      <li>SB 652 (Richardson), Stats. 2025, Ch. 94, approved July 30, 2025, amending Business and Professions Code 7583.6 and 7583.10; leginfo.legislature.ca.gov, printed November 18, 2026. A 2025 statute takes effect January 1, 2026 unless it says otherwise.</li>
+      <li>BSIS, Frequently Asked Questions: Private Patrol Operator (PDF Rev. July 2024, and www.bsis.ca.gov/consumers/faqs/ppo.shtml printed November 18, 2026).</li>
+      <li>California Regulatory Tracker v1.30 (December 4, 2026): Labor Code 226.7(f) and the January 1, 2027 minimum wage.</li>
+    </ul>
+  </section>
+
+  <section class="limitations" aria-labelledby="h-lim">
+    <h2 id="h-lim">Limitations</h2>
+    <ul>
+      <li>This calendar does not decide what any law, license condition or contract requires, and it is not an inspection or a compliance certification.</li>
+      <li>It does not verify any certificate. A person checks each one against the original.</li>
+      <li>Firearm, baton and other permits, the Qualified Manager's own duties, and Cal/OSHA duties are outside this prototype.</li>
+      <li>In-memory only: nothing is saved or sent. Reloading the page restores the fictional sample.</li>
+    </ul>
+  </section>
+
+<div class="client-line" style="max-width:68ch;margin:24px auto;padding:14px 18px;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;color:#1F2937;font-size:0.92rem;line-height:1.5;">These are the current rules, with citations, for you to review yourself or with your attorney. Penalties depend on facts and are not certain. If you would like help organizing your training records and documenting the steps you have already taken, I can assist. Gary M. Gannon does not guarantee eligibility, funding, reimbursement, or approval.</div>
+  <footer>
+    <div class="legal">Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126)</div>
+    <div>Prototype on fictional data. In-memory only; nothing is saved.</div>
+    <div>Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Gannon Compliance Group (launching). Built from 29 years at a Central Valley, California private security corporation (a licensed private patrol operator).</div>
+    <div>Gary M. Gannon provides non-legal operational-readiness, documentation, workflow-design and training-support services. Documentation support to the owner or Qualified Manager only; no compliance sign-off. No guard, patrol or dispatch service is offered.</div>
+    <div>Contact: gary.m.gannon@gmail.com · <a href="index.html">Back to the portfolio</a></div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  // Fictional roster. Dates ISO. pta: [{provider, part, date}], app: application submitted, reg: registration issued.
+  var guards = [
+    {id:'Guard A — L. Ramirez', pta:[{p:'Provider 1',part:'Arrest and use of force',d:'2026-06-20'}], app:'2026-07-10', reg:'2026-07-24', h16:'2026-08-12', h32:'2026-11-30', annual:null},
+    {id:'Guard B — T. Nguyen', pta:[{p:'Provider 1',part:'Arrest and use of force',d:'2025-12-01'}], app:'2026-07-01', reg:'2026-07-20', h16:'2026-08-10', h32:'2026-12-01', annual:null},
+    {id:'Guard C — S. Patel', pta:[{p:'Provider 4',part:'Arrest and use of force',d:'2026-08-30'}], app:'2026-09-25', reg:'2026-10-20', h16:null, h32:null, hours:8, annual:null},
+    {id:'Guard D — J. Moreno', pta:[{p:'Provider 2',part:'Power to arrest',d:'2026-05-02'},{p:'Provider 3',part:'Use of force',d:'2026-05-16'}], app:'2026-06-01', reg:'2026-06-15', h16:'2026-07-10', h32:'2026-11-20', annual:null},
+    {id:'Guard E — K. Brooks', pta:[{p:'Provider 1',part:'Arrest and use of force',d:'2022-12-10'}], app:'2023-01-05', reg:'2023-01-20', h16:'2023-02-10', h32:'2023-06-30', annual:'2025-11-10', pre2026:true},
+    {id:'Guard F — A. Haddad', pta:[{p:'Provider 4',part:'Arrest and use of force',d:'2026-09-01'}], app:'2026-09-15', reg:'2026-10-01', h16:'2026-10-25', h32:null, hours:16, annual:null}
+  ];
+  var company = [
+    {item:'PPO license', rule:'Valid two years', date:'2025-03-31', dueFn:function(d){return addMonths(d,24);}, label:'Expires'},
+    {item:'License delinquency', rule:'Delinquent 30 days after expiration', date:'2025-03-31', dueFn:function(d){return addDays(addMonths(d,24),30);}, label:'Delinquent on'},
+    {item:'Address change', rule:'Notify BSIS in writing within 30 days', date:'2026-11-20', dueFn:function(d){return addDays(d,30);}, label:'Notice due'},
+    {item:'General liability insurance', rule:'At least $1,000,000 per occurrence, kept in force', date:'2026-01-15', dueFn:function(d){return addMonths(d,12);}, label:'Fictional policy renews'}
+  ];
+
+  function parse(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+  function iso(d){return d.toISOString().slice(0,10);}
+  function addDays(s,n){var d=parse(s);d.setUTCDate(d.getUTCDate()+n);return iso(d);}
+  function addMonths(s,n){var d=parse(s);var day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+n);var last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(day,last));return iso(d);}
+  function days(a,b){return Math.round((parse(b)-parse(a))/86400000);}
+  function nice(s){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];var p=s.split('-');return m[+p[1]-1]+' '+(+p[2])+', '+p[0];}
+  function cell(cls,txt){var td=document.createElement('td');td.className=cls;td.textContent=txt;return td;}
+
+  var asOf=document.getElementById('asOf');
+
+  function render(){
+    var today=asOf.value||'2026-12-05', flags=0;
+    var tb=document.querySelector('#guardTable tbody'); tb.innerHTML='';
+    guards.forEach(function(g){
+      var tr=document.createElement('tr');
+      var th=document.createElement('th'); th.scope='row'; th.textContent=g.id; tr.appendChild(th);
+      var providers={}; g.pta.forEach(function(x){providers[x.p]=1;});
+      var single=Object.keys(providers).length===1;
+      var ptaTxt=g.pta.map(function(x){return x.part+': '+x.p+', '+nice(x.d);}).join('; ');
+      if(single){tr.appendChild(cell('ok',ptaTxt+'. One provider.'));}
+      else{flags++;tr.appendChild(cell('bad',ptaTxt+'. Two providers: retake from one provider before applying.'));}
+      var last=g.pta.reduce(function(m,x){return x.d>m?x.d:m;},'0000');
+      var first=g.pta.reduce(function(m,x){return x.d<m?x.d:m;},'9999');
+      var winStart=addMonths(g.app,-6);
+      if(g.pre2026){tr.appendChild(cell('ok','Applied '+nice(g.app)+', before SB 652 took effect.'));}
+      else if(first>=winStart&&last<=g.app){tr.appendChild(cell('ok','Completed within 6 months before the '+nice(g.app)+' application.'));}
+      else{flags++;tr.appendChild(cell('bad','Course '+nice(first)+' is more than 6 months before the '+nice(g.app)+' application.'));}
+      var d16=addDays(g.reg,30), d32=addMonths(g.reg,6);
+      if(g.h16){tr.appendChild(cell(g.h16<=d16?'ok':'bad','Due '+nice(d16)+'; done '+nice(g.h16)+'.'));if(g.h16>d16)flags++;}
+      else if(today>d16){flags++;tr.appendChild(cell('bad','Due '+nice(d16)+'; '+(g.hours||0)+' of 16 hours recorded. Past due.'));}
+      else{tr.appendChild(cell('warn','Due '+nice(d16)+' ('+days(today,d16)+' days).'));}
+      if(g.h32){tr.appendChild(cell(g.h32<=d32?'ok':'bad','Due '+nice(d32)+'; done '+nice(g.h32)+'.'));if(g.h32>d32)flags++;}
+      else if(today>d32){flags++;tr.appendChild(cell('bad','Due '+nice(d32)+'; '+(g.hours||0)+' of 32 hours recorded. Past due.'));}
+      else{tr.appendChild(cell('warn','Due '+nice(d32)+' ('+days(today,d32)+' days); '+(g.hours||0)+' of 32 hours recorded.'));}
+      var annualBase=g.annual||g.h32||g.reg, annualDue=addMonths(annualBase,12);
+      if(today>annualDue){flags++;tr.appendChild(cell('bad','Last '+nice(annualBase)+'; next due '+nice(annualDue)+'. Overdue.'));}
+      else{tr.appendChild(cell(days(today,annualDue)<=60?'warn':'ok','Next due '+nice(annualDue)+' ('+days(today,annualDue)+' days).'));}
+      tb.appendChild(tr);
+    });
+    var cb=document.querySelector('#coTable tbody'); cb.innerHTML=''; var soon=0;
+    company.forEach(function(c){
+      var due=c.dueFn(c.date), left=days(today,due);
+      var tr=document.createElement('tr');
+      var th=document.createElement('th'); th.scope='row'; th.textContent=c.item; tr.appendChild(th);
+      tr.appendChild(cell('',c.rule)); tr.appendChild(cell('',nice(c.date)));
+      tr.appendChild(cell('',c.label+' '+nice(due)));
+      var cls=left<0?'bad':(left<=60?'warn':'ok'); if(left>=0&&left<=60)soon++;
+      tr.appendChild(cell(cls,left<0?('Passed '+(-left)+' days ago'):(left+' days left')));
+      cb.appendChild(tr);
+    });
+    document.getElementById('kFlags').textContent=flags;
+    document.getElementById('kCo').textContent=soon;
+    var j=days(today,'2027-01-01'); document.getElementById('kJan').textContent=j>0?j:0;
+  }
+  asOf.addEventListener('input',render);
+  asOf.addEventListener('change',render);
+  render();
+})();
+</script>
+</body>
+</html>
