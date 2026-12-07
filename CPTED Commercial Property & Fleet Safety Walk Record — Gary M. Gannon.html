@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<!-- saved from url=(0081)file:///C:/Users/garyg/Downloads/cpted-commercial-property-fleet-safety-walk.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>CPTED Commercial Property &amp; Fleet Safety Walk Record — Gary M. Gannon</title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --navy: #0f2537;
+      --navy-light: #1a3a54;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --focus: #2563eb;
+      --pill-review-bg: #fef3c7;
+      --pill-review-text: #92400e;
+      --pill-open-bg: #e0f2fe;
+      --pill-open-text: #075985;
+      --pill-flag-bg: #fee2e2;
+      --pill-flag-text: #991b1b;
+      --pill-ready-bg: #f1f5f9;
+      --pill-ready-text: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--navy);
+      margin-top: 0;
+    }
+    *:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .top-banner {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 3px solid var(--amber-border);
+    }
+    .top-banner span {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+    .sub-banner {
+      background: var(--amber-bg);
+      color: #78350f;
+      border-bottom: 1px solid var(--amber-border);
+      padding: 8px 16px;
+      font-size: 13px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    .header-card h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button, .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      transition: background 0.15s;
+    }
+    button:hover, .btn:hover {
+      background: #e2e8f0;
+    }
+    button.primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    button.primary:hover {
+      background: var(--navy-light);
+    }
+    .walkthrough-bar {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+    .kpi-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .section-card h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0;
+      align-items: center;
+    }
+    input[type="text"], select, input[type="range"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+    }
+    .slider-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-review { background: var(--pill-review-bg); color: var(--pill-review-text); }
+    .pill-open { background: var(--pill-open-bg); color: var(--pill-open-text); }
+    .pill-flag { background: var(--pill-flag-bg); color: var(--pill-flag-text); }
+    .pill-ready { background: var(--pill-ready-bg); color: var(--pill-ready-text); border: 1px solid var(--border); }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+    }
+    .wt-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 390px;
+      max-width: calc(100vw - 36px);
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(15, 37, 55, 0.22);
+      z-index: 999;
+      display: none;
+      overflow: hidden;
+    }
+    .wt-drawer.active { display: block; }
+    .wt-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .wt-body {
+      padding: 16px;
+      font-size: 14px;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+    .wt-error-box {
+      background: #fffbeb;
+      border: 1px solid var(--amber-border);
+      border-radius: 6px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .wt-choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 6px 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-weight: 500;
+    }
+    .wt-choice.correct {
+      background: #ecfdf5;
+      border-color: #059669;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .wt-choice.wrong {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    .wt-gate {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .wt-footer {
+      padding: 10px 16px;
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .highlight-target {
+      outline: 3px solid var(--amber-border) !important;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      max-width: 640px;
+      width: 100%;
+      border-radius: 8px;
+      border-top: 5px solid var(--navy);
+      padding: 22px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 2px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-cred {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .footer-strat {
+      font-style: italic;
+      margin-top: 8px;
+      color: var(--navy);
+    }
+    @media print {
+      .walkthrough-bar, .btn-group, .controls-row, .wt-drawer, .modal-backdrop { display: none !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+
+</head>
+<body>
+  <div class="top-banner">
+    ILLUSTRATIVE PROTOTYPE — FICTIONAL / REDACTED DATA ONLY.
+    <span>Demonstrates operational workflow design, documentation, action tracking, human-review checkpoints, and management-ready implementation support.</span>
+  </div>
+  <div class="sub-banner">
+    Prototype uses in-browser demonstration data; changes reset on refresh unless exported. Version 2026-12-06 | Fictional Site &amp; Fleet Observations Only
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <div class="eyebrow">Physical Security &amp; Loss-Control Readiness · Site &amp; Fleet Observation Record</div>
+      <h1>CPTED Commercial Property &amp; Fleet Safety Walk Record</h1>
+      <p class="subtitle">Organizes fictional physical-environment (CPTED-informed) and fleet-safety observation items, corrective-action owners, and due dates for management and specialist review. Not a safety-engineering opinion, security-system certification, premises-liability determination, or compliance certification.</p>
+      <div class="meta-row">
+        <div><strong>Scope:</strong> Fictional Observation &amp; Action Log | <strong>Data:</strong> 100% Fictional</div>
+        <div class="btn-group">
+          <button type="button" onclick="openModal('howModal')">How to Use This Prototype</button>
+          <button type="button" onclick="openModal('boundModal')">Claim Boundaries</button>
+          <button type="button" onclick="exportCSV()">Export Filtered CSV</button>
+          <button type="button" onclick="window.print()">Print proof record</button>
+          <button type="button" onclick="setReminder()">Set a reminder</button>
+          <button type="button" onclick="resetDemo()">Demo Data Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="walkthrough-bar">
+      <div>
+        <strong>Guided walkthrough:</strong> 6 short steps, about 8 minutes. Reviews fictional site/fleet observations, 2 human review gates, and catches 1 planted AI certification error.
+      </div>
+      <button type="button" class="primary" onclick="startWalkthrough()">Start guided walkthrough</button>
+    </div>
+
+    <div class="kpi-grid" id="sec-kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">Fictional Walk Items</div>
+        <div class="kpi-value">5</div>
+        <div class="kpi-note">Site sightlines, access &amp; fleet checks</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Specialist / Owner Flags</div>
+        <div class="kpi-value" id="kpiFlags">2</div>
+        <div class="kpi-note">Routed to property/fleet/counsel</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Hygiene Checks Done</div>
+        <div class="kpi-value" id="kpiHygiene">2 / 3</div>
+        <div class="kpi-note">Neutral wording &amp; routing checks</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Engineering / Legal Call</div>
+        <div class="kpi-value">Specialist</div>
+        <div class="kpi-note">No security/safety certification claimed</div>
+      </div>
+    </div>
+
+    <div class="section-card" id="sec-obs">
+      <h2>1 · Fictional Physical-Environment &amp; Fleet Observation Register</h2>
+      <div class="controls-row">
+        <input type="text" id="obsSearch" placeholder="Search fictional observation or owner..." aria-label="Search observations" oninput="renderObs()">
+        <select id="obsFilter" aria-label="Filter observation status" onchange="renderObs()">
+          <option value="ALL">All Statuses</option>
+          <option value="Specialist Review Flag">Specialist Review Flag</option>
+          <option value="Needs Review">Needs Review</option>
+          <option value="Ready for Management Review">Ready for Management Review</option>
+          <option value="Evidence Complete">Evidence Complete</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item ID &amp; Neutral Observation (Fictional)</th>
+              <th>Domain</th>
+              <th>Action Owner &amp; Target Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="obsBody">
+        <tr>
+          <td><strong>WLK-01</strong> · Fictional North Lot Walkway: Dim fixture noted along outer path during evening check</td>
+          <td>Natural Surveillance / Lighting</td>
+          <td>Site / Property Maint. Lead (2026-12-18)</td>
+          <td><span class="pill pill-review">Needs Review</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>WLK-02</strong> · Fictional Side Gate B: Latch alignment note logged for maintenance follow-up</td>
+          <td>Access Control / Perimeter</td>
+          <td>Facilities / Vendor Lead (2026-12-16)</td>
+          <td><span class="pill pill-flag">Specialist Review Flag</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>WLK-03</strong> · Fictional Shrubbery Line Near Entry: Foliage height noted for sightline check</td>
+          <td>Territorial &amp; Sightline Check</td>
+          <td>Landscape / Site Lead (2026-12-22)</td>
+          <td><span class="pill pill-open">Ready for Management Review</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>WLK-04</strong> · Fictional Fleet Vehicle Checklist: Pre-trip inspection log format verified</td>
+          <td>Fleet Safety Operations</td>
+          <td>Fleet Safety Lead (2026-12-14)</td>
+          <td><span class="pill pill-ready">Evidence Complete</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>WLK-05</strong> · Fictional Driver Coaching Log: Follow-up review flagged for telematics alert note</td>
+          <td>Fleet Safety Operations</td>
+          <td>Fleet &amp; HR Reviewer (2026-12-19)</td>
+          <td><span class="pill pill-flag">Specialist Review Flag</span></td>
+        </tr>
+      </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card" id="sec-checklist">
+      <h2>2 · Observation Hygiene &amp; Specialist-Referral Checklist</h2>
+      <div id="obsChecklist">
+        <label class="checklist-item">
+          <input type="checkbox" checked="" onchange="oChecks[0].done=this.checked;updateOKPI()">
+          <span>Entries state neutral factual observations rather than legal conclusions or engineering certifications.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" checked="" onchange="oChecks[1].done=this.checked;updateOKPI()">
+          <span>Physical-alteration, lighting-engineering, or contract-responsibility questions route to qualified specialists/counsel.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" onchange="oChecks[2].done=this.checked;updateOKPI()">
+          <span>Zero real property names, layouts, camera locations, or employee records are entered.</span>
+        </label>
+      </div>
+    </div>
+
+  <footer>
+    <div class="footer-cred">Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Founder, Gannon Compliance Group (launching)</div>
+    <p>Gannon Compliance Group provides non-legal operational-readiness, documentation, workflow-design, training-support, implementation-support, evidence-management, accountability, human-review, and specialist-referral services. This prototype is not legal advice, a legal opinion, a legal-compliance certification, a Cal/OSHA audit, a psychometric assessment, an employment-decision tool, an incident-investigation tool, behavioral threat assessment, emergency-response system, safety-engineering opinion, technical security assessment, privacy impact assessment, technical AI audit, cybersecurity assessment, or guarantee of outcomes. Users and employers remain responsible for their decisions and should obtain qualified attorney, HR, privacy, technical, or other specialist review when appropriate.</p>
+    <p class="footer-strat">Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126) | Contact: gary.m.gannon@gmail.com | Availability: scheduled calls and project work by appointment. Remote nationwide; in person across California; open to travel assignments.</p>
+  </footer>
+
+  </div>
+
+  <div class="wt-drawer" id="wtDrawer" role="region" aria-label="Guided Walkthrough">
+    <div class="wt-header">
+      <span id="wtStepLabel">Step 1 of 6</span>
+      <button type="button" onclick="stopWalkthrough()" style="padding:4px 10px;font-size:12px;">Stop</button>
+    </div>
+    <div class="wt-body" id="wtBody"></div>
+    <div class="wt-footer">
+      <button type="button" id="wtBackBtn" onclick="prevStep()">Back</button>
+      <span id="wtHint" style="font-size:12px;color:var(--muted);">Complete step to continue</span>
+      <button type="button" class="primary" id="wtNextBtn" onclick="nextStep()">Next</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="howModal" onclick="if(event.target===this)closeModal('howModal')">
+    <div class="modal-box">
+      <h2>How to Use This Prototype</h2>
+      <p>Demonstrates how neutral physical-environment and fleet-safety observations can be logged with action owners and specialist routing on fictional records.</p>
+      <ul>
+        <li><strong>Filter &amp; Export:</strong> Filter fictional items, export CSV, or click <em>Print proof record</em>.</li>
+        <li><strong>Guided Walkthrough:</strong> Click <em>Start guided walkthrough</em> to test 6 steps, 2 human gates, and 1 planted AI overclaim error.</li>
+      </ul>
+      <button type="button" class="primary" onclick="closeModal('howModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="boundModal" onclick="if(event.target===this)closeModal('boundModal')">
+    <div class="modal-box">
+      <h2>Claim Boundaries &amp; Scope Limits</h2>
+      <ul>
+        <li>100% fictional records; no real site layouts, security plans, or personal/employee data.</li>
+        <li>Not safety engineering, security-system certification, legal/premises-liability advice, or compliance certification.</li>
+      </ul>
+      <button type="button" class="primary" onclick="closeModal('boundModal')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_OBS = [
+      { id: "WLK-01", desc: "Fictional North Lot Walkway: Dim fixture noted along outer path during evening check", domain: "Natural Surveillance / Lighting", owner: "Site / Property Maint. Lead (2026-12-18)", status: "Needs Review" },
+      { id: "WLK-02", desc: "Fictional Side Gate B: Latch alignment note logged for maintenance follow-up", domain: "Access Control / Perimeter", owner: "Facilities / Vendor Lead (2026-12-16)", status: "Specialist Review Flag" },
+      { id: "WLK-03", desc: "Fictional Shrubbery Line Near Entry: Foliage height noted for sightline check", domain: "Territorial &amp; Sightline Check", owner: "Landscape / Site Lead (2026-12-22)", status: "Ready for Management Review" },
+      { id: "WLK-04", desc: "Fictional Fleet Vehicle Checklist: Pre-trip inspection log format verified", domain: "Fleet Safety Operations", owner: "Fleet Safety Lead (2026-12-14)", status: "Evidence Complete" },
+      { id: "WLK-05", desc: "Fictional Driver Coaching Log: Follow-up review flagged for telematics alert note", domain: "Fleet Safety Operations", owner: "Fleet &amp; HR Reviewer (2026-12-19)", status: "Specialist Review Flag" }
+    ];
+
+    const INITIAL_OCHK = [
+      { text: "Entries state neutral factual observations rather than legal conclusions or engineering certifications.", done: true },
+      { text: "Physical-alteration, lighting-engineering, or contract-responsibility questions route to qualified specialists/counsel.", done: true },
+      { text: "Zero real property names, layouts, camera locations, or employee records are entered.", done: false }
+    ];
+
+    let obsRows = JSON.parse(JSON.stringify(INITIAL_OBS));
+    let oChecks = JSON.parse(JSON.stringify(INITIAL_OCHK));
+    let wtIndex = 0;
+    let errorCaught = false;
+    let gate1Done = false;
+    let gate2Done = false;
+
+    function pillClass(s) {
+      if (s === "Specialist Review Flag") return "pill pill-flag";
+      if (s === "Needs Review") return "pill pill-review";
+      if (s === "Ready for Management Review") return "pill pill-open";
+      return "pill pill-ready";
+    }
+
+    function renderObs() {
+      const q = document.getElementById("obsSearch").value.toLowerCase();
+      const st = document.getElementById("obsFilter").value;
+      const filtered = obsRows.filter(r => (r.id + " " + r.desc + " " + r.domain + " " + r.owner).toLowerCase().includes(q) && (st === "ALL" || r.status === st));
+      document.getElementById("obsBody").innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${r.id}</strong> · ${r.desc}</td>
+          <td>${r.domain}</td>
+          <td>${r.owner}</td>
+          <td><span class="${pillClass(r.status)}">${r.status}</span></td>
+        </tr>
+      `).join("");
+      document.getElementById("kpiFlags").textContent = obsRows.filter(r => r.status === "Specialist Review Flag").length;
+    }
+
+    function renderOChecks() {
+      document.getElementById("obsChecklist").innerHTML = oChecks.map((c, i) => `
+        <label class="checklist-item">
+          <input type="checkbox" ${c.done ? "checked" : ""} onchange="oChecks[${i}].done=this.checked;updateOKPI()">
+          <span>${c.text}</span>
+        </label>
+      `).join("");
+      updateOKPI();
+    }
+
+    function updateOKPI() {
+      document.getElementById("kpiHygiene").textContent = oChecks.filter(c => c.done).length + " / " + oChecks.length;
+    }
+
+    function exportCSV() {
+      const rows = [["Item ID", "Observation", "Domain", "Owner", "Status"]].concat(
+        obsRows.map(r => [r.id, r.desc, r.domain, r.owner, r.status])
+      );
+      const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "fictional-cpted-fleet-walk-record.csv";
+      a.click();
+    }
+
+    function setReminder() {
+      alert("Reminder note: Schedule follow-up review of open observation items with assigned owners and qualified specialists. (In-browser demo.)");
+    }
+
+    function resetDemo() {
+      obsRows = JSON.parse(JSON.stringify(INITIAL_OBS));
+      oChecks = JSON.parse(JSON.stringify(INITIAL_OCHK));
+      document.getElementById("obsSearch").value = "";
+      document.getElementById("obsFilter").value = "ALL";
+      renderObs();
+      renderOChecks();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("active"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+
+    const WT_STEPS = [
+      { title: "1. Neutral Observation Discipline", target: "sec-kpis", body: "<p>Recording factual observations and routing technical/legal calls to qualified specialists keeps readiness documentation accurate.</p>" },
+      { title: "2. Review Fictional Walk Items", target: "sec-obs", body: "<p>Inspect items <strong>WLK-01</strong> through <strong>WLK-05</strong> across sightlines, access points, and fleet checks.</p>" },
+      { title: "3. Human Gate 1 — Verify Specialist Routing", target: "sec-checklist", gate: 1, body: "<p>Confirm that engineering, legal, or policy questions are routed to appropriate qualified professionals.</p>" },
+      { title: "4. Catch the Planted AI Overclaim", target: "sec-obs", isErrorStep: true, body: "<p>An AI tool generated a summary from the walk checklist. <strong>Which line in the AI summary is wrong?</strong></p>" },
+      { title: "5. Human Gate 2 — Confirm Ownership & Dates", target: "sec-checklist", gate: 2, body: "<p>Confirm that open items have clear owners and target review dates.</p>" },
+      { title: "6. Proof Record Complete", target: "sec-kpis", body: "<p><strong>Walkthrough Complete:</strong> 6 steps reviewed, 2 human gates approved, and 1 planted AI overclaim caught. Click <em>Print proof record</em> to save a dated copy.</p>" }
+    ];
+
+    function clearHighlights() { document.querySelectorAll(".highlight-target").forEach(el => el.classList.remove("highlight-target")); }
+    function startWalkthrough() { wtIndex = 0; document.getElementById("wtDrawer").classList.add("active"); renderWalkthrough(); }
+    function stopWalkthrough() { clearHighlights(); document.getElementById("wtDrawer").classList.remove("active"); }
+
+    function renderWalkthrough() {
+      clearHighlights();
+      const s = WT_STEPS[wtIndex];
+      const el = document.getElementById(s.target);
+      if (el) { el.classList.add("highlight-target"); el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      document.getElementById("wtStepLabel").textContent = "Step " + (wtIndex + 1) + " of " + WT_STEPS.length;
+      let html = "<h3>" + s.title + "</h3>" + s.body;
+      if (s.isErrorStep) {
+        html += `
+          <div class="wt-error-box">
+            <div style="font-size:13px;margin-bottom:8px;"><strong>AI Walk Summary:</strong> (1) WLK-01 notes a dim fixture for follow-up. (2) Completing this checklist certifies the property as fully crime-proof and legally compliant with zero liability risk. (3) WLK-04 records a pre-trip format check.</div>
+            <button type="button" class="wt-choice" onclick="pickChoice(this, false)">Line 1: WLK-01 dim fixture follow-up note</button>
+            <button type="button" class="wt-choice ${errorCaught ? 'correct' : ''}" onclick="pickChoice(this, true)">Line 2: Claims the walk certifies the site as crime-proof and compliant</button>
+            <button type="button" class="wt-choice" onclick="pickChoice(this, false)">Line 3: WLK-04 pre-trip format check note</button>
+            <div id="errFeedback" style="margin-top:8px;font-size:13px;color:#065f46;font-weight:600;">
+              ${errorCaught ? "Good catch. A walk checklist organizes observations and follow-up actions—it never certifies safety, security, or legal compliance or guarantees risk elimination." : ""}
+            </div>
+          </div>
+        `;
+      }
+      if (s.gate === 1) html += `<div class="wt-gate"><label><input type="checkbox" ${gate1Done ? "checked" : ""} onchange="gate1Done=this.checked;updateWtButtons()"> <strong>Human Review Gate 1:</strong> I verified specialist routing for technical and legal questions.</label></div>`;
+      if (s.gate === 2) html += `<div class="wt-gate"><label><input type="checkbox" ${gate2Done ? "checked" : ""} onchange="gate2Done=this.checked;updateWtButtons()"> <strong>Human Review Gate 2:</strong> I verified action owners and target review dates are recorded.</label></div>`;
+      document.getElementById("wtBody").innerHTML = html;
+      updateWtButtons();
+    }
+
+    function pickChoice(btn, ok) {
+      if (ok) {
+        btn.classList.add("correct");
+        errorCaught = true;
+        document.getElementById("errFeedback").textContent = "Good catch. A walk checklist organizes observations and follow-up actions—it never certifies safety, security, or legal compliance or guarantees risk elimination.";
+      } else {
+        btn.classList.add("wrong");
+      }
+      updateWtButtons();
+    }
+
+    function updateWtButtons() {
+      const s = WT_STEPS[wtIndex];
+      document.getElementById("wtBackBtn").disabled = (wtIndex === 0);
+      const nextBtn = document.getElementById("wtNextBtn");
+      const blocked = (s.isErrorStep && !errorCaught) || (s.gate === 1 && !gate1Done) || (s.gate === 2 && !gate2Done);
+      nextBtn.disabled = blocked;
+      nextBtn.textContent = (wtIndex === WT_STEPS.length - 1) ? "Finish" : "Next";
+      document.getElementById("wtHint").textContent = blocked ? "Complete this step to continue" : "Ready";
+    }
+    function prevStep() { if (wtIndex > 0) { wtIndex--; renderWalkthrough(); } }
+    function nextStep() { if (wtIndex < WT_STEPS.length - 1) { wtIndex++; renderWalkthrough(); } else { stopWalkthrough(); } }
+
+    renderObs();
+    renderOChecks();
+    if (new URLSearchParams(window.location.search).get("walkthrough") === "1") startWalkthrough();
+  </script>
+
+
+</body></html>
