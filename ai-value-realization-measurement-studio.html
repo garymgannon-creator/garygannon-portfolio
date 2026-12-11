@@ -254,6 +254,37 @@
 <script src="assets/review-status.js" defer></script>
 <script src="assets/proof-record.js" defer></script>
 <script>
+if (new URLSearchParams(location.search).get('tab') === 'cost') {
+window.WALKTHROUGH={
+title:"AI Value Realization Measurement Studio: 2027 Cost Test",
+launchInto:".content-scroll",
+minutes:6,
+summary:"You added up idle seats, usage creep and review time, divided by accepted outputs only, and caught a summary that made the AI tool look about 30% cheaper than it is.",
+steps:[
+{target:"#ct-seats",before:function(){document.querySelector('.nav-item[data-target=view-costtest]').click()},title:"Seats nobody uses",
+ text:"Start with what you pay for and do not use. In this fictional company, 18 of 40 chat seats and 1 of 10 scheduling seats sat idle: $585 a month.",
+ checks:["Seat counts come from the vendor's admin export, not memory."]},
+{target:"#ct-usage",before:function(){document.querySelector('.nav-item[data-target=view-costtest]').click()},title:"Usage bills creep",
+ text:"The email-summary bill grew from $410 to $640 in two months, up 56.1%. Both monthly increases cross the 20% threshold. Change the threshold to see the flags move.",
+ checks:["A usage cap or alert is a management decision, not an IT default."]},
+{target:"#ct-unit",before:function(){document.querySelector('.nav-item[data-target=view-costtest]').click()},title:"Unit cost: catch the error",
+ text:"An assistant drafted a summary line for the owner from this panel. Compare it with the table.",
+ catchIt:{prompt:"What is wrong with the draft?",
+  draft:"Draft: \"Email summaries cost $2.49 each, including staff review time ($1,343 total / 540 outputs).\"",
+  options:[
+   {t:"It leaves out staff review time",correct:false,why:"The $1,343 total already includes $703 of review and rework time."},
+   {t:"It divides by all 540 outputs instead of the 380 accepted outputs",correct:true,why:"Only 380 outputs passed human review. $1,343 / 380 = $3.53 per accepted output. The draft makes the tool look about 30% cheaper than it is."},
+   {t:"The usage bill is wrong",correct:false,why:"The $640 bill matches the November usage row."}]},
+ gate:"I corrected the line to $3.53 per accepted output. Unreviewed output is not value."},
+{target:"#ct-evidence",before:function(){document.querySelector('.nav-item[data-target=view-costtest]').click()},title:"What counts as value",
+ text:"$30,200 is claimed, but only $6,200 is measured. The estimate is shown and not counted; the vendor claim is never used.",
+ checks:["Only finance-reviewed or measured items count."]},
+{target:"#ct-decision",before:function(){document.querySelector('.nav-item[data-target=view-costtest]').click()},title:"Keep, fix or stop",
+ text:"Each tool gets a decision, an owner and a review date. Management decides; the numbers support the decision.",
+ checks:["Every figure was checked against its source document by a named reviewer."],
+ gate:"Before any client use: Gary organizes client-supplied figures into this record; the client's management and finance team decide. Modeled, not audited. Not an AI audit."}
+]};
+} else {
 window.WALKTHROUGH={
 title:"AI Value Realization Measurement Studio",
 launchInto:".content-scroll",
@@ -289,6 +320,7 @@ steps:[
  checks:["Output approval needs a named reviewer."],
  gate:"Before any client use: Gary organizes the evidence and measurement plan; the client's finance team validates any financial result. Not financial assurance."}
 ]};
+}
 </script>
 <script src="assets/walkthrough.js" defer></script>
 </head>
@@ -313,6 +345,7 @@ steps:[
             <li class="nav-item" data-target="view-evidence">12. Evidence Register</li>
             <li class="nav-item" data-target="view-actions">13. Action Register</li>
             <li class="nav-item" data-target="view-export">14. Review &amp; Export</li>
+            <li class="nav-item" data-target="view-costtest">15. 2027 Cost Test (new)</li>
         </ul>
     </aside>
 
@@ -562,6 +595,78 @@ steps:[
                             <tbody><tr><td>CST-01</td><td>Technology</td><td>API / Token</td><td>$450/mo</td><td>1.2M tokens</td><td><span class="badge gold">Organization Finance Review Pending — Illustrative Demo Label</span></td></tr><tr><td>CST-02</td><td>Workforce</td><td>Training</td><td>$1,200</td><td>32 hours total</td><td><span class="badge blue">Organization Finance Review Completed — Illustrative Demo Label</span></td></tr></tbody>
                         </table>
                     </div>
+                </div>
+            </section>
+
+
+            <section id="view-costtest" class="view-section">
+                <div class="warning-panel">
+                    <h4>2027 Cost Test: what does AI cost per accepted result?</h4>
+                    <p>Fictional company: Valley Harbor Facility Services (140 staff; not a real organization). All figures are mock inputs you can change. This tab organizes client-supplied cost and usage figures into a management calculation. It is not an AI audit, financial assurance, or an employee evaluation. Results are modeled, not audited.</p>
+                    <p style="margin-top:.5rem"><a href="?tab=cost&amp;walkthrough=1">Take the 6-minute guided walkthrough of this tab</a> (one planted error to catch).</p>
+                </div>
+
+                <div class="panel" id="ct-seats">
+                    <h3 class="panel-header">A. Seat use: licenses nobody uses</h3>
+                    <div class="table-container"><table>
+                        <thead><tr><th>Tool (fictional)</th><th>Seats bought</th><th>Active last 30 days</th><th>Price per seat / month</th><th>Idle seats</th><th>Idle cost / month</th></tr></thead>
+                        <tbody id="ct-seat-body"></tbody>
+                    </table></div>
+                    <p style="margin-top:.75rem"><strong>Idle-seat cost per month: <span id="ct-idle-total"></span></strong> (mock)</p>
+                </div>
+
+                <div class="panel" id="ct-usage">
+                    <h3 class="panel-header">B. Usage spend: bills that creep</h3>
+                    <p style="margin-bottom:.5rem">Usage-billed tool: client email summaries. Flag when month-over-month growth exceeds <input type="number" id="ct-threshold" value="20" min="0" max="500" style="width:4.5rem" aria-label="Usage creep threshold percent">%.</p>
+                    <div class="table-container"><table>
+                        <thead><tr><th>Month</th><th>Usage bill (mock)</th><th>Change vs prior month</th><th>Flag</th></tr></thead>
+                        <tbody id="ct-usage-body"></tbody>
+                    </table></div>
+                    <p style="margin-top:.75rem">Three-month change: <strong id="ct-usage-3m"></strong>. Vendors increasingly bill by usage, and newer AI features tend to use more of it.</p>
+                </div>
+
+                <div class="panel" id="ct-unit">
+                    <h3 class="panel-header">C and D. Human review, rework and unit cost (client email summaries, Nov 2026, mock)</h3>
+                    <div class="grid-cols-4" style="margin-bottom:1rem">
+                        <label>AI usage bill this month ($)<br><input type="number" id="ct-spend" value="640" min="0" style="width:100%"></label>
+                        <label>Review + rework hours this month<br><input type="number" id="ct-hours" value="18.5" min="0" step="0.5" style="width:100%"></label>
+                        <label>Loaded hourly rate ($)<br><input type="number" id="ct-rate" value="38" min="0" style="width:100%"></label>
+                        <label>Outputs produced<br><input type="number" id="ct-produced" value="540" min="0" style="width:100%"></label>
+                        <label>Outputs accepted after human review<br><input type="number" id="ct-accepted" value="380" min="0" style="width:100%"></label>
+                        <label>Pre-AI minutes per summary (baseline)<br><input type="number" id="ct-basemin" value="7.5" min="0" step="0.5" style="width:100%"></label>
+                    </div>
+                    <div class="table-container"><table>
+                        <thead><tr><th>Line</th><th>Value</th><th>How it is computed</th></tr></thead>
+                        <tbody id="ct-unit-body"></tbody>
+                    </table></div>
+                    <p style="margin-top:.75rem">Divide by <strong>accepted</strong> outputs only. Output that failed review is not value. Review and rework time is a real cost even when no invoice shows it. For a single-slider look at rework cost, see the separate <a href="ai-rework-tax-cost-recovery-calculator.html">AI Rework Tax Cost Recovery Calculator</a>.</p>
+                </div>
+
+                <div class="panel" id="ct-evidence">
+                    <h3 class="panel-header">E. Value evidence ladder: what counts</h3>
+                    <div class="table-container"><table>
+                        <thead><tr><th>Value item (fictional)</th><th>Annual amount claimed</th><th>Evidence label</th><th>Counted</th></tr></thead>
+                        <tbody>
+                            <tr><td>Overtime reduced for incident-report writing (payroll report, 3 months before and after)</td><td>$6,200</td><td><span class="badge blue">Measured</span></td><td>$6,200</td></tr>
+                            <tr><td>Faster client replies (manager estimate)</td><td>$9,000</td><td><span class="badge gold">Estimated: shown, not counted</span></td><td>$0</td></tr>
+                            <tr><td>Vendor brochure: "40% productivity gain"</td><td>$15,000</td><td><span class="badge red">Unverified claim: do not use</span></td><td>$0</td></tr>
+                            <tr><td><strong>Total</strong></td><td><strong>$30,200</strong></td><td></td><td><strong>$6,200</strong></td></tr>
+                        </tbody>
+                    </table></div>
+                    <p style="margin-top:.75rem">Only finance-reviewed or measured items count in the modeled return. Capacity released is not cash saved unless hours, overtime, contractor spend or hiring actually changed.</p>
+                </div>
+
+                <div class="panel" id="ct-decision">
+                    <h3 class="panel-header">F. Decision register (management decides)</h3>
+                    <div class="table-container"><table>
+                        <thead><tr><th>Tool (fictional)</th><th>Decision</th><th>Reason</th><th>Owner (role)</th><th>Next review</th></tr></thead>
+                        <tbody>
+                            <tr><td>Chat assistant, team plan</td><td><span class="badge gold">Fix</span></td><td>18 of 40 seats idle; reduce to 24 seats</td><td>Operations manager</td><td>Feb 15, 2027</td></tr>
+                            <tr><td>Usage-billed email summaries</td><td><span class="badge blue">Keep</span></td><td>Cost per accepted output below baseline; usage up 56% in two months, so set a monthly cap</td><td>Account manager</td><td>Jan 15, 2027</td></tr>
+                            <tr><td>Scheduling add-on</td><td><span class="badge red">Stop</span></td><td>No measured value; vendor claim only</td><td>Scheduling lead</td><td>Dec 31, 2026</td></tr>
+                        </tbody>
+                    </table></div>
+                    <p style="margin-top:.75rem">Human review required: a named reviewer checks every figure against its source document before any decision. Recommended: keep proof. Use the Print proof record button to save a dated record your CFO and counsel can review; what to keep, how often and where is the organization's decision with its counsel.</p>
                 </div>
             </section>
 
@@ -954,6 +1059,54 @@ Management decision needed: Continue Measurement</textarea>
         }
 
         document.addEventListener('DOMContentLoaded', init);
+
+        // 2027 Cost Test tab (fictional data; in-browser only; no storage, no network)
+        const ctSeats = [
+            {tool: 'Chat assistant, team plan', bought: 40, active: 22, price: 30},
+            {tool: 'Scheduling add-on with AI', bought: 10, active: 9, price: 45}
+        ];
+        const ctUsage = [['Sep 2026', 410], ['Oct 2026', 505], ['Nov 2026', 640]];
+        const money = v => '$' + v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        const num = id => parseFloat(document.getElementById(id).value) || 0;
+        function renderCostTest() {
+            let idle = 0;
+            document.getElementById('ct-seat-body').innerHTML = ctSeats.map(s => {
+                const i = Math.max(s.bought - s.active, 0), c = i * s.price; idle += c;
+                return `<tr><td>${s.tool}</td><td>${s.bought}</td><td>${s.active}</td><td>${money(s.price)}</td><td>${i}</td><td>${money(c)}</td></tr>`;
+            }).join('');
+            document.getElementById('ct-idle-total').textContent = money(idle);
+            const th = num('ct-threshold');
+            document.getElementById('ct-usage-body').innerHTML = ctUsage.map((u, k) => {
+                if (k === 0) return `<tr><td>${u[0]}</td><td>${money(u[1])}</td><td>n/a</td><td></td></tr>`;
+                const ch = (u[1] - ctUsage[k-1][1]) / ctUsage[k-1][1] * 100;
+                const flag = ch > th ? '<span class="badge red">Above threshold</span>' : '<span class="badge neutral">Within threshold</span>';
+                return `<tr><td>${u[0]}</td><td>${money(u[1])}</td><td>${ch.toFixed(1)}%</td><td>${flag}</td></tr>`;
+            }).join('');
+            const first = ctUsage[0][1], last = ctUsage[ctUsage.length-1][1];
+            document.getElementById('ct-usage-3m').textContent = ((last - first) / first * 100).toFixed(1) + '%';
+            const spend = num('ct-spend'), hrs = num('ct-hours'), rate = num('ct-rate'), prod = num('ct-produced'), acc = num('ct-accepted'), bmin = num('ct-basemin');
+            const people = hrs * rate, total = spend + people;
+            const cpa = acc ? total / acc : 0, base = bmin / 60 * rate, diff = base - cpa;
+            const rows = [
+                ['AI usage bill', money(spend), 'Input'],
+                ['Review + rework cost', money(people), 'Hours x loaded rate'],
+                ['Total monthly cost incl. people time', money(total), 'Bill + review and rework'],
+                ['<strong>Cost per accepted output</strong>', '<strong>' + (acc ? money(cpa) : 'n/a') + '</strong>', 'Total / outputs accepted after review'],
+                ['Acceptance rate', prod ? (acc / prod * 100).toFixed(1) + '%' : 'n/a', 'Accepted / produced'],
+                ['Pre-AI baseline cost per summary', money(base), 'Baseline minutes / 60 x loaded rate'],
+                ['Difference per accepted output (positive = AI cheaper)', acc ? money(diff) : 'n/a', 'Baseline - cost per accepted output'],
+                ['Modeled monthly difference', acc ? money(diff * acc) : 'n/a', 'Difference x accepted outputs. Modeled, not audited']
+            ];
+            document.getElementById('ct-unit-body').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+        }
+        ['ct-threshold','ct-spend','ct-hours','ct-rate','ct-produced','ct-accepted','ct-basemin'].forEach(id =>
+            document.addEventListener('input', e => { if (e.target && e.target.id === id) renderCostTest(); }));
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCostTest();
+            if (new URLSearchParams(location.search).get('tab') === 'cost') {
+                const n = document.querySelector('.nav-item[data-target=view-costtest]'); if (n) n.click();
+            }
+        });
     </script>
 
 </body></html>
