@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<!-- saved from url=(0081)file:///C:/Users/garyg/Downloads/sb1203-guard-training-overtime-cost-modeler.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>SB 1203 Guard Training &amp; Off-Shift Overtime Cost Modeler — Gary M. Gannon</title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --navy: #0f2537;
+      --navy-light: #1a3a54;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --focus: #2563eb;
+      --pill-review-bg: #fef3c7;
+      --pill-review-text: #92400e;
+      --pill-open-bg: #e0f2fe;
+      --pill-open-text: #075985;
+      --pill-flag-bg: #fee2e2;
+      --pill-flag-text: #991b1b;
+      --pill-ready-bg: #f1f5f9;
+      --pill-ready-text: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--navy);
+      margin-top: 0;
+    }
+    *:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .top-banner {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 3px solid var(--amber-border);
+    }
+    .top-banner span {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+    .sub-banner {
+      background: var(--amber-bg);
+      color: #78350f;
+      border-bottom: 1px solid var(--amber-border);
+      padding: 8px 16px;
+      font-size: 13px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    .header-card h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button, .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      transition: background 0.15s;
+    }
+    button:hover, .btn:hover {
+      background: #e2e8f0;
+    }
+    button.primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    button.primary:hover {
+      background: var(--navy-light);
+    }
+    .walkthrough-bar {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+    .kpi-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .section-card h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0;
+      align-items: center;
+    }
+    input[type="text"], select, input[type="range"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+    }
+    .slider-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-review { background: var(--pill-review-bg); color: var(--pill-review-text); }
+    .pill-open { background: var(--pill-open-bg); color: var(--pill-open-text); }
+    .pill-flag { background: var(--pill-flag-bg); color: var(--pill-flag-text); }
+    .pill-ready { background: var(--pill-ready-bg); color: var(--pill-ready-text); border: 1px solid var(--border); }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+    }
+    .wt-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 390px;
+      max-width: calc(100vw - 36px);
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(15, 37, 55, 0.22);
+      z-index: 999;
+      display: none;
+      overflow: hidden;
+    }
+    .wt-drawer.active { display: block; }
+    .wt-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .wt-body {
+      padding: 16px;
+      font-size: 14px;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+    .wt-error-box {
+      background: #fffbeb;
+      border: 1px solid var(--amber-border);
+      border-radius: 6px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .wt-choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 6px 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-weight: 500;
+    }
+    .wt-choice.correct {
+      background: #ecfdf5;
+      border-color: #059669;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .wt-choice.wrong {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    .wt-gate {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .wt-footer {
+      padding: 10px 16px;
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .highlight-target {
+      outline: 3px solid var(--amber-border) !important;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      max-width: 640px;
+      width: 100%;
+      border-radius: 8px;
+      border-top: 5px solid var(--navy);
+      padding: 22px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 2px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-cred {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .footer-strat {
+      font-style: italic;
+      margin-top: 8px;
+      color: var(--navy);
+    }
+    @media print {
+      .walkthrough-bar, .btn-group, .controls-row, .wt-drawer, .modal-backdrop { display: none !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+
+<meta name="description" content="Models illustrative off-shift training hours, backfill/overtime assumptions, and per-hour estimates for a fictional California security operation for the SB 1203 training hours operative January 1, 2029 (annual training rises from 8 to 12 hours), with human-review gates. Illustrative planning only; not legal advice, a BSIS determination, or financial assurance.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SB 1203 Guard Training &amp; Off-Shift Overtime Cost Modeler — Gary M. Gannon">
+<meta property="og:description" content="Models illustrative off-shift training hours, backfill/overtime assumptions, and per-hour estimates for a fictional California security operation for the SB 1203 training hours operative January 1, 2029 (annual training rises from 8 to 12 hours), with human-review gates. Illustrative planning only; not legal advice, a BSIS determination, or financial assurance.">
+<meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/sb1203-guard-training-overtime-cost-modeler.html">
+<meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/sb1203-guard-training-overtime-cost-modeler.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/review-status.js" defer></script>
+<script src="assets/proof-record.js" defer></script>
+</head>
+<body>
+  <div class="top-banner">
+    ILLUSTRATIVE PROTOTYPE — FICTIONAL / REDACTED DATA ONLY.
+    <span>Demonstrates operational workflow design, documentation, action tracking, human-review checkpoints, and management-ready implementation support.</span>
+  </div>
+  <div class="sub-banner">
+    Prototype uses in-browser demonstration data; changes reset on refresh unless exported. Version 2026-12-10 | Illustrative Scenario Modeling Only (Not Legal or Financial Advice)
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <div class="eyebrow">California Private Security (PPO) Suite · Training &amp; Scheduling Cost Model</div>
+      <h1>SB 1203 Guard Training &amp; Off-Shift Overtime Cost Modeler</h1>
+      <p class="subtitle">Models illustrative off-shift training hours, backfill/overtime assumptions, and per-hour estimates for a fictional California security operation for the SB 1203 training hours operative January 1, 2029 (annual training rises from 8 to 12 hours), with human-review gates. Illustrative planning only; not legal advice, a BSIS determination, or financial assurance.</p>
+      <div class="meta-row">
+        <div><strong>Scope:</strong> Illustrative Training &amp; Shift Model | <strong>Data:</strong> 100% Fictional</div>
+        <div class="btn-group">
+          <button type="button" onclick="openModal('howModal')">How to Use This Prototype</button>
+          <button type="button" onclick="openModal('boundModal')">Claim Boundaries</button>
+          <button type="button" onclick="exportCSV()">Export Filtered CSV</button>
+          <button type="button" onclick="resetDemo()">Demo Data Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="walkthrough-bar">
+      <div>
+        <strong>Guided walkthrough:</strong> 6 short steps, about 8 minutes. Explores illustrative off-shift training hours, 2 human review gates, and catches 1 planted AI scheduling error.
+      </div>
+      <button type="button" class="primary" onclick="startWalkthrough()">Start guided walkthrough</button>
+    </div>
+
+    <div class="kpi-grid" id="sec-kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">Fictional Roster Size</div>
+        <div class="kpi-value" id="kpiGuards">50</div>
+        <div class="kpi-note">Illustrative guard count</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Illustrative Hourly Wage</div>
+        <div class="kpi-value" id="kpiWage">$18.00</div>
+        <div class="kpi-note">Adjustable via slider below</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Illustrative Annual Training Wages</div>
+        <div class="kpi-value" id="kpiAnnualCost">$10,800</div>
+        <div class="kpi-note">12 hrs/guard annual block (SB 1203, operative Jan 1, 2029)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">PPO Citation Fine Ceiling (SB 1203)</div>
+        <div class="kpi-value">$10,000</div>
+        <div class="kpi-note">Up to $10,000 per violation (B&amp;P 7587.7, as amended by SB 1203). Effective date not stated; default Jan 1, 2027 is an inference for counsel to confirm.</div>
+      </div>
+    </div>
+
+    <div class="section-card" id="sec-model">
+      <h2>1 · Illustrative Off-Shift Training &amp; Wage Scenario Controls (Fictional)</h2>
+      <div class="slider-box">
+        <div>
+          <label for="guardSlider"><strong>Fictional Guard Count: <span id="guardVal">50</span></strong></label><br>
+          <input type="range" id="guardSlider" min="10" max="200" step="10" value="50" oninput="calcTraining()" style="width:100%;margin-top:6px;">
+        </div>
+        <div>
+          <label for="wageSlider"><strong>Illustrative Base Hourly Wage: $<span id="wageVal">18.00</span></strong></label><br>
+          <input type="range" id="wageSlider" min="17.40" max="26.00" step="0.20" value="18.00" oninput="calcTraining()" style="width:100%;margin-top:6px;">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fictional Scenario Component</th>
+              <th>Illustrative Hours / Guard</th>
+              <th>Illustrative Total (Roster)</th>
+              <th>Human Reviewer / Counsel Check</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="trnBody">
+          <tr>
+            <td><strong>Illustrative 12-Hr Annual Training Block (Fictional)</strong></td>
+            <td>12 hrs / guard</td>
+            <td><strong>$10,800 (600 hrs)</strong></td>
+            <td>Payroll &amp; Ops Lead</td>
+            <td><span class="pill pill-open">Ready for Management Review</span></td>
+          </tr>
+        
+          <tr>
+            <td><strong>Illustrative 4-Hr Off-Shift Overtime Cushion (Fictional)</strong></td>
+            <td>4 hrs OT / guard</td>
+            <td><strong>$5,400</strong></td>
+            <td>Payroll &amp; Counsel Check</td>
+            <td><span class="pill pill-review">Needs Review</span></td>
+          </tr>
+        
+          <tr>
+            <td><strong>Lateral-Hire Certificate &amp; Record Check (Fictional)</strong></td>
+            <td>Record check</td>
+            <td><strong>Flagged if missing</strong></td>
+            <td>HR &amp; Compliance Lead</td>
+            <td><span class="pill pill-flag">Specialist Review Flag</span></td>
+          </tr>
+        </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card" id="sec-checklist">
+      <h2>2 · Off-Shift Scheduling &amp; Record-Verification Checklist</h2>
+      <div id="trnChecklist">
+        <label class="checklist-item">
+          <input type="checkbox" checked="" onchange="tChecks[0].done=this.checked">
+          <span>Training hours are scheduled as planned, paid time with backfill coverage so posts stay covered (planning choice; pay treatment of training time goes to payroll and counsel).</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" onchange="tChecks[1].done=this.checked">
+          <span>Training records and certificate retention rules are reviewed with qualified legal counsel and payroll leads.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" onchange="tChecks[2].done=this.checked">
+          <span>Client contract pricing and escalator terms are reviewed with counsel and finance before quoting.</span>
+        </label>
+      </div>
+    </div>
+
+  <footer>
+    <div class="footer-cred">Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Founder, Gannon Compliance Group (launching)</div>
+    <p>Gannon Compliance Group provides non-legal operational-readiness, documentation, workflow-design, training-support, implementation-support, evidence-management, accountability, human-review, and specialist-referral services. This prototype is not legal advice, a legal opinion, a legal-compliance certification, a Cal/OSHA audit, a psychometric assessment, an employment-decision tool, an incident-investigation tool, behavioral threat assessment, emergency-response system, safety-engineering opinion, technical security assessment, privacy impact assessment, technical AI audit, cybersecurity assessment, or guarantee of outcomes. Users and employers remain responsible for their decisions and should obtain qualified attorney, HR, privacy, technical, or other specialist review when appropriate.</p>
+    <p class="footer-strat">Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126) | Contact: gary.m.gannon@gmail.com | Availability: scheduled calls and project work by appointment. Remote nationwide; in person across California; open to travel assignments.</p>
+  </footer>
+
+  </div>
+
+  <div class="wt-drawer" id="wtDrawer" role="region" aria-label="Guided Walkthrough">
+    <div class="wt-header">
+      <span id="wtStepLabel">Step 1 of 6</span>
+      <button type="button" onclick="stopWalkthrough()" style="padding:4px 10px;font-size:12px;">Stop</button>
+    </div>
+    <div class="wt-body" id="wtBody"></div>
+    <div class="wt-footer">
+      <button type="button" id="wtBackBtn" onclick="prevStep()">Back</button>
+      <span id="wtHint" style="font-size:12px;color:var(--muted);">Complete step to continue</span>
+      <button type="button" class="primary" id="wtNextBtn" onclick="nextStep()">Next</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="howModal" onclick="if(event.target===this)closeModal('howModal')">
+    <div class="modal-box">
+      <h2>How to Use This Prototype</h2>
+      <p>Demonstrates how a security operator can model illustrative training and off-shift scheduling assumptions on fictional inputs.</p>
+      <ul>
+        <li><strong>Adjust Sliders:</strong> Test different fictional guard counts and hourly wages to see illustrative wage totals.</li>
+        <li><strong>Export &amp; Print:</strong> Export fictional rows to CSV or click <em>Print proof record</em>.</li>
+        <li><strong>Guided Walkthrough:</strong> Click <em>Start guided walkthrough</em> to test 6 steps, 2 human gates, and 1 planted AI scheduling error.</li>
+      </ul>
+      <button type="button" class="primary" onclick="closeModal('howModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="boundModal" onclick="if(event.target===this)closeModal('boundModal')">
+    <div class="modal-box">
+      <h2>Claim Boundaries &amp; Scope Limits</h2>
+      <ul>
+        <li>100% fictional inputs for demonstration only; not legal advice, a BSIS ruling, or financial assurance.</li>
+        <li>Does not evaluate real employees or make hiring, scheduling, or compensation determinations.</li>
+      </ul>
+      <button type="button" class="primary" onclick="closeModal('boundModal')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_TCHK = [
+      { text: "Training hours are scheduled as planned, paid time with backfill coverage so posts stay covered (planning choice; pay treatment of training time goes to payroll and counsel).", done: true },
+      { text: "Training records and certificate retention rules are reviewed with qualified legal counsel and payroll leads.", done: false },
+      { text: "Client contract pricing and escalator terms are reviewed with counsel and finance before quoting.", done: false }
+    ];
+
+    let tChecks = JSON.parse(JSON.stringify(INITIAL_TCHK));
+    let wtIndex = 0;
+    let errorCaught = false;
+    let gate1Done = false;
+    let gate2Done = false;
+
+    function calcTraining() {
+      const g = Number(document.getElementById("guardSlider").value);
+      const w = Number(document.getElementById("wageSlider").value);
+      document.getElementById("guardVal").textContent = g;
+      document.getElementById("wageVal").textContent = w.toFixed(2);
+      document.getElementById("kpiGuards").textContent = g;
+      document.getElementById("kpiWage").textContent = "$" + w.toFixed(2);
+
+      const annualHrs = g * 12;
+      const annualWages = annualHrs * w;
+      const otWages = g * 4 * (w * 1.5);
+      document.getElementById("kpiAnnualCost").textContent = "$" + Math.round(annualWages).toLocaleString();
+
+      const rows = [
+        { comp: "Illustrative 12-Hr Annual Training Block (Fictional)", hrs: "12 hrs / guard", tot: "$" + Math.round(annualWages).toLocaleString() + " (" + annualHrs + " hrs)", rev: "Payroll & Ops Lead", st: "Ready for Management Review" },
+        { comp: "Illustrative 4-Hr Off-Shift Overtime Cushion (Fictional)", hrs: "4 hrs OT / guard", tot: "$" + Math.round(otWages).toLocaleString(), rev: "Payroll & Counsel Check", st: "Needs Review" },
+        { comp: "Lateral-Hire Certificate & Record Check (Fictional)", hrs: "Record check", tot: "Flagged if missing", rev: "HR & Compliance Lead", st: "Specialist Review Flag" }
+      ];
+
+      document.getElementById("trnBody").innerHTML = rows.map(r => {
+        const cls = r.st === "Specialist Review Flag" ? "pill pill-flag" : (r.st === "Needs Review" ? "pill pill-review" : "pill pill-open");
+        return `
+          <tr>
+            <td><strong>${r.comp}</strong></td>
+            <td>${r.hrs}</td>
+            <td><strong>${r.tot}</strong></td>
+            <td>${r.rev}</td>
+            <td><span class="${cls}">${r.st}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderTChecks() {
+      document.getElementById("trnChecklist").innerHTML = tChecks.map((c, i) => `
+        <label class="checklist-item">
+          <input type="checkbox" ${c.done ? "checked" : ""} onchange="tChecks[${i}].done=this.checked">
+          <span>${c.text}</span>
+        </label>
+      `).join("");
+    }
+
+    function exportCSV() {
+      const g = Number(document.getElementById("guardSlider").value);
+      const w = Number(document.getElementById("wageSlider").value);
+      const rows = [["Guard Count", "Base Wage", "Illustrative Annual 12-Hr Wages"]].concat([[g, w.toFixed(2), (g * 12 * w).toFixed(2)]]);
+      const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "fictional-sb1203-training-cost-model.csv";
+      a.click();
+    }
+
+    function setReminder() {
+      alert("Reminder note: Calendar training-schedule and contract-review checkpoints well ahead of statutory dates with counsel and payroll. (In-browser demo.)");
+    }
+
+    function resetDemo() {
+      document.getElementById("guardSlider").value = 50;
+      document.getElementById("wageSlider").value = 18.00;
+      tChecks = JSON.parse(JSON.stringify(INITIAL_TCHK));
+      calcTraining();
+      renderTChecks();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("active"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+
+    const WT_STEPS = [
+      { title: "1. Training & Off-Shift Cost Inputs", target: "sec-kpis", body: "<p>Adjusting fictional guard count and hourly wage shows how training hours translate into illustrative wage totals.</p>" },
+      { title: "2. Review Scenario Table", target: "sec-model", body: "<p>Compare illustrative annual training wages, overtime cushions, and record-verification flags.</p>" },
+      { title: "3. Human Gate 1 — Scheduling and Coverage", target: "sec-checklist", gate: 1, body: "<p>Confirm that training hours are scheduled with backfill coverage and that the pay treatment is routed to payroll and counsel.</p>" },
+      { title: "4. Catch the Planted AI Schedule Error", target: "sec-model", isErrorStep: true, body: "<p>An AI planning draft summarized the new training rule. <strong>Which line in the AI draft is wrong?</strong></p>" },
+      { title: "5. Human Gate 2 — Counsel & Payroll Review", target: "sec-checklist", gate: 2, body: "<p>Confirm that record retention and contract terms are reviewed with qualified counsel and payroll.</p>" },
+      { title: "6. Proof Record Complete", target: "sec-kpis", body: "<p><strong>Walkthrough Complete:</strong> 6 steps reviewed, 2 human gates approved, and 1 planted AI scheduling error caught. Click <em>Print proof record</em> to save a dated copy.</p>" }
+    ];
+
+    function clearHighlights() { document.querySelectorAll(".highlight-target").forEach(el => el.classList.remove("highlight-target")); }
+    function startWalkthrough() { wtIndex = 0; document.getElementById("wtDrawer").classList.add("active"); renderWalkthrough(); }
+    function stopWalkthrough() { clearHighlights(); document.getElementById("wtDrawer").classList.remove("active"); }
+
+    function renderWalkthrough() {
+      clearHighlights();
+      const s = WT_STEPS[wtIndex];
+      const el = document.getElementById(s.target);
+      if (el) { el.classList.add("highlight-target"); el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      document.getElementById("wtStepLabel").textContent = "Step " + (wtIndex + 1) + " of " + WT_STEPS.length;
+      let html = "<h3>" + s.title + "</h3>" + s.body;
+      if (s.isErrorStep) {
+        html += `
+          <div class="wt-error-box">
+            <div style="font-size:13px;margin-bottom:8px;"><strong>AI Schedule Draft:</strong> (1) Track guard training certificates by employee. (2) SB 1203 raises annual guard training to 12 hours starting January 1, 2027. (3) Review wage impacts with payroll.</div>
+            <button type="button" class="wt-choice" onclick="pickChoice(this, false)">Line 1: Track training certificates by employee</button>
+            <button type="button" class="wt-choice ${errorCaught ? 'correct' : ''}" onclick="pickChoice(this, true)">Line 2: Says the 12-hour rule starts January 1, 2027</button>
+            <button type="button" class="wt-choice" onclick="pickChoice(this, false)">Line 3: Review wage impacts with payroll</button>
+            <div id="errFeedback" style="margin-top:8px;font-size:13px;color:#065f46;font-weight:600;">
+              ${errorCaught ? "Good catch. SB 1203 raises annual guard training from 8 to 12 hours (at least 4 on de-escalation) operative January 1, 2029, not 2027. A wrong date shifts the whole cost model; confirm dates against the chaptered text." : ""}
+            </div>
+          </div>
+        `;
+      }
+      if (s.gate === 1) html += `<div class="wt-gate"><label><input type="checkbox" ${gate1Done ? "checked" : ""} onchange="gate1Done=this.checked;updateWtButtons()"> <strong>Human Review Gate 1:</strong> I verified training hours have backfill coverage and the pay treatment is routed to payroll and counsel.</label></div>`;
+      if (s.gate === 2) html += `<div class="wt-gate"><label><input type="checkbox" ${gate2Done ? "checked" : ""} onchange="gate2Done=this.checked;updateWtButtons()"> <strong>Human Review Gate 2:</strong> I verified record retention and contract terms are routed for review.</label></div>`;
+      document.getElementById("wtBody").innerHTML = html;
+      updateWtButtons();
+    }
+
+    function pickChoice(btn, ok) {
+      if (ok) {
+        btn.classList.add("correct");
+        errorCaught = true;
+        document.getElementById("errFeedback").textContent = "Good catch. SB 1203 raises annual guard training from 8 to 12 hours (at least 4 on de-escalation) operative January 1, 2029, not 2027. A wrong date shifts the whole cost model; confirm dates against the chaptered text.";
+      } else {
+        btn.classList.add("wrong");
+      }
+      updateWtButtons();
+    }
+
+    function updateWtButtons() {
+      const s = WT_STEPS[wtIndex];
+      document.getElementById("wtBackBtn").disabled = (wtIndex === 0);
+      const nextBtn = document.getElementById("wtNextBtn");
+      const blocked = (s.isErrorStep && !errorCaught) || (s.gate === 1 && !gate1Done) || (s.gate === 2 && !gate2Done);
+      nextBtn.disabled = blocked;
+      nextBtn.textContent = (wtIndex === WT_STEPS.length - 1) ? "Finish" : "Next";
+      document.getElementById("wtHint").textContent = blocked ? "Complete this step to continue" : "Ready";
+    }
+    function prevStep() { if (wtIndex > 0) { wtIndex--; renderWalkthrough(); } }
+    function nextStep() { if (wtIndex < WT_STEPS.length - 1) { wtIndex++; renderWalkthrough(); } else { stopWalkthrough(); } }
+
+    calcTraining();
+    renderTChecks();
+    if (new URLSearchParams(window.location.search).get("walkthrough") === "1") startWalkthrough();
+  </script>
+
+
+</body></html>
