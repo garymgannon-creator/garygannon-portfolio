@@ -414,6 +414,7 @@
       <div class="eyebrow">California Private Security (PPO) Suite · Training &amp; Scheduling Cost Model</div>
       <h1>SB 1203 Guard Training &amp; Off-Shift Overtime Cost Modeler</h1>
       <p class="subtitle">Models illustrative off-shift training hours, backfill/overtime assumptions, and per-hour estimates for a fictional California security operation for the SB 1203 training hours operative January 1, 2029 (annual training rises from 8 to 12 hours), with human-review gates. Illustrative planning only; not legal advice, a BSIS determination, or financial assurance.</p>
+      <div class="purpose-box" style="margin-top:12px;padding:10px 14px;border-left:4px solid #0ea5e9;background:rgba(14,165,233,0.08);border-radius:6px;font-size:14px;line-height:1.5;"><div><strong>Who it is for:</strong> California private patrol operators and proprietary security employers budgeting for the SB 1203 training rules that take effect January 1, 2029.</div><div><strong>What it shows:</strong> Cost modeling tied line by line to the chaptered statute text, drawing on Gary's 29 years in California private security operations and his ASIS CPP®.</div><div><strong>Status:</strong> Prototype on 100% fictional data. Not a live system. Release-reviewed December 10, 2026; every output needs human review.</div></div>
       <div class="meta-row">
         <div><strong>Scope:</strong> Illustrative Training &amp; Shift Model | <strong>Data:</strong> 100% Fictional</div>
         <div class="btn-group">
@@ -451,7 +452,7 @@
       <div class="kpi-card">
         <div class="kpi-label">PPO Citation Fine Ceiling (SB 1203)</div>
         <div class="kpi-value">$10,000</div>
-        <div class="kpi-note">Up to $10,000 per violation (B&amp;P 7587.7, as amended by SB 1203). Effective date not stated; default Jan 1, 2027 is an inference for counsel to confirm.</div>
+        <div class="kpi-note">Up to $10,000 per violation, or the lower amount the chapter sets, whichever is less (B&amp;P 7587.7 as amended by SB 1203). That section states no later date, so January 1, 2027 is assumed; counsel confirms.</div>
       </div>
     </div>
 
@@ -507,12 +508,25 @@
       </div>
     </div>
 
+    <div class="section-card" id="sec-law">
+      <h2>What the chaptered text says (SB 1203, Stats. 2026, Ch. 1016)</h2>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 8px;">Read from the chaptered bill text printed December 10, 2026. Summary for planning; counsel confirms how it applies.</p>
+      <ul style="font-size:14px;line-height:1.55;margin:0;padding-left:20px;">
+        <li><strong>Operative January 1, 2029:</strong> a new security guard completes at least 42 hours of security skills training within six months of registration, 18 of them within 30 days, in traditional classroom instruction (B&amp;P 7583.6(b)(1)).</li>
+        <li><strong>Off post:</strong> "No part of this training shall be completed while a guard is on duty at their post" (B&amp;P 7583.6(b)(1)). This is why the model counts backfill and overtime hours.</li>
+        <li><strong>Paid time:</strong> the licensee compensates training time when the guard is employed by, or has a pending offer from, the licensee, and the employer pays the cost of the training (B&amp;P 7583.6(b)(1)).</li>
+        <li><strong>Annual training:</strong> 12 hours a year, at least 4 of them in-person de-escalation practice, compensated by any employer for whom the guard works (B&amp;P 7583.6(e)). The current annual requirement is 8 hours.</li>
+        <li><strong>Fines from 2029:</strong> failing to administer the annual training is $1,000 per violation (B&amp;P 7587.8(d) as added); failing to ensure the initial training occurs, or to compensate it, are new violations (B&amp;P 7583.2(i), (j)) under the general $10,000 per-violation cap.</li>
+        <li>Proprietary private security employers have parallel rules (B&amp;P 7574.18).</li>
+      </ul>
+    </div>
+
     <div class="section-card" id="sec-checklist">
       <h2>2 · Off-Shift Scheduling &amp; Record-Verification Checklist</h2>
       <div id="trnChecklist">
         <label class="checklist-item">
           <input type="checkbox" checked="" onchange="tChecks[0].done=this.checked">
-          <span>Training hours are scheduled as planned, paid time with backfill coverage so posts stay covered (planning choice; pay treatment of training time goes to payroll and counsel).</span>
+          <span>Training is scheduled off post and paid, with backfill coverage so posts stay staffed (from January 1, 2029, B&amp;P 7583.6(b)(1) bars completing the 42-hour training while on duty at a post and requires the time to be compensated; payroll and counsel confirm the pay treatment).</span>
         </label>
       
         <label class="checklist-item">
@@ -574,7 +588,7 @@
 
   <script>
     const INITIAL_TCHK = [
-      { text: "Training hours are scheduled as planned, paid time with backfill coverage so posts stay covered (planning choice; pay treatment of training time goes to payroll and counsel).", done: true },
+      { text: "Training is scheduled off post and paid, with backfill coverage so posts stay staffed (from January 1, 2029, B&P 7583.6(b)(1) bars completing the 42-hour training while on duty at a post and requires the time to be compensated; payroll and counsel confirm the pay treatment).", done: true },
       { text: "Training records and certificate retention rules are reviewed with qualified legal counsel and payroll leads.", done: false },
       { text: "Client contract pricing and escalator terms are reviewed with counsel and finance before quoting.", done: false }
     ];

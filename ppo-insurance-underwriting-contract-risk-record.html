@@ -409,6 +409,7 @@
       <div class="eyebrow">California Private Security (PPO) Suite · Underwriting &amp; Contract Intake</div>
       <h1>PPO Insurance Underwriting &amp; Contractual Risk Readiness Record</h1>
       <p class="subtitle">Organizes client-contract clauses, Additional Insured endorsement questions, Care, Custody &amp; Control (CCC) sub-limit checks, wage/training escalator clauses, and fleet/CPTED loss-control documentation for a fictional California private patrol operator ahead of 2027 insurance renewals. Organizes facts for the PPO’s insurance broker and legal counsel; not insurance or legal advice.</p>
+      <div class="purpose-box" style="margin-top:12px;padding:10px 14px;border-left:4px solid #0ea5e9;background:rgba(14,165,233,0.08);border-radius:6px;font-size:14px;line-height:1.5;"><div><strong>Who it is for:</strong> Insurance brokers, underwriters and California private patrol operators preparing renewals.</div><div><strong>What it shows:</strong> Contract, endorsement and loss-control facts organized so the broker and counsel can review them, drawing on Gary's 29 years in California private security operations.</div><div><strong>Status:</strong> Prototype on 100% fictional data. Not a live system. Release-reviewed December 10, 2026; every output needs human review.</div></div>
       <div class="meta-row">
         <div><strong>Scope:</strong> Broker &amp; Counsel Preparation Record | <strong>Data:</strong> 100% Fictional</div>
         <div class="btn-group">
@@ -446,7 +447,7 @@
       <div class="kpi-card">
         <div class="kpi-label">PPO Citation Fine Ceiling (SB 1203)</div>
         <div class="kpi-value">$10,000</div>
-        <div class="kpi-note">Up to $10,000 per violation (B&amp;P 7587.7, as amended by SB 1203). Effective date not stated; default Jan 1, 2027 is an inference for counsel to confirm.</div>
+        <div class="kpi-note">Up to $10,000 per violation, or the lower amount the chapter sets, whichever is less (B&amp;P 7587.7 as amended by SB 1203). That section states no later date, so January 1, 2027 is assumed; counsel confirms.</div>
       </div>
     </div>
 
@@ -540,7 +541,7 @@
       
         <label class="checklist-item">
           <input type="checkbox" onchange="uwChecks[4].done=this.checked;updateUWKPI()">
-          <span>Client contract renewal calendar reviewed with counsel to consider escalator clauses for the $17.40/hr 2027 state minimum wage and the SB 1203 training-hour increase operative Jan 1, 2029.</span>
+          <span>Client contract renewal calendar reviewed with counsel to consider escalator clauses for the $17.40/hr 2027 state minimum wage and the SB 1203 training rules operative Jan 1, 2029 (12 annual hours, and paid training time that cannot be completed on post).</span>
         </label>
       </div>
     </div>
@@ -604,7 +605,7 @@
       { text: "Commercial Auto underwriting packet assembled: MVR screening logs, written distracted-driving & no-take-home policies, and telematics/dashcam coaching records.", done: true },
       { text: "Site-specific post orders reviewed across active accounts to confirm explicit 'observe-and-report' boundaries where physical intervention is excluded.", done: false },
       { text: "Documented CPTED property-walk observations (lighting, sightlines, perimeter gates) logged with timestamps to support client hazard notifications.", done: true },
-      { text: "Client contract renewal calendar reviewed with counsel to consider escalator clauses for the $17.40/hr 2027 state minimum wage and the SB 1203 training-hour increase operative Jan 1, 2029.", done: false }
+      { text: "Client contract renewal calendar reviewed with counsel to consider escalator clauses for the $17.40/hr 2027 state minimum wage and the SB 1203 training rules operative Jan 1, 2029 (12 annual hours, and paid training time that cannot be completed on post).", done: false }
     ];
 
     let contracts = JSON.parse(JSON.stringify(INITIAL_CONTRACTS));
@@ -682,7 +683,7 @@
     function closeModal(id) { document.getElementById(id).classList.remove("active"); }
 
     const WT_STEPS = [
-      { title: "1. The 2027 PPO Underwriting Squeeze", target: "sec-kpis", body: "<p>California PPOs face a $17.40/hr minimum wage, a $10,000 per-violation citation ceiling under SB 1203 (effective date an inference for counsel), and tighter GL/Auto underwriting. Organizing contract and loss-control facts before renewal protects insurability.</p>" },
+      { title: "1. The 2027 PPO Underwriting Squeeze", target: "sec-kpis", body: "<p>California PPOs face a $17.40/hr minimum wage, a citation ceiling of up to $10,000 per violation under SB 1203 (January 1, 2027 assumed; counsel confirms), and tighter GL/Auto underwriting. Organizing contract and loss-control facts before renewal protects insurability.</p>" },
       { title: "2. Review Client Contract Clauses", target: "sec-contracts", body: "<p>Look at <strong>ACCT-A (Regional Retail Plaza)</strong>. Broad Additional Insured language plus a 3% CPI cap exposes the guard firm to premises-liability loss runs and unrecovered 2027 wage hikes.</p>" },
       { title: "3. Human Gate 1 — Flag Contracts for Counsel", target: "sec-contracts", gate: 1, body: "<p>Confirm that non-standard indemnity, Additional Insured endorsements, and escalator clauses are flagged for legal counsel—never approved by an AI summary.</p>" },
       { title: "4. Catch the Planted AI Contract Error", target: "sec-contracts", isErrorStep: true, body: "<p>An operations coordinator used AI to summarize ACCT-A's renewal agreement. <strong>Which line in the AI summary is wrong?</strong></p>" },
