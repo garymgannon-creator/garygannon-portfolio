@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<!-- saved from url=(0093)file:///C:/Users/garyg/Downloads/workplace-surveillance-privacy-boundary-checklist%20(8).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Workplace Surveillance &amp; Privacy Boundary Checklist — Gary M. Gannon</title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --navy: #0f2537;
+      --navy-light: #1a3a54;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --focus: #2563eb;
+      --pill-review-bg: #fef3c7;
+      --pill-review-text: #92400e;
+      --pill-open-bg: #e0f2fe;
+      --pill-open-text: #075985;
+      --pill-flag-bg: #fee2e2;
+      --pill-flag-text: #991b1b;
+      --pill-ready-bg: #f1f5f9;
+      --pill-ready-text: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--navy);
+      margin-top: 0;
+    }
+    *:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .top-banner {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 3px solid var(--amber-border);
+    }
+    .top-banner span {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+    .sub-banner {
+      background: var(--amber-bg);
+      color: #78350f;
+      border-bottom: 1px solid var(--amber-border);
+      padding: 8px 16px;
+      font-size: 13px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    .header-card h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button, .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      transition: background 0.15s;
+    }
+    button:hover, .btn:hover {
+      background: #e2e8f0;
+    }
+    button.primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    button.primary:hover {
+      background: var(--navy-light);
+    }
+    button.amber-btn {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #ffffff;
+    }
+    .walkthrough-bar {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+    .kpi-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .section-card h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+      align-items: center;
+    }
+    input[type="text"], select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-review { background: var(--pill-review-bg); color: var(--pill-review-text); }
+    .pill-open { background: var(--pill-open-bg); color: var(--pill-open-text); }
+    .pill-flag { background: var(--pill-flag-bg); color: var(--pill-flag-text); }
+    .pill-ready { background: var(--pill-ready-bg); color: var(--pill-ready-text); border: 1px solid var(--border); }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+    }
+    .wt-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 390px;
+      max-width: calc(100vw - 36px);
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(15, 37, 55, 0.22);
+      z-index: 999;
+      display: none;
+      overflow: hidden;
+    }
+    .wt-drawer.active { display: block; }
+    .wt-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .wt-body {
+      padding: 16px;
+      font-size: 14px;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+    .wt-error-box {
+      background: #fffbeb;
+      border: 1px solid var(--amber-border);
+      border-radius: 6px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .wt-choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 6px 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-weight: 500;
+    }
+    .wt-choice.correct {
+      background: #ecfdf5;
+      border-color: #059669;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .wt-choice.wrong {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    .wt-gate {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .wt-footer {
+      padding: 10px 16px;
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .highlight-target {
+      outline: 3px solid var(--amber-border) !important;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      max-width: 640px;
+      width: 100%;
+      border-radius: 8px;
+      border-top: 5px solid var(--navy);
+      padding: 22px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 2px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-cred {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .footer-strat {
+      font-style: italic;
+      margin-top: 8px;
+      color: var(--navy);
+    }
+    @media print {
+      .walkthrough-bar, .btn-group, .controls-row, .wt-drawer, .modal-backdrop { display: none !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+
+<meta name="description" content="Organizes a fictional California employer&#x27;s workplace cameras, fleet telematics, badge-access readers, and time-tracking applications into a structured operational inventory and human-review checklist ahead of the workplace surveillance laws AB 1883 and AB 1331 (default effective date January 1, 2027, derived from the California Constitution; neither bill states a date). Not a legal determination or privacy impact assessment.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Workplace Surveillance &amp; Privacy Boundary Checklist — Gary M. Gannon">
+<meta property="og:description" content="Organizes a fictional California employer&#x27;s workplace cameras, fleet telematics, badge-access readers, and time-tracking applications into a structured operational inventory and human-review checklist ahead of the workplace surveillance laws AB 1883 and AB 1331 (default effective date January 1, 2027, derived from the California Constitution; neither bill states a date). Not a legal determination or privacy impact assessment.">
+<meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/workplace-surveillance-privacy-boundary-checklist.html">
+<meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/workplace-surveillance-privacy-boundary-checklist.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/review-status.js" defer></script>
+<script src="assets/proof-record.js" defer></script>
+</head>
+<body>
+  <div class="top-banner">
+    ILLUSTRATIVE PROTOTYPE — FICTIONAL / REDACTED DATA ONLY.
+    <span>Demonstrates operational workflow design, documentation, action tracking, human-review checkpoints, and management-ready implementation support.</span>
+  </div>
+  <div class="sub-banner">
+    Prototype uses in-browser demonstration data; changes reset on refresh unless exported. Version 2026-12-10 | Fictional Employer: "Valley Logistics &amp; Cold Storage (Fictional)"
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <div class="eyebrow">California Employer Readiness · Workplace Privacy &amp; Monitoring Controls</div>
+      <h1>Workplace Surveillance &amp; Privacy Boundary Checklist</h1>
+      <p class="subtitle">Organizes a fictional California employer's workplace cameras, fleet telematics, badge-access readers, and time-tracking applications into a structured operational inventory and human-review checklist ahead of the workplace surveillance laws AB 1883 and AB 1331 (default effective date January 1, 2027, derived from the California Constitution; neither bill states a date). Not a legal determination or privacy impact assessment.</p>
+      <div class="purpose-box" style="margin-top:12px;padding:10px 14px;border-left:4px solid #0ea5e9;background:rgba(14,165,233,0.08);border-radius:6px;font-size:14px;line-height:1.5;"><div><strong>Who it is for:</strong> California employers taking stock of cameras, telematics, badge readers and time-tracking apps before the AB 1331 and AB 1883 rules apply.</div><div><strong>What it shows:</strong> An operational inventory and human-review checklist that flags privacy questions for counsel, drawing on Gary's security operations record and his SHRM California Law HR Specialty Credential.</div><div><strong>Status:</strong> Prototype on 100% fictional data. Not a live system. Release-reviewed December 10, 2026; every output needs human review.</div></div>
+      <div class="meta-row">
+        <div><strong>Scope:</strong> Operational Inventory &amp; Counsel Handoff | <strong>Data:</strong> 100% Fictional</div>
+        <div class="btn-group">
+          <button type="button" onclick="openModal('howModal')">How to Use This Prototype</button>
+          <button type="button" onclick="openModal('boundModal')">Claim Boundaries</button>
+          <button type="button" onclick="exportCSV()">Export Filtered CSV</button>
+          <button type="button" onclick="resetDemo()">Demo Data Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="walkthrough-bar">
+      <div>
+        <strong>Guided walkthrough:</strong> 6 short steps, about 8 minutes. Points to each control panel, includes 2 human review gates, and hides 1 planted AI error for you to catch before release.
+      </div>
+      <button type="button" class="primary" onclick="startWalkthrough()">Start guided walkthrough</button>
+    </div>
+
+    <div class="kpi-grid" id="sec-kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">Monitoring Tools Inventoried</div>
+        <div class="kpi-value" id="kpiTotal">6</div>
+        <div class="kpi-note">Fictional cameras, GPS, badge &amp; time apps</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Specialist Review Flags</div>
+        <div class="kpi-value" id="kpiFlags">2</div>
+        <div class="kpi-note">Routed to employment &amp; privacy counsel</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Boundary Checks Complete</div>
+        <div class="kpi-value" id="kpiChecks">3 / 6</div>
+        <div class="kpi-note">Operational workflow readiness items</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Target Milestone Window</div>
+        <div class="kpi-value">Jan 1, 2027</div>
+        <div class="kpi-note">Default effective date (Cal. Const. art. IV, §8(c)): neither AB 1883 (Stats. 2026, Ch. 853) nor AB 1331 (Ch. 851) states its own date. Each allows penalties of up to $500 per violation.</div>
+      </div>
+    </div>
+
+    <div class="section-card" id="sec-inventory">
+      <h2>1 · Workplace Monitoring &amp; Tool Inventory Register (Fictional)</h2>
+      <p style="font-size:14px;color:var(--muted);">Filter active workplace tools by category or review status. Status labels flag items for human operations and counsel review without making legal determinations.</p>
+      <div class="controls-row">
+        <label for="searchBox" class="sr-only" style="position:absolute;left:-9999px;">Search tools</label>
+        <input type="text" id="searchBox" placeholder="Search tool, location, or vendor..." oninput="renderTable()">
+        <select id="statusFilter" aria-label="Filter by status" onchange="renderTable()">
+          <option value="ALL">All Statuses</option>
+          <option value="Specialist Review Flag">Specialist Review Flag</option>
+          <option value="Needs Review">Needs Review</option>
+          <option value="Ready for Management Review">Ready for Management Review</option>
+          <option value="Evidence Complete">Evidence Complete</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool ID &amp; System</th>
+              <th>Operational Zone</th>
+              <th>Data / Feature Notes</th>
+              <th>Bathroom &amp; Private-Area Boundary</th>
+              <th>Named Reviewer</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="toolTableBody">
+        <tr>
+          <td><strong>MON-01</strong><br>Dock &amp; Perimeter Fixed CCTV (14 units)</td>
+          <td>Loading Docks &amp; Exterior Yards</td>
+          <td>Video-only; no facial or emotion analytics enabled</td>
+          <td>Verified: no view into bathrooms (AB 1331)</td>
+          <td>Facilities Lead</td>
+          <td><span class="pill pill-ready">Evidence Complete</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>MON-02</strong><br>Fleet Telematics &amp; Dual-Facing Dashcam</td>
+          <td>Delivery &amp; Patrol Vehicles</td>
+          <td>Includes optional driver-fatigue/emotion-inference module</td>
+          <td>Counsel &amp; vendor review on emotion-inference toggle</td>
+          <td>Fleet Safety Manager</td>
+          <td><span class="pill pill-flag">Specialist Review Flag</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>MON-03</strong><br>Mobile GPS Timeclock &amp; Geofence App</td>
+          <td>Field &amp; Off-Site Crews</td>
+          <td>Installed on company-issued handhelds</td>
+          <td>Bathroom leave-behind protocol (AB 1331); meal/rest-period device questions to counsel</td>
+          <td>Payroll &amp; Ops Lead</td>
+          <td><span class="pill pill-review">Needs Review</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>MON-04</strong><br>Main Lobby &amp; Cold-Storage Badge Readers</td>
+          <td>Interior Access Doors</td>
+          <td>Logs entry timestamp and door ID only</td>
+          <td>No reader inside restroom corridors</td>
+          <td>Security Operations</td>
+          <td><span class="pill pill-open">Ready for Management Review</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>MON-05</strong><br>Warehouse Productivity Scanner Telemetry</td>
+          <td>Order-Picking Aisles</td>
+          <td>Tracks scan timestamps per shift</td>
+          <td>Human supervisor review required before any coaching</td>
+          <td>Warehouse Ops Mgr</td>
+          <td><span class="pill pill-review">Needs Review</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>MON-06</strong><br>Breakroom Hallway Exterior Camera</td>
+          <td>Main Corridor B</td>
+          <td>Wide-angle lens angled near breakroom doorway</td>
+          <td>Field-of-view mask check scheduled</td>
+          <td>Facilities Lead</td>
+          <td><span class="pill pill-flag">Specialist Review Flag</span></td>
+        </tr>
+      </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card" id="sec-checklist">
+      <h2>2 · Zone &amp; Bathroom Boundary Checklist</h2>
+      <p style="font-size:14px;color:var(--muted);">Check each operational control verified by facility leadership and routed to counsel.</p>
+      <div id="checklistContainer">
+        <label class="checklist-item">
+          <input type="checkbox" checked="" onchange="toggleCheck(0)">
+          <span>Physical sightline check completed confirming no camera or sensor monitors employees in a workplace bathroom (AB 1331); locker and changing areas reviewed with counsel under existing law.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" onchange="toggleCheck(1)">
+          <span>Written protocol tells employees they may leave tracking tools behind when entering a bathroom (AB 1331), with any meal- or rest-period availability requirement confirmed by counsel.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" onchange="toggleCheck(2)">
+          <span>Vendor feature review completed to identify any AI emotion-recognition, mood-inference, or neural-data analytics modules for legal review.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" checked="" onchange="toggleCheck(3)">
+          <span>Written employee notice drafted in plain language explaining active monitoring tools and business purpose.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" checked="" onchange="toggleCheck(4)">
+          <span>Supervisor SOP updated confirming telemetry logs are factual inputs only and never trigger automated discipline.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" onchange="toggleCheck(5)">
+          <span>Annual review owner and calendar reminder assigned for ongoing vendor software updates.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section-card" id="sec-handoff">
+      <h2>3 · AI Policy Draft Review &amp; Specialist Escalation Queue</h2>
+      <p style="font-size:14px;color:var(--muted);">Every AI-assisted policy summary or vendor questionnaire requires named human review before distribution to supervisors or staff.</p>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr>
+            <th>Queue Item</th>
+            <th>Draft Source</th>
+            <th>Escalation Trigger</th>
+            <th>Assigned Human Owner</th>
+            <th>Target Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Employee Handbook Surveillance Addendum</td>
+            <td>AI Draft v0.2 (De-identified)</td>
+            <td>Bathroom leave-behind &amp; GPS tracking wording</td>
+            <td>HR Manager + Outside Employment Counsel</td>
+            <td>2026-12-18</td>
+            <td><span class="pill pill-review">Needs Review</span></td>
+          </tr>
+          <tr>
+            <td>Fleet Dashcam Audio &amp; Driver Analytics Settings</td>
+            <td>Vendor Feature Sheet</td>
+            <td>Driver-attention / emotion-inference toggle check (AB 1883)</td>
+            <td>Fleet Safety Lead + IT Admin</td>
+            <td>2026-12-20</td>
+            <td><span class="pill pill-flag">Specialist Review Flag</span></td>
+          </tr>
+          <tr>
+            <td>Bathroom Corridor Camera Sightline Check</td>
+            <td>Facility Floor Walk Log</td>
+            <td>Confirm no coverage of bathrooms (AB 1331)</td>
+            <td>Facilities Supervisor</td>
+            <td>2026-12-15</td>
+            <td><span class="pill pill-ready">Ready for Management Review</span></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+  <footer>
+    <div class="footer-cred">Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Founder, Gannon Compliance Group (launching)</div>
+    <p>Gannon Compliance Group provides non-legal operational-readiness, documentation, workflow-design, training-support, implementation-support, evidence-management, accountability, human-review, and specialist-referral services. This prototype is not legal advice, a legal opinion, a legal-compliance certification, a Cal/OSHA audit, a psychometric assessment, an employment-decision tool, an incident-investigation tool, behavioral threat assessment, emergency-response system, safety-engineering opinion, technical security assessment, privacy impact assessment, technical AI audit, cybersecurity assessment, or guarantee of outcomes. Users and employers remain responsible for their decisions and should obtain qualified attorney, HR, privacy, technical, or other specialist review when appropriate.</p>
+    <p class="footer-strat">Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126) | Contact: gary.m.gannon@gmail.com | Availability: scheduled calls and project work by appointment. Remote nationwide; in person across California; open to travel assignments.</p>
+  </footer>
+
+  </div>
+
+  <!-- Guided Walkthrough Drawer -->
+  <div class="wt-drawer" id="wtDrawer" role="region" aria-label="Guided Walkthrough">
+    <div class="wt-header">
+      <span id="wtStepLabel">Step 1 of 6</span>
+      <button type="button" onclick="stopWalkthrough()" style="padding:4px 10px;font-size:12px;">Stop</button>
+    </div>
+    <div class="wt-body" id="wtBody"></div>
+    <div class="wt-footer">
+      <button type="button" id="wtBackBtn" onclick="prevStep()">Back</button>
+      <span id="wtHint" style="font-size:12px;color:var(--muted);">Complete step to continue</span>
+      <button type="button" class="primary" id="wtNextBtn" onclick="nextStep()">Next</button>
+    </div>
+  </div>
+
+  <!-- How to Use Modal -->
+  <div class="modal-backdrop" id="howModal" onclick="if(event.target===this)closeModal('howModal')">
+    <div class="modal-box">
+      <h2>How to Use This Prototype</h2>
+      <p>This interactive demonstration shows how an operations or HR leader can inventory workplace cameras, GPS fleet units, badge systems, and mobile time-tracking apps before AB 1331 and AB 1883 take effect (default date January 1, 2027).</p>
+      <ul>
+        <li><strong>Filter &amp; Export:</strong> Search the monitoring register and export filtered rows to CSV for meetings with employment counsel or IT.</li>
+        <li><strong>Boundary Checklist:</strong> Toggle operational checks in-browser to see how open items route to named owners.</li>
+        <li><strong>Guided Walkthrough:</strong> Click <em>Start guided walkthrough</em> (or append <code>?walkthrough=1</code>) to step through 6 stages, approve 2 human gates, and catch 1 planted AI policy error.</li>
+      </ul>
+      <button type="button" class="primary" onclick="closeModal('howModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Claim Boundaries Modal -->
+  <div class="modal-backdrop" id="boundModal" onclick="if(event.target===this)closeModal('boundModal')">
+    <div class="modal-box">
+      <h2>Claim Boundaries &amp; Scope Limits</h2>
+      <p>All employer names, tools, and records on this page are 100% fictional. Nothing is saved to a server or database.</p>
+      <ul>
+        <li>Not legal advice, a privacy impact assessment, or a cybersecurity audit.</li>
+        <li>Does not determine whether any specific camera, telematics unit, or software feature satisfies AB 1883, AB 1331, or CCPA rules—those determinations belong to qualified legal counsel.</li>
+        <li>Does not monitor workers, score employees, or ingest personal data.</li>
+      </ul>
+      <button type="button" class="primary" onclick="closeModal('boundModal')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_TOOLS = [
+      { id: "MON-01", name: "Dock & Perimeter Fixed CCTV (14 units)", zone: "Loading Docks & Exterior Yards", notes: "Video-only; no facial or emotion analytics enabled", boundary: "Verified: no view into bathrooms (AB 1331)", owner: "Facilities Lead", status: "Evidence Complete" },
+      { id: "MON-02", name: "Fleet Telematics & Dual-Facing Dashcam", zone: "Delivery & Patrol Vehicles", notes: "Includes optional driver-fatigue/emotion-inference module", boundary: "Counsel & vendor review on emotion-inference toggle", owner: "Fleet Safety Manager", status: "Specialist Review Flag" },
+      { id: "MON-03", name: "Mobile GPS Timeclock & Geofence App", zone: "Field & Off-Site Crews", notes: "Installed on company-issued handhelds", boundary: "Bathroom leave-behind protocol (AB 1331); meal/rest-period device questions to counsel", owner: "Payroll & Ops Lead", status: "Needs Review" },
+      { id: "MON-04", name: "Main Lobby & Cold-Storage Badge Readers", zone: "Interior Access Doors", notes: "Logs entry timestamp and door ID only", boundary: "No reader inside restroom corridors", owner: "Security Operations", status: "Ready for Management Review" },
+      { id: "MON-05", name: "Warehouse Productivity Scanner Telemetry", zone: "Order-Picking Aisles", notes: "Tracks scan timestamps per shift", boundary: "Human supervisor review required before any coaching", owner: "Warehouse Ops Mgr", status: "Needs Review" },
+      { id: "MON-06", name: "Breakroom Hallway Exterior Camera", zone: "Main Corridor B", notes: "Wide-angle lens angled near breakroom doorway", boundary: "Field-of-view mask check scheduled", owner: "Facilities Lead", status: "Specialist Review Flag" }
+    ];
+
+    const INITIAL_CHECKS = [
+      { id: "c1", text: "Physical sightline check completed confirming no camera or sensor monitors employees in a workplace bathroom (AB 1331); locker and changing areas reviewed with counsel under existing law.", done: true },
+      { id: "c2", text: "Written protocol tells employees they may leave tracking tools behind when entering a bathroom (AB 1331), with any meal- or rest-period availability requirement confirmed by counsel.", done: false },
+      { id: "c3", text: "Vendor feature review completed to identify any AI emotion-recognition, mood-inference, or neural-data analytics modules for legal review.", done: false },
+      { id: "c4", text: "Written employee notice drafted in plain language explaining active monitoring tools and business purpose.", done: true },
+      { id: "c5", text: "Supervisor SOP updated confirming telemetry logs are factual inputs only and never trigger automated discipline.", done: true },
+      { id: "c6", text: "Annual review owner and calendar reminder assigned for ongoing vendor software updates.", done: false }
+    ];
+
+    let tools = JSON.parse(JSON.stringify(INITIAL_TOOLS));
+    let checks = JSON.parse(JSON.stringify(INITIAL_CHECKS));
+    let wtIndex = 0;
+    let errorCaught = false;
+    let gate1Done = false;
+    let gate2Done = false;
+
+    function pillClass(status) {
+      if (status === "Specialist Review Flag") return "pill pill-flag";
+      if (status === "Needs Review") return "pill pill-review";
+      if (status === "Ready for Management Review") return "pill pill-open";
+      return "pill pill-ready";
+    }
+
+    function renderTable() {
+      const q = document.getElementById("searchBox").value.toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+      const tbody = document.getElementById("toolTableBody");
+      const filtered = tools.filter(t => {
+        const matchText = (t.id + " " + t.name + " " + t.zone + " " + t.notes).toLowerCase().includes(q);
+        const matchStatus = (st === "ALL" || t.status === st);
+        return matchText && matchStatus;
+      });
+      tbody.innerHTML = filtered.map(t => `
+        <tr>
+          <td><strong>${t.id}</strong><br>${t.name}</td>
+          <td>${t.zone}</td>
+          <td>${t.notes}</td>
+          <td>${t.boundary}</td>
+          <td>${t.owner}</td>
+          <td><span class="${pillClass(t.status)}">${t.status}</span></td>
+        </tr>
+      `).join("");
+      updateKPIs();
+    }
+
+    function renderChecks() {
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = checks.map((c, idx) => `
+        <label class="checklist-item">
+          <input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleCheck(${idx})">
+          <span>${c.text}</span>
+        </label>
+      `).join("");
+      updateKPIs();
+    }
+
+    function toggleCheck(idx) {
+      checks[idx].done = !checks[idx].done;
+      updateKPIs();
+    }
+
+    function updateKPIs() {
+      document.getElementById("kpiTotal").textContent = tools.length;
+      document.getElementById("kpiFlags").textContent = tools.filter(t => t.status === "Specialist Review Flag").length;
+      const doneCount = checks.filter(c => c.done).length;
+      document.getElementById("kpiChecks").textContent = doneCount + " / " + checks.length;
+    }
+
+    function exportCSV() {
+      const q = document.getElementById("searchBox").value.toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+      const filtered = tools.filter(t => (t.id + " " + t.name + " " + t.zone + " " + t.notes).toLowerCase().includes(q) && (st === "ALL" || t.status === st));
+      const rows = [["Tool ID", "System", "Zone", "Notes", "Boundary", "Owner", "Status"]].concat(
+        filtered.map(t => [t.id, t.name, t.zone, t.notes, t.boundary, t.owner, t.status])
+      );
+      const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "fictional-workplace-surveillance-inventory.csv";
+      a.click();
+    }
+
+    function setReminder() {
+      alert("Reminder note: Schedule a 2027 workplace monitoring & privacy boundary review with your HR lead and employment counsel before January 1, 2027. (In-browser demo; no external calendar modified.)");
+    }
+
+    function resetDemo() {
+      tools = JSON.parse(JSON.stringify(INITIAL_TOOLS));
+      checks = JSON.parse(JSON.stringify(INITIAL_CHECKS));
+      document.getElementById("searchBox").value = "";
+      document.getElementById("statusFilter").value = "ALL";
+      renderTable();
+      renderChecks();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("active"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+
+    const WT_STEPS = [
+      {
+        title: "1. Baseline & Scope Check",
+        target: "sec-kpis",
+        body: "<p>Start with the executive overview. Before AB 1331 and AB 1883 take effect (default date January 1, 2027), California employers need an accurate inventory of cameras, GPS telematics, badge readers, and time-tracking apps—without guessing what software features are turned on.</p>"
+      },
+      {
+        title: "2. Inventory Workplace Tools",
+        target: "sec-inventory",
+        body: "<p>Review <strong>MON-02 (Fleet Telematics)</strong> and <strong>MON-03 (Mobile GPS Timeclock)</strong>. Notice that vendor-supplied analytics modules (such as driver emotion or attention inference) are flagged for counsel and IT review rather than left unexamined.</p>"
+      },
+      {
+        title: "3. Human Gate 1 — Verify Private-Area Boundaries",
+        target: "sec-checklist",
+        gate: 1,
+        body: "<p>Check the boundary checklist. AB 1331 bars using a surveillance tool to monitor employees in a workplace bathroom; camera sightlines near bathroom and breakroom doorways get a physical check.</p>"
+      },
+      {
+        title: "4. Catch the Planted AI Error",
+        target: "sec-handoff",
+        isErrorStep: true,
+        body: "<p>An assistant used AI to draft a bathroom and tracking policy note for supervisors. <strong>Which line in the AI draft is wrong?</strong></p>"
+      },
+      {
+        title: "5. Human Gate 2 — Approve Escalation Queue",
+        target: "sec-handoff",
+        gate: 2,
+        body: "<p>Every flagged item has a named owner, a target due date, and a clean handoff to employment counsel or IT. Approve this gate to confirm no policy goes out without human sign-off.</p>"
+      },
+      {
+        title: "6. Proof Record Summary",
+        target: "sec-kpis",
+        body: "<p><strong>Walkthrough Complete:</strong> 6 steps reviewed, 2 human gates approved, and 1 planted AI error caught before reaching supervisors. Use <em>Print proof record</em> to save a dated review copy.</p>"
+      }
+    ];
+
+    function clearHighlights() {
+      document.querySelectorAll(".highlight-target").forEach(el => el.classList.remove("highlight-target"));
+    }
+
+    function startWalkthrough() {
+      wtIndex = 0;
+      document.getElementById("wtDrawer").classList.add("active");
+      renderWalkthrough();
+    }
+
+    function stopWalkthrough() {
+      clearHighlights();
+      document.getElementById("wtDrawer").classList.remove("active");
+    }
+
+    function renderWalkthrough() {
+      clearHighlights();
+      const s = WT_STEPS[wtIndex];
+      const targetEl = document.getElementById(s.target);
+      if (targetEl) {
+        targetEl.classList.add("highlight-target");
+        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      document.getElementById("wtStepLabel").textContent = "Step " + (wtIndex + 1) + " of " + WT_STEPS.length;
+      let html = "<h3>" + s.title + "</h3>" + s.body;
+
+      if (s.isErrorStep) {
+        html += `
+          <div class="wt-error-box">
+            <div style="font-size:13px;margin-bottom:8px;"><strong>AI Draft Note:</strong> (1) No surveillance tool may monitor employees in a workplace bathroom. (2) Employees must keep GPS time-tracking apps active and on their person inside bathrooms to verify site presence. (3) Fleet managers review dashcam flags manually.</div>
+            <button type="button" class="wt-choice ${errorCaught ? '' : ''}" onclick="pickChoice(this, false)">Line 1: No monitoring in bathrooms</button>
+            <button type="button" class="wt-choice ${errorCaught ? 'correct' : ''}" onclick="pickChoice(this, true)">Line 2: Mandatory tracking inside bathrooms</button>
+            <button type="button" class="wt-choice" onclick="pickChoice(this, false)">Line 3: Manual manager review of dashcam flags</button>
+            <div id="errFeedback" style="margin-top:8px;font-size:13px;color:#065f46;font-weight:600;">
+              ${errorCaught ? "Good catch. AB 1331 (Labor Code 1561) bars using a surveillance tool to monitor employees in a workplace bathroom and lets employees leave tools behind when they enter one, with narrow exceptions counsel confirms. Requiring tracking inside bathrooms is the error. Fixed before release." : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      if (s.gate === 1) {
+        html += `<div class="wt-gate"><label><input type="checkbox" ${gate1Done ? "checked" : ""} onchange="gate1Done=this.checked;updateWtButtons()"> <strong>Human Review Gate 1:</strong> I verified physical private-area boundaries and routed open items to named owners.</label></div>`;
+      }
+      if (s.gate === 2) {
+        html += `<div class="wt-gate"><label><input type="checkbox" ${gate2Done ? "checked" : ""} onchange="gate2Done=this.checked;updateWtButtons()"> <strong>Human Review Gate 2:</strong> I confirm legal and technical feature questions are routed to counsel and IT.</label></div>`;
+      }
+
+      document.getElementById("wtBody").innerHTML = html;
+      updateWtButtons();
+    }
+
+    function pickChoice(btn, isRight) {
+      if (isRight) {
+        btn.classList.add("correct");
+        errorCaught = true;
+        document.getElementById("errFeedback").textContent = "Good catch. AB 1331 (Labor Code 1561) bars using a surveillance tool to monitor employees in a workplace bathroom and lets employees leave tools behind when they enter one, with narrow exceptions counsel confirms. Requiring tracking inside bathrooms is the error. Fixed before release.";
+      } else {
+        btn.classList.add("wrong");
+      }
+      updateWtButtons();
+    }
+
+    function updateWtButtons() {
+      const s = WT_STEPS[wtIndex];
+      document.getElementById("wtBackBtn").disabled = (wtIndex === 0);
+      const nextBtn = document.getElementById("wtNextBtn");
+      let blocked = false;
+      if (s.isErrorStep && !errorCaught) blocked = true;
+      if (s.gate === 1 && !gate1Done) blocked = true;
+      if (s.gate === 2 && !gate2Done) blocked = true;
+      nextBtn.disabled = blocked;
+      nextBtn.textContent = (wtIndex === WT_STEPS.length - 1) ? "Finish" : "Next";
+      document.getElementById("wtHint").textContent = blocked ? "Complete this step to continue" : "Ready";
+    }
+
+    function prevStep() {
+      if (wtIndex > 0) { wtIndex--; renderWalkthrough(); }
+    }
+
+    function nextStep() {
+      if (wtIndex < WT_STEPS.length - 1) {
+        wtIndex++;
+        renderWalkthrough();
+      } else {
+        stopWalkthrough();
+      }
+    }
+
+    renderTable();
+    renderChecks();
+    if (new URLSearchParams(window.location.search).get("walkthrough") === "1") {
+      startWalkthrough();
+    }
+  </script>
+
+
+</body></html>

@@ -4,7 +4,7 @@
 window.PORTFOLIO_REVIEW = {
   lastReviewed: '2026-12-04',
   cadence: '',
-  pages: { 'ppo-compliance-readiness-calendar.html': '2026-12-05', 'ppo-three-lane-task-map.html': '2026-12-06', 'ppo-sb553-guard-at-client-site.html': '2026-12-06', 'pay-data-report-readiness-checker.html': '2026-12-06', 'ai-employment-decision-readiness.html': '2026-12-06' }
+  pages: { 'ppo-compliance-readiness-calendar.html': '2026-12-05', 'ppo-three-lane-task-map.html': '2026-12-06', 'ppo-sb553-guard-at-client-site.html': '2026-12-06', 'pay-data-report-readiness-checker.html': '2026-12-06', 'ai-employment-decision-readiness.html': '2026-12-06', '2027-annual-payroll-notice-reset-tracker.html': '2026-12-10', 'ai-rework-tax-cost-recovery-calculator.html': '2026-12-10', 'ai-task-mapping-desire-capability-matrix.html': '2026-12-10', 'cpted-commercial-property-fleet-safety-walk.html': '2026-12-10', 'human-in-command-month-end-close-workbench.html': '2026-12-10', 'ppo-insurance-underwriting-contract-risk-record.html': '2026-12-10', 'sb1203-guard-training-overtime-cost-modeler.html': '2026-12-10', 'seven-step-post-incident-response-tracker.html': '2026-12-10', 'workplace-surveillance-privacy-boundary-checklist.html': '2026-12-10' }
 };
 (function () {
   'use strict';

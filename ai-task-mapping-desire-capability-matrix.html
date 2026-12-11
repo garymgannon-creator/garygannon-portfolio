@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<!-- saved from url=(0078)file:///C:/Users/garyg/Downloads/ai-task-mapping-desire-capability-matrix.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>AI Task-Mapping &amp; Worker Desire–Capability Matrix — Gary M. Gannon</title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --navy: #0f2537;
+      --navy-light: #1a3a54;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --focus: #2563eb;
+      --pill-review-bg: #fef3c7;
+      --pill-review-text: #92400e;
+      --pill-open-bg: #e0f2fe;
+      --pill-open-text: #075985;
+      --pill-flag-bg: #fee2e2;
+      --pill-flag-text: #991b1b;
+      --pill-ready-bg: #f1f5f9;
+      --pill-ready-text: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--navy);
+      margin-top: 0;
+    }
+    *:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .top-banner {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 3px solid var(--amber-border);
+    }
+    .top-banner span {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+    .sub-banner {
+      background: var(--amber-bg);
+      color: #78350f;
+      border-bottom: 1px solid var(--amber-border);
+      padding: 8px 16px;
+      font-size: 13px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    .header-card h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button, .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      transition: background 0.15s;
+    }
+    button:hover, .btn:hover {
+      background: #e2e8f0;
+    }
+    button.primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    button.primary:hover {
+      background: var(--navy-light);
+    }
+    .walkthrough-bar {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+    .kpi-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .section-card h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0;
+      align-items: center;
+    }
+    input[type="text"], select, input[type="range"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+    }
+    .slider-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-review { background: var(--pill-review-bg); color: var(--pill-review-text); }
+    .pill-open { background: var(--pill-open-bg); color: var(--pill-open-text); }
+    .pill-flag { background: var(--pill-flag-bg); color: var(--pill-flag-text); }
+    .pill-ready { background: var(--pill-ready-bg); color: var(--pill-ready-text); border: 1px solid var(--border); }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+    }
+    .wt-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 390px;
+      max-width: calc(100vw - 36px);
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(15, 37, 55, 0.22);
+      z-index: 999;
+      display: none;
+      overflow: hidden;
+    }
+    .wt-drawer.active { display: block; }
+    .wt-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .wt-body {
+      padding: 16px;
+      font-size: 14px;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+    .wt-error-box {
+      background: #fffbeb;
+      border: 1px solid var(--amber-border);
+      border-radius: 6px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .wt-choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 6px 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-weight: 500;
+    }
+    .wt-choice.correct {
+      background: #ecfdf5;
+      border-color: #059669;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .wt-choice.wrong {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    .wt-gate {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .wt-footer {
+      padding: 10px 16px;
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .highlight-target {
+      outline: 3px solid var(--amber-border) !important;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      max-width: 640px;
+      width: 100%;
+      border-radius: 8px;
+      border-top: 5px solid var(--navy);
+      padding: 22px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 2px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-cred {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .footer-strat {
+      font-style: italic;
+      margin-top: 8px;
+      color: var(--navy);
+    }
+    @media print {
+      .walkthrough-bar, .btn-group, .controls-row, .wt-drawer, .modal-backdrop { display: none !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+
+<meta name="description" content="Organizes fictional role-level tasks into structured AI-Supported, AI + Human Collaboration, and Human-Owned lanes with explicit human sign-off boundaries and workflow notes. Organizes role-level workflow structure for human review; does not evaluate individuals or make employment decisions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Task-Mapping &amp; Worker Desire–Capability Matrix — Gary M. Gannon">
+<meta property="og:description" content="Organizes fictional role-level tasks into structured AI-Supported, AI + Human Collaboration, and Human-Owned lanes with explicit human sign-off boundaries and workflow notes. Organizes role-level workflow structure for human review; does not evaluate individuals or make employment decisions.">
+<meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/ai-task-mapping-desire-capability-matrix.html">
+<meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/ai-task-mapping-desire-capability-matrix.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/review-status.js" defer></script>
+<script src="assets/proof-record.js" defer></script>
+</head>
+<body>
+  <div class="top-banner">
+    ILLUSTRATIVE PROTOTYPE — FICTIONAL / REDACTED DATA ONLY.
+    <span>Demonstrates operational workflow design, documentation, action tracking, human-review checkpoints, and management-ready implementation support.</span>
+  </div>
+  <div class="sub-banner">
+    Prototype uses in-browser demonstration data; changes reset on refresh unless exported. Version 2026-12-10 | Role-Level Workflow Demonstration Only
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <div class="eyebrow">Human-in-Command AI Governance · Role Task &amp; Boundary Mapping</div>
+      <h1>AI Task-Mapping &amp; Worker Desire–Capability Matrix</h1>
+      <p class="subtitle">Organizes fictional role-level tasks into structured AI-Supported, AI + Human Collaboration, and Human-Owned lanes with explicit human sign-off boundaries and workflow notes. Organizes role-level workflow structure for human review; does not evaluate individuals or make employment decisions.</p>
+      <div class="purpose-box" style="margin-top:12px;padding:10px 14px;border-left:4px solid #0ea5e9;background:rgba(14,165,233,0.08);border-radius:6px;font-size:14px;line-height:1.5;"><div><strong>Who it is for:</strong> HR and operations leads deciding which tasks AI may support and which stay human-owned.</div><div><strong>What it shows:</strong> Role-level workflow design with clear human sign-off boundaries that never scores individual workers, drawing on Gary's SHRM People Analytics Specialty Credential.</div><div><strong>Status:</strong> Prototype on 100% fictional data. Not a live system. Release-reviewed December 10, 2026; every output needs human review.</div></div>
+      <div class="meta-row">
+        <div><strong>Scope:</strong> Role-Level Task &amp; Gate Mapping | <strong>Data:</strong> 100% Fictional</div>
+        <div class="btn-group">
+          <button type="button" onclick="openModal('howModal')">How to Use This Prototype</button>
+          <button type="button" onclick="openModal('boundModal')">Claim Boundaries</button>
+          <button type="button" onclick="exportCSV()">Export Filtered CSV</button>
+          <button type="button" onclick="resetDemo()">Demo Data Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="walkthrough-bar">
+      <div>
+        <strong>Guided walkthrough:</strong> 6 short steps, about 8 minutes. Maps fictional tasks across lanes, checks 2 human review gates, and catches 1 planted AI lane-assignment error.
+      </div>
+      <button type="button" class="primary" onclick="startWalkthrough()">Start guided walkthrough</button>
+    </div>
+
+    <div class="kpi-grid" id="sec-kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">Fictional Tasks Mapped</div>
+        <div class="kpi-value">6</div>
+        <div class="kpi-note">Across sample coordinator &amp; ops tasks</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Human-Owned Tasks</div>
+        <div class="kpi-value" id="kpiHuman">2</div>
+        <div class="kpi-note">Judgment, discipline &amp; safety escalations</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">AI + Human Collaboration</div>
+        <div class="kpi-value">2</div>
+        <div class="kpi-note">Drafting &amp; prep with human verification</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">AI-Supported Formatting</div>
+        <div class="kpi-value">2</div>
+        <div class="kpi-note">Structured formatting with human check</div>
+      </div>
+    </div>
+
+    <div class="section-card" id="sec-tasks">
+      <h2>1 · Fictional Role Task-Lane Register</h2>
+      <div class="controls-row">
+        <input type="text" id="taskSearch" placeholder="Search task or lane..." aria-label="Search tasks" oninput="renderTasks()">
+        <select id="laneFilter" aria-label="Filter by lane" onchange="renderTasks()">
+          <option value="ALL">All Lanes</option>
+          <option value="Human-Owned">Human-Owned</option>
+          <option value="AI + Human Collaboration">AI + Human Collaboration</option>
+          <option value="AI-Supported">AI-Supported</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Task ID &amp; Description (Fictional)</th>
+              <th>Assigned Lane</th>
+              <th>Human Verification &amp; Boundary</th>
+              <th>Named Reviewer</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="taskBody">
+        <tr>
+          <td><strong>TSK-01</strong> · Format weekly schedule summary template from approved shift roster</td>
+          <td><strong>AI-Supported</strong></td>
+          <td>Supervisor checks roster accuracy before posting</td>
+          <td>Shift Supervisor</td>
+          <td><span class="pill pill-open">Ready for Management Review</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>TSK-02</strong> · Draft initial checklist outline for recurring safety walkthrough</td>
+          <td><strong>AI + Human Collaboration</strong></td>
+          <td>Safety lead verifies site-specific items and facts</td>
+          <td>Safety Lead</td>
+          <td><span class="pill pill-review">Needs Review</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>TSK-03</strong> · Decide employee disciplinary action or termination</td>
+          <td><strong>Human-Owned</strong></td>
+          <td>Strictly human review of independent evidence; no automated decision</td>
+          <td>HR Lead &amp; Ops Manager</td>
+          <td><span class="pill pill-flag">Specialist Review Flag</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>TSK-04</strong> · Evaluate urgent on-site hazard or safety escalation</td>
+          <td><strong>Human-Owned</strong></td>
+          <td>Strictly human authority and specialist escalation</td>
+          <td>Designated Safety/Ops Lead</td>
+          <td><span class="pill pill-flag">Specialist Review Flag</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>TSK-05</strong> · Summarize meeting action items from de-identified notes</td>
+          <td><strong>AI + Human Collaboration</strong></td>
+          <td>Meeting owner verifies action owners and dates</td>
+          <td>Project Lead</td>
+          <td><span class="pill pill-review">Needs Review</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>TSK-06</strong> · Convert approved glossary terms into a two-column table</td>
+          <td><strong>AI-Supported</strong></td>
+          <td>Source author checks definitions against approved text</td>
+          <td>Document Owner</td>
+          <td><span class="pill pill-ready">Evidence Complete</span></td>
+        </tr>
+      </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card" id="sec-checklist">
+      <h2>2 · Task-Boundary &amp; Human-Command Checklist</h2>
+      <div id="taskChecklist">
+        <label class="checklist-item">
+          <input type="checkbox" checked="" onchange="tChecks[0].done=this.checked">
+          <span>Defined clear human-owned boundaries for high-stakes judgment, safety escalations, and personnel decisions.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" onchange="tChecks[1].done=this.checked">
+          <span>Engaged frontline staff on task friction and workflow clarity before changing standard procedures.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" checked="" onchange="tChecks[2].done=this.checked">
+          <span>Documented that fictional lane assignments are starting points for human review, not fixed rules.</span>
+        </label>
+      </div>
+    </div>
+
+  <footer>
+    <div class="footer-cred">Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Founder, Gannon Compliance Group (launching)</div>
+    <p>Gannon Compliance Group provides non-legal operational-readiness, documentation, workflow-design, training-support, implementation-support, evidence-management, accountability, human-review, and specialist-referral services. This prototype is not legal advice, a legal opinion, a legal-compliance certification, a Cal/OSHA audit, a psychometric assessment, an employment-decision tool, an incident-investigation tool, behavioral threat assessment, emergency-response system, safety-engineering opinion, technical security assessment, privacy impact assessment, technical AI audit, cybersecurity assessment, or guarantee of outcomes. Users and employers remain responsible for their decisions and should obtain qualified attorney, HR, privacy, technical, or other specialist review when appropriate.</p>
+    <p class="footer-strat">Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126) | Contact: gary.m.gannon@gmail.com | Availability: scheduled calls and project work by appointment. Remote nationwide; in person across California; open to travel assignments.</p>
+  </footer>
+
+  </div>
+
+  <div class="wt-drawer" id="wtDrawer" role="region" aria-label="Guided Walkthrough">
+    <div class="wt-header">
+      <span id="wtStepLabel">Step 1 of 6</span>
+      <button type="button" onclick="stopWalkthrough()" style="padding:4px 10px;font-size:12px;">Stop</button>
+    </div>
+    <div class="wt-body" id="wtBody"></div>
+    <div class="wt-footer">
+      <button type="button" id="wtBackBtn" onclick="prevStep()">Back</button>
+      <span id="wtHint" style="font-size:12px;color:var(--muted);">Complete step to continue</span>
+      <button type="button" class="primary" id="wtNextBtn" onclick="nextStep()">Next</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="howModal" onclick="if(event.target===this)closeModal('howModal')">
+    <div class="modal-box">
+      <h2>How to Use This Prototype</h2>
+      <p>Demonstrates how a team can separate routine formatting/drafting tasks from human-owned judgment and accountability tasks on fictional examples.</p>
+      <ul>
+        <li><strong>Filter Lanes:</strong> Filter fictional tasks by lane or search keyword and export filtered rows to CSV.</li>
+        <li><strong>Guided Walkthrough:</strong> Click <em>Start guided walkthrough</em> to test 6 steps, 2 human gates, and 1 planted AI error.</li>
+      </ul>
+      <button type="button" class="primary" onclick="closeModal('howModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="boundModal" onclick="if(event.target===this)closeModal('boundModal')">
+    <div class="modal-box">
+      <h2>Claim Boundaries &amp; Scope Limits</h2>
+      <ul>
+        <li>Fictional role tasks only; no employee data, performance scores, or automated employment decisions.</li>
+        <li>Not legal advice, HR compliance certification, or workforce-reduction planning.</li>
+      </ul>
+      <button type="button" class="primary" onclick="closeModal('boundModal')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_TASKS = [
+      { id: "TSK-01", desc: "Format weekly schedule summary template from approved shift roster", lane: "AI-Supported", boundary: "Supervisor checks roster accuracy before posting", reviewer: "Shift Supervisor", status: "Ready for Management Review" },
+      { id: "TSK-02", desc: "Draft initial checklist outline for recurring safety walkthrough", lane: "AI + Human Collaboration", boundary: "Safety lead verifies site-specific items and facts", reviewer: "Safety Lead", status: "Needs Review" },
+      { id: "TSK-03", desc: "Decide employee disciplinary action or termination", lane: "Human-Owned", boundary: "Strictly human review of independent evidence; no automated decision", reviewer: "HR Lead & Ops Manager", status: "Specialist Review Flag" },
+      { id: "TSK-04", desc: "Evaluate urgent on-site hazard or safety escalation", lane: "Human-Owned", boundary: "Strictly human authority and specialist escalation", reviewer: "Designated Safety/Ops Lead", status: "Specialist Review Flag" },
+      { id: "TSK-05", desc: "Summarize meeting action items from de-identified notes", lane: "AI + Human Collaboration", boundary: "Meeting owner verifies action owners and dates", reviewer: "Project Lead", status: "Needs Review" },
+      { id: "TSK-06", desc: "Convert approved glossary terms into a two-column table", lane: "AI-Supported", boundary: "Source author checks definitions against approved text", reviewer: "Document Owner", status: "Evidence Complete" }
+    ];
+
+    const INITIAL_TCHK = [
+      { text: "Defined clear human-owned boundaries for high-stakes judgment, safety escalations, and personnel decisions.", done: true },
+      { text: "Engaged frontline staff on task friction and workflow clarity before changing standard procedures.", done: false },
+      { text: "Documented that fictional lane assignments are starting points for human review, not fixed rules.", done: true }
+    ];
+
+    let tasks = JSON.parse(JSON.stringify(INITIAL_TASKS));
+    let tChecks = JSON.parse(JSON.stringify(INITIAL_TCHK));
+    let wtIndex = 0;
+    let errorCaught = false;
+    let gate1Done = false;
+    let gate2Done = false;
+
+    function pillClass(s) {
+      if (s === "Specialist Review Flag") return "pill pill-flag";
+      if (s === "Needs Review") return "pill pill-review";
+      if (s === "Ready for Management Review") return "pill pill-open";
+      return "pill pill-ready";
+    }
+
+    function renderTasks() {
+      const q = document.getElementById("taskSearch").value.toLowerCase();
+      const ln = document.getElementById("laneFilter").value;
+      const filtered = tasks.filter(t => (t.id + " " + t.desc + " " + t.lane + " " + t.boundary).toLowerCase().includes(q) && (ln === "ALL" || t.lane === ln));
+      document.getElementById("taskBody").innerHTML = filtered.map(t => `
+        <tr>
+          <td><strong>${t.id}</strong> · ${t.desc}</td>
+          <td><strong>${t.lane}</strong></td>
+          <td>${t.boundary}</td>
+          <td>${t.reviewer}</td>
+          <td><span class="${pillClass(t.status)}">${t.status}</span></td>
+        </tr>
+      `).join("");
+      document.getElementById("kpiHuman").textContent = tasks.filter(t => t.lane === "Human-Owned").length;
+    }
+
+    function renderTChecks() {
+      document.getElementById("taskChecklist").innerHTML = tChecks.map((c, i) => `
+        <label class="checklist-item">
+          <input type="checkbox" ${c.done ? "checked" : ""} onchange="tChecks[${i}].done=this.checked">
+          <span>${c.text}</span>
+        </label>
+      `).join("");
+    }
+
+    function exportCSV() {
+      const rows = [["Task ID", "Description", "Lane", "Boundary", "Reviewer", "Status"]].concat(
+        tasks.map(t => [t.id, t.desc, t.lane, t.boundary, t.reviewer, t.status])
+      );
+      const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "fictional-task-lane-matrix.csv";
+      a.click();
+    }
+
+    function setReminder() {
+      alert("Reminder note: Re-check task-lane boundaries whenever a new AI feature or workflow step is introduced. (In-browser demo.)");
+    }
+
+    function resetDemo() {
+      tasks = JSON.parse(JSON.stringify(INITIAL_TASKS));
+      tChecks = JSON.parse(JSON.stringify(INITIAL_TCHK));
+      document.getElementById("taskSearch").value = "";
+      document.getElementById("laneFilter").value = "ALL";
+      renderTasks();
+      renderTChecks();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("active"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+
+    const WT_STEPS = [
+      { title: "1. Role-Level Task Lanes", target: "sec-kpis", body: "<p>Mapping tasks by lane clarifies where AI can assist with formatting or drafting and where people must stay in command.</p>" },
+      { title: "2. Inspect Task Boundaries", target: "sec-tasks", body: "<p>Compare <strong>TSK-01</strong> (formatting) against <strong>TSK-03</strong> and <strong>TSK-04</strong> (human-owned decisions and escalations).</p>" },
+      { title: "3. Human Gate 1 — Protect Human-Owned Work", target: "sec-checklist", gate: 1, body: "<p>Confirm that human-owned tasks stay under named human authority with independent review.</p>" },
+      { title: "4. Catch the Planted AI Lane Error", target: "sec-tasks", isErrorStep: true, body: "<p>An AI assistant proposed a lane update for fictional tasks. <strong>Which line in the AI draft is wrong?</strong></p>" },
+      { title: "5. Human Gate 2 — Verify Frontline Review", target: "sec-checklist", gate: 2, body: "<p>Confirm that task owners and reviewers verify accuracy before operational adoption.</p>" },
+      { title: "6. Proof Record Complete", target: "sec-kpis", body: "<p><strong>Walkthrough Complete:</strong> 6 steps reviewed, 2 human gates approved, and 1 planted AI lane error caught. Click <em>Print proof record</em> to save a dated copy.</p>" }
+    ];
+
+    function clearHighlights() { document.querySelectorAll(".highlight-target").forEach(el => el.classList.remove("highlight-target")); }
+    function startWalkthrough() { wtIndex = 0; document.getElementById("wtDrawer").classList.add("active"); renderWalkthrough(); }
+    function stopWalkthrough() { clearHighlights(); document.getElementById("wtDrawer").classList.remove("active"); }
+
+    function renderWalkthrough() {
+      clearHighlights();
+      const s = WT_STEPS[wtIndex];
+      const el = document.getElementById(s.target);
+      if (el) { el.classList.add("highlight-target"); el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      document.getElementById("wtStepLabel").textContent = "Step " + (wtIndex + 1) + " of " + WT_STEPS.length;
+      let html = "<h3>" + s.title + "</h3>" + s.body;
+      if (s.isErrorStep) {
+        html += `
+          <div class="wt-error-box">
+            <div style="font-size:13px;margin-bottom:8px;"><strong>AI Lane Proposal:</strong> (1) Keep TSK-01 in AI-Supported formatting. (2) Move TSK-03 (employee disciplinary/termination decisions) to autonomous AI execution with no human review required. (3) Keep TSK-05 as AI + Human Collaboration.</div>
+            <button type="button" class="wt-choice" onclick="pickChoice(this, false)">Line 1: TSK-01 in AI-Supported formatting</button>
+            <button type="button" class="wt-choice ${errorCaught ? 'correct' : ''}" onclick="pickChoice(this, true)">Line 2: Moves discipline/termination decisions to autonomous AI</button>
+            <button type="button" class="wt-choice" onclick="pickChoice(this, false)">Line 3: TSK-05 as AI + Human Collaboration</button>
+            <div id="errFeedback" style="margin-top:8px;font-size:13px;color:#065f46;font-weight:600;">
+              ${errorCaught ? "Good catch. Disciplinary and termination decisions must remain human-owned with independent review—never handed over to autonomous AI." : ""}
+            </div>
+          </div>
+        `;
+      }
+      if (s.gate === 1) html += `<div class="wt-gate"><label><input type="checkbox" ${gate1Done ? "checked" : ""} onchange="gate1Done=this.checked;updateWtButtons()"> <strong>Human Review Gate 1:</strong> I verified human-owned tasks remain under named human authority.</label></div>`;
+      if (s.gate === 2) html += `<div class="wt-gate"><label><input type="checkbox" ${gate2Done ? "checked" : ""} onchange="gate2Done=this.checked;updateWtButtons()"> <strong>Human Review Gate 2:</strong> I verified task owners and reviewers are assigned before adoption.</label></div>`;
+      document.getElementById("wtBody").innerHTML = html;
+      updateWtButtons();
+    }
+
+    function pickChoice(btn, ok) {
+      if (ok) {
+        btn.classList.add("correct");
+        errorCaught = true;
+        document.getElementById("errFeedback").textContent = "Good catch. Disciplinary and termination decisions must remain human-owned with independent review—never handed over to autonomous AI.";
+      } else {
+        btn.classList.add("wrong");
+      }
+      updateWtButtons();
+    }
+
+    function updateWtButtons() {
+      const s = WT_STEPS[wtIndex];
+      document.getElementById("wtBackBtn").disabled = (wtIndex === 0);
+      const nextBtn = document.getElementById("wtNextBtn");
+      const blocked = (s.isErrorStep && !errorCaught) || (s.gate === 1 && !gate1Done) || (s.gate === 2 && !gate2Done);
+      nextBtn.disabled = blocked;
+      nextBtn.textContent = (wtIndex === WT_STEPS.length - 1) ? "Finish" : "Next";
+      document.getElementById("wtHint").textContent = blocked ? "Complete this step to continue" : "Ready";
+    }
+    function prevStep() { if (wtIndex > 0) { wtIndex--; renderWalkthrough(); } }
+    function nextStep() { if (wtIndex < WT_STEPS.length - 1) { wtIndex++; renderWalkthrough(); } else { stopWalkthrough(); } }
+
+    renderTasks();
+    renderTChecks();
+    if (new URLSearchParams(window.location.search).get("walkthrough") === "1") startWalkthrough();
+  </script>
+
+
+</body></html>

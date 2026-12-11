@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<!-- saved from url=(0078)file:///C:/Users/garyg/Downloads/2027-annual-payroll-notice-reset-tracker.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>2027 Annual Payroll &amp; Notice Reset Readiness Tracker — Gary M. Gannon</title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --navy: #0f2537;
+      --navy-light: #1a3a54;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --focus: #2563eb;
+      --pill-review-bg: #fef3c7;
+      --pill-review-text: #92400e;
+      --pill-open-bg: #e0f2fe;
+      --pill-open-text: #075985;
+      --pill-flag-bg: #fee2e2;
+      --pill-flag-text: #991b1b;
+      --pill-ready-bg: #f1f5f9;
+      --pill-ready-text: #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--navy);
+      margin-top: 0;
+    }
+    *:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .top-banner {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-bottom: 3px solid var(--amber-border);
+    }
+    .top-banner span {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+    .sub-banner {
+      background: var(--amber-bg);
+      color: #78350f;
+      border-bottom: 1px solid var(--amber-border);
+      padding: 8px 16px;
+      font-size: 13px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    .header-card h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button, .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      transition: background 0.15s;
+    }
+    button:hover, .btn:hover {
+      background: #e2e8f0;
+    }
+    button.primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    button.primary:hover {
+      background: var(--navy-light);
+    }
+    button.amber-btn {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #ffffff;
+    }
+    .walkthrough-bar {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+    .kpi-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .section-card h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+      align-items: center;
+    }
+    input[type="text"], select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-review { background: var(--pill-review-bg); color: var(--pill-review-text); }
+    .pill-open { background: var(--pill-open-bg); color: var(--pill-open-text); }
+    .pill-flag { background: var(--pill-flag-bg); color: var(--pill-flag-text); }
+    .pill-ready { background: var(--pill-ready-bg); color: var(--pill-ready-text); border: 1px solid var(--border); }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+    }
+    .wt-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 390px;
+      max-width: calc(100vw - 36px);
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(15, 37, 55, 0.22);
+      z-index: 999;
+      display: none;
+      overflow: hidden;
+    }
+    .wt-drawer.active { display: block; }
+    .wt-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .wt-body {
+      padding: 16px;
+      font-size: 14px;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+    .wt-error-box {
+      background: #fffbeb;
+      border: 1px solid var(--amber-border);
+      border-radius: 6px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .wt-choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 6px 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-weight: 500;
+    }
+    .wt-choice.correct {
+      background: #ecfdf5;
+      border-color: #059669;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .wt-choice.wrong {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    .wt-gate {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .wt-footer {
+      padding: 10px 16px;
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .highlight-target {
+      outline: 3px solid var(--amber-border) !important;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      max-width: 640px;
+      width: 100%;
+      border-radius: 8px;
+      border-top: 5px solid var(--navy);
+      padding: 22px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 2px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-cred {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .footer-strat {
+      font-style: italic;
+      margin-top: 8px;
+      color: var(--navy);
+    }
+    @media print {
+      .walkthrough-bar, .btn-group, .controls-row, .wt-drawer, .modal-backdrop { display: none !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+
+<meta name="description" content="Organizes role-level wage and salary floor screening ($17.40/hr general minimum wage, the AB 2646 rate of $20.40/hr for approved agricultural and corresponding employees (per the Labor Commissioner), and $72,384/yr exempt salary threshold effective January 1, 2027), SB 294 annual employee notice delivery (due on or before February 1, 2027), and Form 940 FUTA credit-reduction reconciliation prep for HR, payroll, CPA, and legal counsel review.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 Annual Payroll &amp; Notice Reset Readiness Tracker — Gary M. Gannon">
+<meta property="og:description" content="Organizes role-level wage and salary floor screening ($17.40/hr general minimum wage, the AB 2646 rate of $20.40/hr for approved agricultural and corresponding employees (per the Labor Commissioner), and $72,384/yr exempt salary threshold effective January 1, 2027), SB 294 annual employee notice delivery (due on or before February 1, 2027), and Form 940 FUTA credit-reduction reconciliation prep for HR, payroll, CPA, and legal counsel review.">
+<meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/2027-annual-payroll-notice-reset-tracker.html">
+<meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/2027-annual-payroll-notice-reset-tracker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/review-status.js" defer></script>
+<script src="assets/proof-record.js" defer></script>
+</head>
+<body>
+  <div class="top-banner">
+    ILLUSTRATIVE PROTOTYPE — FICTIONAL / REDACTED DATA ONLY.
+    <span>Demonstrates operational workflow design, documentation, action tracking, human-review checkpoints, and management-ready implementation support.</span>
+  </div>
+  <div class="sub-banner">
+    Prototype uses in-browser demonstration data; changes reset on refresh unless exported. Version 2026-12-10 | Fictional Employer: "Central Valley Cold Chain &amp; Ag Services (Fictional)"
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <div class="eyebrow">California Employer Readiness · Q1 Payroll, Exempt Threshold &amp; Notice Controls</div>
+      <h1>2027 Annual Payroll &amp; Notice Reset Readiness Tracker</h1>
+      <p class="subtitle">Organizes role-level wage and salary floor screening ($17.40/hr general minimum wage, the AB 2646 rate of $20.40/hr for approved agricultural and corresponding employees (per the Labor Commissioner), and $72,384/yr exempt salary threshold effective January 1, 2027), SB 294 annual employee notice delivery (due on or before February 1, 2027), and Form 940 FUTA credit-reduction reconciliation prep for HR, payroll, CPA, and legal counsel review.</p>
+      <div class="purpose-box" style="margin-top:12px;padding:10px 14px;border-left:4px solid #0ea5e9;background:rgba(14,165,233,0.08);border-radius:6px;font-size:14px;line-height:1.5;"><div><strong>Who it is for:</strong> California HR, payroll and operations leads preparing for the January 1, 2027 wage floors and annual employee notices.</div><div><strong>What it shows:</strong> A dated readiness checklist that ties each wage and notice change to its source and hands pay decisions to payroll and counsel, drawing on Gary's SHRM California Law HR Specialty Credential and in-house payroll years.</div><div><strong>Status:</strong> Prototype on 100% fictional data. Not a live system. Release-reviewed December 10, 2026; every output needs human review.</div></div>
+      <div class="meta-row">
+        <div><strong>Scope:</strong> Operational Payroll &amp; Notice Checklist | <strong>Data:</strong> 100% Fictional Role Codes</div>
+        <div class="btn-group">
+          <button type="button" onclick="openModal('howModal')">How to Use This Prototype</button>
+          <button type="button" onclick="openModal('boundModal')">Claim Boundaries</button>
+          <button type="button" onclick="exportCSV()">Export Filtered CSV</button>
+          <button type="button" onclick="resetDemo()">Demo Data Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="walkthrough-bar">
+      <div>
+        <strong>Guided walkthrough:</strong> 6 short steps, about 8 minutes. Checks role-level salary thresholds, employee notice tasks, 2 human review gates, and 1 planted AI payroll error.
+      </div>
+      <button type="button" class="primary" onclick="startWalkthrough()">Start guided walkthrough</button>
+    </div>
+
+    <div class="kpi-grid" id="sec-kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">2027 CA General Min Wage</div>
+        <div class="kpi-value">$17.40 / hr</div>
+        <div class="kpi-note">Effective Jan 1, 2027 (DIR Release 2026-66)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">2027 CA Exempt Salary Floor</div>
+        <div class="kpi-value">$72,384 / yr</div>
+        <div class="kpi-note">$6,032/mo | $1,392/wk (plus duties test)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Roles Flagged for Review</div>
+        <div class="kpi-value" id="kpiFlagged">3</div>
+        <div class="kpi-note">Below 2027 floor or duties review needed</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">SB 294 &amp; Form 940 Deadline</div>
+        <div class="kpi-value">Feb 1, 2027</div>
+        <div class="kpi-note">Annual Rights Notice &amp; FUTA Form 940</div>
+      </div>
+    </div>
+
+    <div class="section-card" id="sec-roles">
+      <h2>1 · Role-Level Wage &amp; Exempt Threshold Screening Register (Fictional Role Codes)</h2>
+      <p style="font-size:14px;color:var(--muted);">Uses anonymized role codes only—no employee names or personal records. Flags pay rates sitting below January 1, 2027 statutory floors for HR, finance, and employment counsel review.</p>
+      <div class="controls-row">
+        <input type="text" id="roleSearch" placeholder="Search role code or title..." aria-label="Search roles" oninput="renderRoles()">
+        <select id="roleFilter" aria-label="Filter role status" onchange="renderRoles()">
+          <option value="ALL">All Statuses</option>
+          <option value="Specialist Review Flag">Specialist Review Flag</option>
+          <option value="Needs Review">Needs Review</option>
+          <option value="Ready for Management Review">Ready for Management Review</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Role Code &amp; Title</th>
+              <th>Pay Basis</th>
+              <th>2026 Current Rate</th>
+              <th>2027 Benchmark Floor</th>
+              <th>Operational Screening Note</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="roleTableBody">
+        <tr>
+          <td><strong>ROLE-101</strong><br>Dispatch &amp; Gate Clerk (Hourly)</td>
+          <td>Hourly Non-Exempt</td>
+          <td>$17.00 / hr</td>
+          <td><strong>$17.40 / hr</strong></td>
+          <td>Below Jan 1, 2027 statewide minimum wage; check local city ordinances too</td>
+          <td><span class="pill pill-flag">Specialist Review Flag</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>ROLE-102</strong><br>Assistant Shift Supervisor (Salaried)</td>
+          <td>Salaried Exempt</td>
+          <td>$71,500 / yr</td>
+          <td><strong>$72,384 / yr</strong></td>
+          <td>Below Jan 1, 2027 exempt salary floor ($6,032/mo); adjust or reclassify with counsel</td>
+          <td><span class="pill pill-flag">Specialist Review Flag</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>ROLE-103</strong><br>Approved Agricultural Field Crew (AB 2646)</td>
+          <td>Hourly Non-Exempt</td>
+          <td>$18.50 / hr</td>
+          <td><strong>$20.40 / hr (DIR)</strong></td>
+          <td>AB 2646 (Labor Code 1208) covers approved agricultural employees (nonresident temporary or seasonal workers) and corresponding resident employees; $20.40 per the Labor Commissioner page; confirm scope and current status with counsel</td>
+          <td><span class="pill pill-flag">Specialist Review Flag</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>ROLE-104</strong><br>Regional Operations Manager</td>
+          <td>Salaried Exempt</td>
+          <td>$96,000 / yr</td>
+          <td><strong>$72,384 / yr</strong></td>
+          <td>Above 2027 salary floor; confirm &gt;50% exempt duties test documented</td>
+          <td><span class="pill pill-open">Ready for Management Review</span></td>
+        </tr>
+      
+        <tr>
+          <td><strong>ROLE-105</strong><br>Maintenance Technician II</td>
+          <td>Hourly Non-Exempt</td>
+          <td>$24.50 / hr</td>
+          <td><strong>$17.40 / hr</strong></td>
+          <td>Verify overtime regular-rate calculation includes shift differentials</td>
+          <td><span class="pill pill-review">Needs Review</span></td>
+        </tr>
+      </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-card" id="sec-checklist">
+      <h2>2 · Year-End &amp; Q1 Payroll / Annual Notice Reset Checklist</h2>
+      <div id="resetChecklist">
+        <label class="checklist-item">
+          <input type="checkbox" onchange="checks[0].done=this.checked">
+          <span>Payroll system / HRIS rate tables staged for first pay period covering work performed on or after January 1, 2027 ($17.40/hr floor; check higher local city rates).</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" onchange="checks[1].done=this.checked">
+          <span>Salaried exempt roles reviewed against the $72,384/yr ($1,392/wk) floor and California duties test with employment counsel.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" onchange="checks[2].done=this.checked">
+          <span>SB 294 annual 'Workplace Know Your Rights' notice scheduled for delivery to all active employees on or before February 1, 2027, with signed/logged receipt tracking.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" checked="" onchange="checks[3].done=this.checked">
+          <span>2027 State Minimum Wage &amp; applicable IWC Wage Order posters staged for physical and electronic posting.</span>
+        </label>
+      
+        <label class="checklist-item">
+          <input type="checkbox" onchange="checks[4].done=this.checked">
+          <span>CPA &amp; Payroll reconciliation scheduled for IRS Form 940 (due Feb. 1, 2027) accounting for California's federal FUTA credit reduction.</span>
+        </label>
+      </div>
+    </div>
+
+  <footer>
+    <div class="footer-cred">Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Founder, Gannon Compliance Group (launching)</div>
+    <p>Gannon Compliance Group provides non-legal operational-readiness, documentation, workflow-design, training-support, implementation-support, evidence-management, accountability, human-review, and specialist-referral services. This prototype is not legal advice, a legal opinion, a legal-compliance certification, a Cal/OSHA audit, a psychometric assessment, an employment-decision tool, an incident-investigation tool, behavioral threat assessment, emergency-response system, safety-engineering opinion, technical security assessment, privacy impact assessment, technical AI audit, cybersecurity assessment, or guarantee of outcomes. Users and employers remain responsible for their decisions and should obtain qualified attorney, HR, privacy, technical, or other specialist review when appropriate.</p>
+    <p class="footer-strat">Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126) | Contact: gary.m.gannon@gmail.com | Availability: scheduled calls and project work by appointment. Remote nationwide; in person across California; open to travel assignments.</p>
+  </footer>
+
+  </div>
+
+  <div class="wt-drawer" id="wtDrawer" role="region" aria-label="Guided Walkthrough">
+    <div class="wt-header">
+      <span id="wtStepLabel">Step 1 of 6</span>
+      <button type="button" onclick="stopWalkthrough()" style="padding:4px 10px;font-size:12px;">Stop</button>
+    </div>
+    <div class="wt-body" id="wtBody"></div>
+    <div class="wt-footer">
+      <button type="button" id="wtBackBtn" onclick="prevStep()">Back</button>
+      <span id="wtHint" style="font-size:12px;color:var(--muted);">Complete step to continue</span>
+      <button type="button" class="primary" id="wtNextBtn" onclick="nextStep()">Next</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="howModal" onclick="if(event.target===this)closeModal('howModal')">
+    <div class="modal-box">
+      <h2>How to Use This Prototype</h2>
+      <p>Demonstrates a pre-January 1 and February 1, 2027 operational readiness check for payroll, HR, and finance teams using anonymized role codes.</p>
+      <ul>
+        <li><strong>Role-Level Screening:</strong> Identifies hourly and salaried roles sitting below the January 1, 2027 minimum wage ($17.40/hr general; AB 2646 approved agricultural and corresponding employees: $20.40/hr per the Labor Commissioner, from the $19.75 base plus the 3.6% Social Security COLA) or the $72,384/yr exempt salary threshold.</li>
+        <li><strong>Notice &amp; Tax Checklist:</strong> Tracks the SB 294 annual <em>Workplace Know Your Rights</em> notice (due on or before Feb. 1, 2027) and Form 940 FUTA credit-reduction reconciliation with your CPA.</li>
+        <li><strong>Guided Walkthrough:</strong> Click <em>Start guided walkthrough</em> to test the 6-step human review flow and catch the planted AI payroll error.</li>
+      </ul>
+      <button type="button" class="primary" onclick="closeModal('howModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="boundModal" onclick="if(event.target===this)closeModal('boundModal')">
+    <div class="modal-box">
+      <h2>Claim Boundaries &amp; Scope Limits</h2>
+      <ul>
+        <li>Fictional role codes and illustrative figures only; no employee names or personal payroll records.</li>
+        <li>Not legal advice, tax advice, accounting assurance, or a legal exemption determination.</li>
+        <li>Exempt classification requires both the statutory salary threshold and the applicable California duties test, which belong to employment counsel. Local city/county minimum wages may exceed the statewide floor.</li>
+      </ul>
+      <button type="button" class="primary" onclick="closeModal('boundModal')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_ROLES = [
+      { code: "ROLE-101", title: "Dispatch & Gate Clerk (Hourly)", basis: "Hourly Non-Exempt", rate2026: "$17.00 / hr", floor2027: "$17.40 / hr", note: "Below Jan 1, 2027 statewide minimum wage; check local city ordinances too", status: "Specialist Review Flag" },
+      { code: "ROLE-102", title: "Assistant Shift Supervisor (Salaried)", basis: "Salaried Exempt", rate2026: "$71,500 / yr", floor2027: "$72,384 / yr", note: "Below Jan 1, 2027 exempt salary floor ($6,032/mo); adjust or reclassify with counsel", status: "Specialist Review Flag" },
+      { code: "ROLE-103", title: "Approved Agricultural Field Crew (AB 2646)", basis: "Hourly Non-Exempt", rate2026: "$18.50 / hr", floor2027: "$20.40 / hr (DIR)", note: "AB 2646 (Labor Code 1208) covers approved agricultural employees (nonresident temporary or seasonal workers) and corresponding resident employees; $20.40 per the Labor Commissioner page; confirm scope and current status with counsel", status: "Specialist Review Flag" },
+      { code: "ROLE-104", title: "Regional Operations Manager", basis: "Salaried Exempt", rate2026: "$96,000 / yr", floor2027: "$72,384 / yr", note: "Above 2027 salary floor; confirm >50% exempt duties test documented", status: "Ready for Management Review" },
+      { code: "ROLE-105", title: "Maintenance Technician II", basis: "Hourly Non-Exempt", rate2026: "$24.50 / hr", floor2027: "$17.40 / hr", note: "Verify overtime regular-rate calculation includes shift differentials", status: "Needs Review" }
+    ];
+
+    const INITIAL_CHECKS = [
+      { text: "Payroll system / HRIS rate tables staged for first pay period covering work performed on or after January 1, 2027 ($17.40/hr floor; check higher local city rates).", done: false },
+      { text: "Salaried exempt roles reviewed against the $72,384/yr ($1,392/wk) floor and California duties test with employment counsel.", done: false },
+      { text: "SB 294 annual 'Workplace Know Your Rights' notice scheduled for delivery to all active employees on or before February 1, 2027, with signed/logged receipt tracking.", done: false },
+      { text: "2027 State Minimum Wage & applicable IWC Wage Order posters staged for physical and electronic posting.", done: true },
+      { text: "CPA & Payroll reconciliation scheduled for IRS Form 940 (due Feb. 1, 2027) accounting for California's federal FUTA credit reduction.", done: false }
+    ];
+
+    let roles = JSON.parse(JSON.stringify(INITIAL_ROLES));
+    let checks = JSON.parse(JSON.stringify(INITIAL_CHECKS));
+    let wtIndex = 0;
+    let errorCaught = false;
+    let gate1Done = false;
+    let gate2Done = false;
+
+    function pillClass(s) {
+      if (s === "Specialist Review Flag") return "pill pill-flag";
+      if (s === "Needs Review") return "pill pill-review";
+      return "pill pill-open";
+    }
+
+    function renderRoles() {
+      const q = document.getElementById("roleSearch").value.toLowerCase();
+      const st = document.getElementById("roleFilter").value;
+      const filtered = roles.filter(r => (r.code + " " + r.title + " " + r.note).toLowerCase().includes(q) && (st === "ALL" || r.status === st));
+      document.getElementById("roleTableBody").innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${r.code}</strong><br>${r.title}</td>
+          <td>${r.basis}</td>
+          <td>${r.rate2026}</td>
+          <td><strong>${r.floor2027}</strong></td>
+          <td>${r.note}</td>
+          <td><span class="${pillClass(r.status)}">${r.status}</span></td>
+        </tr>
+      `).join("");
+      document.getElementById("kpiFlagged").textContent = roles.filter(r => r.status === "Specialist Review Flag").length;
+    }
+
+    function renderChecks() {
+      document.getElementById("resetChecklist").innerHTML = checks.map((c, i) => `
+        <label class="checklist-item">
+          <input type="checkbox" ${c.done ? "checked" : ""} onchange="checks[${i}].done=this.checked">
+          <span>${c.text}</span>
+        </label>
+      `).join("");
+    }
+
+    function exportCSV() {
+      const q = document.getElementById("roleSearch").value.toLowerCase();
+      const st = document.getElementById("roleFilter").value;
+      const filtered = roles.filter(r => (r.code + " " + r.title + " " + r.note).toLowerCase().includes(q) && (st === "ALL" || r.status === st));
+      const rows = [["Role Code", "Title", "Pay Basis", "2026 Rate", "2027 Floor", "Note", "Status"]].concat(
+        filtered.map(r => [r.code, r.title, r.basis, r.rate2026, r.floor2027, r.note, r.status])
+      );
+      const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "fictional-2027-payroll-reset-register.csv";
+      a.click();
+    }
+
+    function setReminder() {
+      alert("Reminder note: Complete 2027 wage/exempt rate updates before the first January 2027 payroll run and deliver the SB 294 annual notice on or before February 1, 2027. (In-browser demo.)");
+    }
+
+    function resetDemo() {
+      roles = JSON.parse(JSON.stringify(INITIAL_ROLES));
+      checks = JSON.parse(JSON.stringify(INITIAL_CHECKS));
+      document.getElementById("roleSearch").value = "";
+      document.getElementById("roleFilter").value = "ALL";
+      renderRoles();
+      renderChecks();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("active"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+
+    const WT_STEPS = [
+      { title: "1. January 1 & February 1, 2027 Deadlines", target: "sec-kpis", body: "<p>California employers hit multiple resets at once: $17.40/hr minimum wage, $72,384/yr exempt salary floor, SB 294 annual employee notices (by Feb. 1, 2027), and Form 940 FUTA credit-reduction filings.</p>" },
+      { title: "2. Role-Level Rate Screening", target: "sec-roles", body: "<p>Notice we screen by anonymized <strong>Role Code</strong> rather than loading personal employee records. Three fictional roles sit below January 1, 2027 floors and are flagged for HR, finance, and counsel review.</p>" },
+      { title: "3. Human Gate 1 — Verify Exempt Salary & Duties", target: "sec-roles", gate: 1, body: "<p>Confirm that any salaried exempt role below $72,384/yr is flagged for adjustment or reclassification review with employment counsel before January 1 payroll.</p>" },
+      { title: "4. Catch the Planted AI Payroll Error", target: "sec-roles", isErrorStep: true, body: "<p>An AI assistant drafted a payroll readiness summary for leadership. <strong>Which line in the AI draft is wrong?</strong></p>" },
+      { title: "5. Human Gate 2 — Confirm Notice & CPA Schedule", target: "sec-checklist", gate: 2, body: "<p>Confirm that SB 294 notice distribution and Form 940 FUTA reconciliation have named owners ahead of February 1, 2027.</p>" },
+      { title: "6. Proof Record Ready", target: "sec-kpis", body: "<p><strong>Walkthrough Complete:</strong> 6 steps reviewed, 2 human gates approved, and 1 planted AI error caught before payroll ran. Click <em>Print proof record</em> to save a dated copy.</p>" }
+    ];
+
+    function clearHighlights() { document.querySelectorAll(".highlight-target").forEach(el => el.classList.remove("highlight-target")); }
+    function startWalkthrough() { wtIndex = 0; document.getElementById("wtDrawer").classList.add("active"); renderWalkthrough(); }
+    function stopWalkthrough() { clearHighlights(); document.getElementById("wtDrawer").classList.remove("active"); }
+
+    function renderWalkthrough() {
+      clearHighlights();
+      const s = WT_STEPS[wtIndex];
+      const el = document.getElementById(s.target);
+      if (el) { el.classList.add("highlight-target"); el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      document.getElementById("wtStepLabel").textContent = "Step " + (wtIndex + 1) + " of " + WT_STEPS.length;
+      let html = "<h3>" + s.title + "</h3>" + s.body;
+      if (s.isErrorStep) {
+        html += `
+          <div class="wt-error-box">
+            <div style="font-size:13px;margin-bottom:8px;"><strong>AI Payroll Summary:</strong> (1) ROLE-101 increases from $17.00 to $17.40/hr on Jan 1, 2027. (2) ROLE-102 ($71,500/yr) remains exempt-ready with no pay adjustment because the role supervises two staff. (3) SB 294 annual notices are due on or before Feb 1, 2027.</div>
+            <button type="button" class="wt-choice" onclick="pickChoice(this, false)">Line 1: ROLE-101 rate increase to $17.40/hr</button>
+            <button type="button" class="wt-choice ${errorCaught ? 'correct' : ''}" onclick="pickChoice(this, true)">Line 2: ROLE-102 ($71,500/yr) marked exempt-ready</button>
+            <button type="button" class="wt-choice" onclick="pickChoice(this, false)">Line 3: SB 294 notice due by Feb 1, 2027</button>
+            <div id="errFeedback" style="margin-top:8px;font-size:13px;color:#065f46;font-weight:600;">
+              ${errorCaught ? "Good catch. Under California law, an exempt employee must meet BOTH the duties test AND the minimum salary floor ($72,384/yr on Jan 1, 2027). At $71,500/yr, ROLE-102 is below the statutory threshold." : ""}
+            </div>
+          </div>
+        `;
+      }
+      if (s.gate === 1) html += `<div class="wt-gate"><label><input type="checkbox" ${gate1Done ? "checked" : ""} onchange="gate1Done=this.checked;updateWtButtons()"> <strong>Human Review Gate 1:</strong> I verified that below-threshold exempt roles are flagged for counsel and payroll action.</label></div>`;
+      if (s.gate === 2) html += `<div class="wt-gate"><label><input type="checkbox" ${gate2Done ? "checked" : ""} onchange="gate2Done=this.checked;updateWtButtons()"> <strong>Human Review Gate 2:</strong> I verified SB 294 notice and Form 940 owners are assigned.</label></div>`;
+      document.getElementById("wtBody").innerHTML = html;
+      updateWtButtons();
+    }
+
+    function pickChoice(btn, ok) {
+      if (ok) {
+        btn.classList.add("correct");
+        errorCaught = true;
+        document.getElementById("errFeedback").textContent = "Good catch. Under California law, an exempt employee must meet BOTH the duties test AND the minimum salary floor ($72,384/yr on Jan 1, 2027). At $71,500/yr, ROLE-102 is below the statutory threshold.";
+      } else {
+        btn.classList.add("wrong");
+      }
+      updateWtButtons();
+    }
+
+    function updateWtButtons() {
+      const s = WT_STEPS[wtIndex];
+      document.getElementById("wtBackBtn").disabled = (wtIndex === 0);
+      const nextBtn = document.getElementById("wtNextBtn");
+      const blocked = (s.isErrorStep && !errorCaught) || (s.gate === 1 && !gate1Done) || (s.gate === 2 && !gate2Done);
+      nextBtn.disabled = blocked;
+      nextBtn.textContent = (wtIndex === WT_STEPS.length - 1) ? "Finish" : "Next";
+      document.getElementById("wtHint").textContent = blocked ? "Complete this step to continue" : "Ready";
+    }
+    function prevStep() { if (wtIndex > 0) { wtIndex--; renderWalkthrough(); } }
+    function nextStep() { if (wtIndex < WT_STEPS.length - 1) { wtIndex++; renderWalkthrough(); } else { stopWalkthrough(); } }
+
+    renderRoles();
+    renderChecks();
+    if (new URLSearchParams(window.location.search).get("walkthrough") === "1") startWalkthrough();
+  </script>
+
+
+</body></html>
