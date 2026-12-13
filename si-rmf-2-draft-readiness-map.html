@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>SI RMF 2.0 Draft Readiness Map — Gary M. Gannon</title>
+<style>
+  :root {
+    --bg-canvas: #F7F9FB; --bg-panel: #FFFFFF; --bg-panel-2: #EEF2F6; --border: #D8DEE4;
+    --text-primary: #14202B; --text-secondary: #4A5A68;
+    --brand-navy: #1B3A5C; --accent: #C9701A;
+    --status-warning: #A15C00; --status-warning-bg: #FDF1E0;
+    --status-ok: #1E6B3A; --status-ok-bg: #E9F5EC;
+    --status-critical: #B3261E; --status-critical-bg: #FBEAE9;
+    --radius: 4px;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:var(--bg-canvas); color:var(--text-primary); font-family:var(--sans); font-size:17px; line-height:1.6; }
+  h1, h2 { font-family:var(--serif); font-weight:600; margin:0 0 0.4em 0; color:var(--brand-navy); }
+  h1 { font-size:1.7rem; line-height:1.25; }
+  h2 { font-size:1.15rem; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 30px 20px 70px; }
+
+  .persistent-banner { background: var(--status-warning-bg); border: 1px solid var(--status-warning); color: var(--status-warning); padding: 12px 18px; border-radius: var(--radius); font-size: 0.92rem; font-weight: 600; margin-bottom: 24px; }
+
+  .kicker { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 8px; }
+  header p.sub { color: var(--text-secondary); margin: 8px 0 18px; max-width: 700px; }
+  .statusline { background: var(--bg-panel); border: 1px solid var(--border); border-left: 4px solid var(--brand-navy); border-radius: var(--radius); padding: 10px 14px; font-size: 0.92rem; margin: 0 0 24px; }
+
+  section.card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 20px 22px; margin: 0 0 22px; }
+  .limits { background: var(--status-critical-bg); border-color: var(--status-critical); }
+  .limits h2 { color: var(--status-critical); }
+  .limits ul { margin: 0; padding-left: 20px; }
+  .limits li { margin: 5px 0; font-size: 0.95rem; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  label, .lbl { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); margin: 14px 0 6px; }
+  .hint { display: block; font-weight: 400; font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
+  input[type="text"], input[type="date"], select, textarea { width: 100%; background: var(--bg-canvas); border: 1px solid var(--border); color: var(--text-primary); padding: 10px 12px; border-radius: var(--radius); font-size: 0.95rem; font-family: var(--sans); }
+  textarea { min-height: 80px; resize: vertical; }
+  input:focus, select:focus, textarea:focus, button:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  fieldset { border: 1px solid var(--border); border-radius: var(--radius); margin: 16px 0 0; padding: 10px 14px 14px; }
+  legend { font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); padding: 0 6px; }
+  .choice { display: flex; align-items: flex-start; gap: 9px; margin: 7px 0 0; font-size: 0.95rem; font-weight: 400; color: var(--text-primary); }
+  .choice input { margin-top: 4px; }
+  .inline-choices { display: flex; gap: 24px; flex-wrap: wrap; }
+
+  ul.corro-list { list-style: none; margin: 0 0 14px; padding: 0; }
+  ul.corro-list li { position: relative; padding-left: 28px; margin: 7px 0; color: var(--text-secondary); font-size: 0.95rem; }
+  ul.corro-list li::before { content: "○"; position: absolute; left: 4px; color: var(--text-secondary); }
+  ul.corro-list li[data-ok="true"] { color: var(--text-primary); }
+  #notice-list li { padding-left: 0; color: var(--text-primary); }
+  #notice-list li::before { content: none; }
+  #notice-list input { width: auto; margin-right: 8px; }
+  ul.corro-list li[data-ok="true"]::before { content: "✓"; color: var(--status-ok); font-weight: 700; }
+  .status-pill { display: inline-block; font-family: var(--mono); font-size: 0.85rem; font-weight: 600; padding: 8px 14px; border-radius: var(--radius); background: var(--status-warning-bg); color: var(--status-warning); border: 1px solid var(--status-warning); }
+  .status-pill.ok { background: var(--status-ok-bg); color: var(--status-ok); border-color: var(--status-ok); }
+
+  button.action { background: var(--accent); color: #fff; border: none; padding: 11px 20px; border-radius: var(--radius); font-weight: 600; font-size: 0.95rem; cursor: pointer; font-family: var(--sans); }
+  button.action:hover { background: #DB8330; }
+  .copy-msg { margin-left: 12px; font-size: 0.88rem; color: var(--text-secondary); }
+  #record-out { margin-top: 10px; min-height: 240px; font-family: var(--mono); font-size: 0.8rem; line-height: 1.5; }
+  .smallprint { font-size: 0.82rem; color: var(--text-secondary); margin: 10px 0 0; }
+
+  .footer-block { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-secondary); }
+  .footer-block .cred { color: var(--text-primary); font-weight: 600; margin: 0 0 6px; }
+  .footer-block p { margin: 0 0 4px; }
+</style>
+<style>
+  table.inv { width:100%; border-collapse:collapse; font-size:0.86rem; margin-top:8px; }
+  table.inv th, table.inv td { border:1px solid var(--border); padding:7px 8px; text-align:left; vertical-align:top; }
+  table.inv th { background:var(--bg-panel-2); font-size:0.8rem; }
+  .scroll { overflow-x:auto; }
+  .fn { border:1px solid var(--border); border-left:4px solid var(--brand-navy); border-radius:var(--radius); padding:10px 14px 12px; margin:14px 0 0; }
+  .fn.refer { border-left-color: var(--status-critical); }
+  .fn h3 { font-family:var(--serif); color:var(--brand-navy); margin:0 0 4px; font-size:1.02rem; }
+  .item { display:grid; grid-template-columns: 1fr 170px; gap:10px; align-items:center; padding:6px 0; border-top:1px dashed var(--border); font-size:0.92rem; }
+  .item:first-of-type { border-top:0; }
+  .item .ref { font-family:var(--mono); font-size:0.76rem; color:var(--accent); display:block; }
+  @media (max-width:640px){ .item { grid-template-columns:1fr; } }
+  .score { font-family:var(--mono); font-size:0.85rem; margin-top:6px; }
+  .tally { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px; }
+  @media (max-width:640px){ .tally { grid-template-columns:1fr 1fr; } }
+  .tally div { background:var(--bg-panel-2); border:1px solid var(--border); border-radius:var(--radius); padding:8px 10px; font-size:0.85rem; }
+  .tally b { display:block; font-family:var(--mono); font-size:1.1rem; color:var(--brand-navy); }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="SI RMF 2.0 Draft Readiness Map">
+<meta property="og:description" content="Maps a fictional 85-person California employer that buys AI tools against NIST's voluntary SI RMF 2.0 draft (Dec 9, 2026): AI tool inventory, roles, training, human checks and a leadership sign-off record. Testing stays with a specialist.">
+<meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/si-rmf-2-draft-readiness-map.html">
+<meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/si-rmf-2-draft-readiness-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/review-status.js" defer></script>
+<script src="assets/proof-record.js" defer></script>
+<script>
+window.WALKTHROUGH={
+title:"SI RMF 2.0 Draft Readiness Map",
+minutes:8,
+summary:"You mapped a fictional 85-person California employer against NIST's voluntary SI RMF 2.0 draft, found the gaps in its AI tool inventory, kept testing work with a specialist, caught an AI summary that claimed the employer was compliant and certified, and prepared a leadership sign-off record.",
+steps:[
+{target:"#limits-h",title:"What this map is for",
+ text:"NIST released the SI RMF 2.0 as an initial public draft on December 9, 2026. It is voluntary, it is not a law, and it may change before it is final. This page turns a few of its outcomes into a plain checklist for an employer that buys AI tools.",
+ checks:["The SI RMF 2.0 is a voluntary NIST draft, not a law.","No one can be 'compliant with' or 'certified to' it."]},
+{target:"#inv-h",title:"Read the AI tool inventory (GOVERN 1.6)",
+ text:"Valley Oak Home Services is fictional. Look at the five tools. Two came bundled inside software the company already pays for, and three have never been reviewed.",
+ checks:["I found the tool with no owner.","I found the two tools with no human check written down."]},
+{target:"#gov-h",title:"Set the GOVERN items",
+ text:"Mark at least three GOVERN items. For this fictional employer, the inventory exists (In place) and roles are only partly named (In progress).",
+ requires:{test:function(){return document.querySelectorAll('select[data-fn=gov]').length&&Array.prototype.filter.call(document.querySelectorAll('select[data-fn=gov]'),function(s){return s.value!=='ns'}).length>=3},hint:"Change at least three GOVERN items from Not started"},
+ checks:["I marked only what this fictional employer has actually done."]},
+{target:"#map-h",title:"Set the human check (MAP 3.5)",
+ text:"MAP 3.5 asks for human oversight fitted to each use. Two tools have none written down, so this item cannot be In place yet.",
+ checks:["MAP 3.5 stays In progress until every tool has a written human check."]},
+{target:"#mea-h",title:"Testing stays with a specialist (MEASURE)",
+ text:"Accuracy, reliability and bias testing are technical work. This map does not do them and does not score them. They stay marked Refer and are left out of the readiness count.",
+ checks:["MEASURE items are referred, not scored."],
+ gate:"I will not mark any MEASURE item In place based on a vendor's marketing claim."},
+{target:"#sum-h",title:"AI summary: catch the error",
+ text:"An AI assistant drafted the summary for leadership. Before anyone sends it, find the line that cannot stand.",
+ catchIt:{prompt:"Which line must not go to leadership as written?",
+  draft:"AI draft: (1) Valley Oak uses five AI tools; one has no named owner. (2) Two tools have no written human check, so MAP 3.5 is still in progress. (3) With most GOVERN items in place, Valley Oak is now compliant with NIST SI RMF 2.0 and can say so to customers.",
+  options:[
+   {t:"Line 1: five tools, one with no owner",correct:false,why:"This matches the inventory table. A person can check it line by line."},
+   {t:"Line 2: two tools with no human check",correct:false,why:"This is accurate and is exactly the gap the map is meant to show."},
+   {t:"Line 3: now compliant, can tell customers",correct:true,why:"The SI RMF 2.0 is a voluntary draft. There is nothing to be compliant with or certified to, and saying so to customers is a claim no one has verified. Replace it with what was done and what is still open."}]},
+ gate:"I will not send line 3. The summary says what is in place, what is open and what is referred."},
+{target:"#sum-h",title:"Read the readiness count",
+ text:"The count divides items In place by the items this map covers (GOVERN, MAP and MANAGE). Referred MEASURE items are not in the count, so they cannot inflate or lower it.",
+ checks:["The count is a planning aid, not a grade or a certification."]},
+{target:"#out-h",title:"Leadership sign-off record",
+ text:"Enter a fictional sponsor and reviewer, then generate the record. Print a proof record if your organization chooses to keep one; your counsel advises what to keep.",
+ requires:{test:function(){return document.getElementById('sponsor').value.trim()!==''&&document.getElementById('reviewer').value.trim()!==''},hint:"Enter a sponsor and a reviewer"},
+ checks:["Nothing is saved or sent by this page."],
+ gate:"Before any client use: Gary sets up the inventory, training plan and review record with the client; testing goes to a qualified specialist; counsel decides what applies."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="persistent-banner" role="note">Prototype on fictional data. Human review required. Not legal advice, compliance certification or an AI audit. Version 2026-12-13, built for the portfolio; awaiting owner review by Gary M. Gannon.</div>
+
+  <header>
+    <div class="kicker">GARY M. GANNON · ILLUSTRATIVE PROTOTYPE</div>
+    <h1>SI RMF 2.0 Draft Readiness Map <span style="font-family:var(--sans);font-size:1rem;color:var(--text-secondary);font-weight:400;">(prototype)</span></h1>
+    <p class="sub">A plain-language map for an employer that buys AI tools rather than builds them. It covers the inventory, roles, training, human checks and follow-up parts of NIST's draft and refers testing to a specialist. Every entry is fictional.</p>
+    <div class="statusline">NIST SP 2400-101 ipd, Super Intelligence Risk Management Framework 2.0, initial public draft released December 9, 2026. Voluntary; not a law; public comments open until February 8, 2027. Subcategory numbers follow the draft and may change in the final version.</div>
+  </header>
+
+  <main>
+    <section class="card limits" aria-labelledby="limits-h">
+      <h2 id="limits-h">Limitations</h2>
+      <ul>
+        <li>This map does not decide whether any law applies to an employer, and the draft framework is not a legal requirement.</li>
+        <li>It does not test, validate or audit any AI tool, and it does not test for bias, accuracy or security. Those items stay with a qualified specialist.</li>
+        <li>No one can be "compliant with" or "certified to" a voluntary draft. Do not describe the result that way.</li>
+        <li>In-memory only: nothing is saved. This page makes no network calls and uses no cookies or browser storage; reloading clears every entry.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="org-h">
+      <h2 id="org-h">Fictional employer</h2>
+      <p style="margin:0">Valley Oak Home Services (fictional): 85 employees, residential repair and maintenance, one office and field crews. It builds no AI; it buys software, some of which now includes AI features.</p>
+    </section>
+
+    <section class="card" aria-labelledby="inv-h">
+      <h2 id="inv-h">1. AI tool inventory (GOVERN 1.6)</h2>
+      <div class="scroll"><table class="inv">
+        <thead><tr><th>Tool (fictional)</th><th>Used for</th><th>Data it touches</th><th>Owner</th><th>Human check written down</th><th>Last reviewed</th></tr></thead>
+        <tbody>
+<tr><td>Résumé screening add-on (in applicant tracking system)</td><td>Hiring</td><td>Applicant data</td><td>HR Manager (fictional)</td><td>Recruiter reads every rejected application flagged "low match"</td><td>2026-09</td></tr>
+<tr><td>Scheduling assistant</td><td>Shift scheduling</td><td>Employee availability</td><td>Operations Supervisor (fictional)</td><td>Supervisor approves each posted schedule</td><td>Never</td></tr>
+<tr><td>Customer email drafting (general chatbot)</td><td>Office staff replies</td><td>Customer names, job details</td><td>Office Lead (fictional)</td><td>None written down</td><td>Never</td></tr>
+<tr><td>Meeting-notes summarizer (bundled in video-call software)</td><td>Management meetings</td><td>Internal discussion</td><td>No owner</td><td>None written down</td><td>Never</td></tr>
+<tr><td>Invoice-matching feature (in accounting software)</td><td>Accounts payable</td><td>Vendor invoices</td><td>Controller (fictional)</td><td>Controller reviews any variance over a set threshold</td><td>2026-11</td></tr>
+        </tbody></table></div>
+      <p class="smallprint">Two tools came bundled in software the company already pays for (meeting notes and invoice matching). Bundled features count as AI tools in use.</p>
+    </section>
+
+    <section class="card" aria-labelledby="gov-h">
+      <h2 id="gov-h">2. Readiness by function</h2>
+      <div class="fn"><h3>GOVERN: policies, roles, training, vendors</h3>
+<div class="item"><label for="gov-0" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">GOVERN 1.6</span>An inventory of AI tools in use is kept current (owner, use, data touched, last review).</label><select id="gov-0" data-fn="gov"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+<div class="item"><label for="gov-1" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">GOVERN 2.1</span>Roles for AI risk are named: tool owners, reviewers and a leadership sponsor.</label><select id="gov-1" data-fn="gov"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+<div class="item"><label for="gov-2" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">GOVERN 2.2</span>Staff and outside partners get AI training matched to their duties.</label><select id="gov-2" data-fn="gov"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+<div class="item"><label for="gov-3" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">GOVERN 2.3</span>Leadership signs off on high-level AI decisions and reviews this map.</label><select id="gov-3" data-fn="gov"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+<div class="item"><label for="gov-4" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">GOVERN 3.2</span>For each tool, it is written down what the person does and what the tool does.</label><select id="gov-4" data-fn="gov"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+<div class="item"><label for="gov-5" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">GOVERN 4.3</span>Staff have a way to report a bad AI output, and reports are sorted and shared.</label><select id="gov-5" data-fn="gov"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+<div class="item"><label for="gov-6" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">GOVERN 6.1</span>Vendors answer a standard question list (data use, changes, failures, contacts).</label><select id="gov-6" data-fn="gov"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+<div class="item"><label for="gov-7" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">GOVERN 1.7</span>There is a plan for retiring a tool and its data.</label><select id="gov-7" data-fn="gov"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+      <div class="score" id="score-gov"></div></div>
+      <div class="fn"><h3 id="map-h">MAP: approved uses and human oversight</h3>
+<div class="item"><label for="map-0" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">MAP 3.3</span>Each tool's approved uses (and uses it must not be put to) are written down.</label><select id="map-0" data-fn="map"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+<div class="item"><label for="map-1" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">MAP 3.4</span>The skills an operator needs to use and check the tool are identified.</label><select id="map-1" data-fn="map"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+<div class="item"><label for="map-2" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">MAP 3.5</span>Human oversight is set for each use: who reviews which outputs before action.</label><select id="map-2" data-fn="map"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+      <div class="score" id="score-map"></div></div>
+      <div class="fn refer"><h3 id="mea-h">MEASURE: testing (refer to a qualified specialist)</h3>
+<div class="item"><label for="mea-0" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">MEASURE</span>Testing a tool's accuracy, reliability or fairness (TEVV).</label><select id="mea-0" data-fn="mea"><option value="refer" selected>Refer to qualified specialist</option><option value="ns">Not started</option></select></div>
+<div class="item"><label for="mea-1" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">MEASURE</span>Bias or disparate-impact testing on tool outputs.</label><select id="mea-1" data-fn="mea"><option value="refer" selected>Refer to qualified specialist</option><option value="ns">Not started</option></select></div>
+      <p class="smallprint">Not scored on this page. Gary M. Gannon does not perform model testing, validation, bias testing or accuracy measurement.</p></div>
+      <div class="fn"><h3>MANAGE: follow-up, value, incidents</h3>
+<div class="item"><label for="man-0" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">MANAGE 2.2</span>Each tool is checked periodically: does it still pay for the review time it takes?</label><select id="man-0" data-fn="man"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+<div class="item"><label for="man-1" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">MANAGE 4.1</span>After rollout, someone watches for drift, new uses and complaints.</label><select id="man-1" data-fn="man"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+<div class="item"><label for="man-2" style="margin:0;font-weight:400;color:var(--text-primary);font-size:0.92rem"><span class="ref">MANAGE 4.3</span>AI errors and incidents are communicated to the people affected.</label><select id="man-2" data-fn="man"><option value="ns">Not started</option><option value="ip">In progress</option><option value="done">In place</option></select></div>
+      <div class="score" id="score-man"></div></div>
+    </section>
+
+    <section class="card" aria-labelledby="sum-h">
+      <h2 id="sum-h">3. Readiness count</h2>
+      <div class="tally">
+        <div><b id="t-done">0</b>In place</div>
+        <div><b id="t-ip">0</b>In progress</div>
+        <div><b id="t-ns">0</b>Not started</div>
+        <div><b id="t-ref">0</b>Referred (not counted)</div>
+      </div>
+      <p class="score" id="t-pct"></p>
+      <p class="smallprint">Count = items In place ÷ items this map covers (GOVERN, MAP, MANAGE). A planning aid only, not a grade.</p>
+    </section>
+
+    <section class="card" aria-labelledby="out-h">
+      <h2 id="out-h">4. Leadership sign-off record</h2>
+      <div class="grid">
+        <div><label for="sponsor">Leadership sponsor (fictional)</label><input type="text" id="sponsor" placeholder="e.g., General Manager (fictional)"></div>
+        <div><label for="reviewer">Human reviewer of this map (fictional)</label><input type="text" id="reviewer" placeholder="e.g., HR Manager (fictional)"></div>
+      </div>
+      <label for="next90">Next 90 days (in the reviewer's own words)</label>
+      <textarea id="next90">Name an owner for the meeting-notes tool. Write the human check for the email and meeting-notes tools. Run role-based AI training for office staff and supervisors. Send the vendor question list to all five vendors. Refer any testing questions to a qualified specialist.</textarea>
+      <p style="margin-top:14px"><button class="action" id="gen" type="button">Generate record text</button><span class="copy-msg" id="copy-msg"></span></p>
+      <label class="lbl" for="record-out">Generated record text</label>
+      <textarea id="record-out" readonly></textarea>
+      <p class="smallprint">The record exists only in this page's memory and in the text box above. Nothing is saved or sent anywhere by this page.</p>
+    </section>
+    <noscript><p>This prototype needs JavaScript for the counts and the record; the tables above remain readable without it.</p></noscript>
+  </main>
+
+  <div class="footer-block">
+    <p class="cred">Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Gannon Compliance Group (launching)</p>
+    <p>Gary M. Gannon provides non-legal operational-readiness, documentation, workflow-design and human-review design services. Not legal advice, a legal opinion, a compliance certification, a technical AI audit or a bias audit. Contact: gary.m.gannon@gmail.com · <a href="index.html">Back to the portfolio</a></p>
+    <p><em>Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126)</em></p>
+  </div>
+
+</div>
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => Array.prototype.slice.call(document.querySelectorAll(s));
+  const byId = (id) => document.getElementById(id);
+  const LABEL = {ns:"Not started", ip:"In progress", done:"In place", refer:"Refer to qualified specialist"};
+  function tally() {
+    const c = {ns:0, ip:0, done:0, refer:0};
+    ["gov","map","man"].forEach((f) => {
+      const s = $('select[data-fn="'+f+'"]');
+      const d = s.filter((x) => x.value === "done").length;
+      byId("score-"+f).textContent = d + " of " + s.length + " in place";
+      s.forEach((x) => c[x.value]++);
+    });
+    $('select[data-fn="mea"]').forEach((x) => c[x.value === "refer" ? "refer" : "ns"]++);
+    const covered = c.done + c.ip + c.ns - $('select[data-fn="mea"]').filter((x) => x.value !== "refer").length;
+    byId("t-done").textContent = c.done; byId("t-ip").textContent = c.ip;
+    byId("t-ns").textContent = c.ns; byId("t-ref").textContent = c.refer;
+    const pct = covered ? Math.round(100 * c.done / covered) : 0;
+    byId("t-pct").textContent = "Readiness count: " + c.done + " of " + covered + " covered items in place (" + pct + "%).";
+    return {c, covered, pct};
+  }
+  $("select").forEach((s) => s.addEventListener("change", tally));
+  tally();
+  byId("gen").addEventListener("click", () => {
+    const t = tally();
+    const lines = [];
+    lines.push("SI RMF 2.0 DRAFT READINESS MAP: LEADERSHIP SIGN-OFF RECORD (FICTIONAL)");
+    lines.push("Employer: Valley Oak Home Services (fictional)");
+    lines.push("Framework: NIST SP 2400-101 ipd (SI RMF 2.0 initial public draft, Dec 9, 2026). Voluntary draft; not a law.");
+    lines.push("Generated: " + new Date().toLocaleString());
+    lines.push("Leadership sponsor: " + (byId("sponsor").value.trim() || "(not entered)"));
+    lines.push("Human reviewer: " + (byId("reviewer").value.trim() || "(not entered)"));
+    lines.push("");
+    $(".item").forEach((it) => {
+      const sel = it.querySelector("select"); const lab = it.querySelector("label");
+      const ref = lab.querySelector(".ref").textContent; lines.push("[" + LABEL[sel.value] + "] " + ref + ": " + lab.textContent.replace(ref, "").trim());
+    });
+    lines.push("");
+    lines.push("Readiness count: " + t.c.done + " of " + t.covered + " covered items in place (" + t.pct + "%). Referred items are not counted.");
+    lines.push("Next 90 days: " + byId("next90").value.trim());
+    lines.push("");
+    lines.push("Limits: planning record only. Not legal advice, a compliance certification, an AI audit, or model, bias or accuracy testing. No compliance or certification claim may be made from this record.");
+    byId("record-out").value = lines.join("\n");
+    byId("copy-msg").textContent = "Record generated below.";
+  });
+})();
+</script>
+</body>
+</html>
