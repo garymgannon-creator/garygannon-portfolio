@@ -140,7 +140,7 @@ steps:[
 {target:"#t4r-h",title:"Read the gaps beside the research",
  before:function(){showTab(4)},
  text:"Each gap shows published research figures with their source, date and population, and the kind of help that fits. These figures describe U.S., global or non-U.S. workers and firms, not this employer.",
- checks:["Each figure names its source and date.","A national figure is context, not a finding about this employer."],
+ checks:["Each figure names its source and date.","A national or state figure is context, not a finding about this employer.","Vendor and business-group surveys are labeled as such."],
  gate:"I will not present the national research as this employer's results, and I will not reproduce any survey's items."},
 {target:"#t5-h",title:"Save a dated decision record",
  before:function(){showTab(5)},
@@ -283,9 +283,18 @@ steps:[
       <h3 id="t4r-h" style="margin-top:20px">Gaps beside the published research</h3>
       <div id="gaps"><p class="smallprint">Answer the questions to see gaps.</p></div>
 
+      <h3 style="margin-top:22px">AI use now: California and U.S. employers (Census, Nov 2026)</h3>
+      <div id="stats0"></div>
+      <div class="scroll"><table class="t" id="size-tbl" style="margin-top:10px">
+        <caption class="smallprint" style="caption-side:top;text-align:left">U.S. employer businesses using AI in the last two weeks, by number of employees (Census BTOS size-class file; Nov 16 to 29, 2026 vs. Nov 17 to 30, 2025; change computed)</caption>
+        <thead><tr><th scope="col">Employees</th><th scope="col">Nov 2025</th><th scope="col">Nov 2026</th><th scope="col">Change (points)</th></tr></thead>
+        <tbody id="size-body"></tbody>
+      </table></div>
+      <h3 style="margin-top:22px">Value, policy and training gaps (published 2026 research)</h3>
+      <div id="stats3"></div>
       <h3 style="margin-top:22px">What the research says (published figures, U.S. or global workers)</h3>
       <div id="stats"></div>
-      <h3 style="margin-top:22px">Other published research on AI value, training and use</h3>
+      <h3 style="margin-top:22px">Earlier research on AI value, training and use (2025 to mid-2026)</h3>
       <div id="stats2"></div>
       <p class="smallprint">Figures are quoted as published with their source, date and population; several are global or non-U.S., and none describes this employer. Gallup survey items are copyrighted and are not reproduced here.</p>
     </section>
@@ -437,17 +446,30 @@ steps:[
     shadow: {n: "67%", t: "of users reach AI tools through non-corporate accounts on corporate devices (shadow AI).", s: "Verizon, 2026 Data Breach Investigations Report, Executive Summary"},
     mck: {n: "24%", t: "of employees report no training at all in the past year; only 11% of organizations plan their workforce long term.", s: "McKinsey, HR Monitor 2026, June 2026; Europe, U.S. and China"},
     shrm: {n: "52%", t: "of organizations do not involve HR directly in AI strategy; HR leads AI upskilling at only 28%.", s: "SHRM, State of AI in HR 2026"},
-    mit: {n: "95%", t: "of organizations saw zero measurable profit impact from about $40 billion in enterprise generative-AI investment (MIT study, 2025, as cited by Gallup; secondary).", s: "Cited in Gallup, State of the Global Workplace 2026"}
+    mit: {n: "95%", t: "of organizations saw zero measurable profit impact from about $40 billion in enterprise generative-AI investment (MIT study, 2025, as cited by Gallup; secondary).", s: "Cited in Gallup, State of the Global Workplace 2026"},
+    ca: {n: "27.8%", t: "of California employer businesses used AI in a business function in the last two weeks, up from 18.4% a year earlier (U.S.: 24.7%, up from 17.2%).", s: "U.S. Census Bureau, Business Trends and Outlook Survey (BTOS), state file, reference period Nov 16 to 29, 2026 vs. Nov 17 to 30, 2025 (question now worded \u201CSuper Intelligence or SI (formerly referred to as Artificial Intelligence or AI)\u201D)"},
+    cagen: {n: "30.9%", t: "of California businesses report employees using generative AI for work tasks (U.S.: 27.8%).", s: "U.S. Census Bureau, BTOS state file, reference period Nov 16 to 29, 2026"},
+    heads: {n: "87.9%", t: "of U.S. employer businesses report no change in headcount from AI in the last six months; 6.8% increased, 2.5% decreased.", s: "U.S. Census Bureau, BTOS national file, reference period Nov 16 to 29, 2026"},
+    bcg6: {n: "6%", t: "of companies see meaningful value from AI (reduced costs and increased revenue), while 82% of CEOs are more optimistic about AI ROI than a year ago.", s: "BCG article, Aug 31, 2026, citing the BCG 2026 AI Radar survey (sample not stated in the article)"},
+    shrmsm: {n: "47%", t: "of organizations that adopted AI have policies regulating workforce AI use: 56% of large organizations but only 36% of small ones.", s: "SHRM, Navigating AI in the Workplace: 2026; U.S. workers surveyed Mar to Apr 2026 (policy item: 4,065 workers who access AI)"},
+    shrmhr: {n: "49%", t: "of organizations that use or are about to pilot AI have workforce AI-use policies; only about a quarter of those call their policies clear and future-proof.", s: "SHRM, State of AI in HR 2026; 1,908 HR professionals, Dec 2025"},
+    marshhr: {n: "20%", t: "of hourly workers received employer AI or digital training in the past year (entry-level 32%, experienced professionals 44%); more than one in five AI users use tools their employer did not supply.", s: "Marsh, HR Technology's Impact on the Workforce 2026; 6,729 employees in 10 countries including the U.S."},
+    dl26: {n: "28%", t: "of companies report revenue gains from AI (20% in Deloitte's Jan 2026 report); 40% let AI act without human approval at least moderately.", s: "Deloitte, Oct 29, 2026; 3,500 leaders in 25 countries"},
+    gartner: {n: "13%", t: "of CIOs say their enterprise has realized significant or transformational value from AI.", s: "Gartner press release, Oct 19, 2026; CIOs, global"},
+    pd: {n: "66%", t: "of office professionals used AI tools they believed were not permitted, although 86% say their organization has AI policies.", s: "PagerDuty (vendor survey), Jun 11, 2026; 1,250 office professionals at $500M+ revenue organizations in Australia, Japan, the UK and the U.S."},
+    chamber: {n: "67%", t: "of California small businesses use an AI platform (45% generative AI chatbots, 21% agentic AI); 66% of U.S. small businesses use AI, up from 58% in 2025.", s: "U.S. Chamber of Commerce C_TEC / Teneo, 2026 small business report; 3,732 businesses under 250 staff, Jul 23 to Aug 6, 2026 (California sample size not stated); business-group survey"},
+    ukg: {n: "59%", t: "of frontline workers say their employer never asked how AI affects their work; 49% say AI raised their workload and burnout.", s: "UKG / Workplace Intelligence (vendor survey), Aug 27 to Oct 2, 2026; 9,170 workers in several countries including the U.S."},
+    mck26: {n: "40% vs. 22%", t: "of organizations over $1 billion in revenue are scaling AI agents, versus smaller organizations.", s: "McKinsey, The State of AI 2026, Aug 25, 2026; global survey"}
   };
   const Q = [
-    ["Does every employee know who to ask about approved AI tools?", ["plan", "shadow"], "AI-at-work training and a written AI-use plan"],
-    ["Do managers have written guidance and training on AI use?", ["mgr", "marsh2"], "Manager training on coaching AI use"],
-    ["Is there a written AI-use policy that employees have seen?", ["policy", "oecd"], "AI-use policy and acknowledgment records"],
+    ["Does every employee know who to ask about approved AI tools?", ["plan", "pd", "shadow"], "AI-at-work training and a written AI-use plan"],
+    ["Do managers have written guidance and training on AI use?", ["mgr", "ukg", "marsh2"], "Manager training on coaching AI use"],
+    ["Is there a written AI-use policy that employees have seen?", ["shrmsm", "policy", "oecd"], "AI-use policy and acknowledgment records"],
     ["Does a person review AI output before it affects pay, discipline or hiring?", null, "Human-review design and sign-off records", "California rules: CPPA automated decisionmaking rules from Jan 1, 2027; SB 947 human corroboration from Jul 1, 2027 (see tab 2)."],
     ["Do employees know how to raise a concern, and does someone answer?", ["expect"], "A concern-reporting path and a dated response log"],
     ["Is the workplace violence prevention plan current, with training records?", null, "Plan, training and records setup", "Labor Code 6401.9: written plan, training and records are in force for most California employers."],
-    ["Does each role have current written expectations?", ["mck", "marsh"], "Role expectation documents and onboarding packets"],
-    ["Do employees get a way to give input before tools change?", ["trans", "bcg"], "An employee-input step in each tool rollout"]
+    ["Does each role have current written expectations?", ["marshhr", "mck"], "Role expectation documents and onboarding packets"],
+    ["Do employees get a way to give input before tools change?", ["ukg", "bcg6", "trans"], "An employee-input step in each tool rollout"]
   ];
   const ans = {};
   byId("qs").innerHTML = Q.map((q, k) => "<div class=\"q\"><label for=\"q" + k + "\" style=\"margin:0;font-weight:400;color:var(--text-primary);font-size:0.93rem\">" + (k + 1) + ". " + esc(q[0]) + "</label><select id=\"q" + k + "\" data-q=\"" + k + "\"><option value=\"\">Choose</option><option value=\"0\">0 = No</option><option value=\"1\">1 = Partly</option><option value=\"2\">2 = Yes</option></select></div>").join("");
@@ -470,6 +492,10 @@ steps:[
   }
   window.__answered = () => Q.filter((_, k) => byId("q" + k).value !== "").length;
   Q.forEach((_, k) => byId("q" + k).addEventListener("change", score));
+  byId("stats0").innerHTML = ["ca", "cagen", "chamber", "heads"].map((k) => "<div class=\"stat\">" + statHtml(k) + "</div>").join("");
+  const SIZE = [["1 to 4", 16.9, 23.1], ["5 to 9", 16.3, 24.2], ["10 to 19", 17.9, 26.6], ["20 to 49", 18.1, 28.7], ["50 to 99", 20.1, 32.8], ["100 to 249", 24.7, 38.7], ["250 or more", 25.6, 48.1]];
+  byId("size-body").innerHTML = SIZE.map((r) => "<tr><td>" + r[0] + "</td><td>" + r[1].toFixed(1) + "%</td><td>" + r[2].toFixed(1) + "%</td><td>+" + (r[2] - r[1]).toFixed(1) + "</td></tr>").join("");
+  byId("stats3").innerHTML = ["bcg6", "gartner", "dl26", "shrmsm", "shrmhr", "marshhr", "pd", "ukg", "mck26"].map((k) => "<div class=\"stat\">" + statHtml(k) + "</div>").join("");
   byId("stats").innerHTML = ["eng", "global", "plan", "trans", "policy", "mgr", "expect", "mit"].map((k) => "<div class=\"stat\">" + statHtml(k) + "</div>").join("");
   byId("stats2").innerHTML = ["bcg", "deloitte", "oecd", "marsh", "marsh2", "mck", "shrm", "shadow"].map((k) => "<div class=\"stat\">" + statHtml(k) + "</div>").join("");
 
