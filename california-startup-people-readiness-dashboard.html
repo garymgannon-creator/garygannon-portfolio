@@ -90,7 +90,7 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="California Small-Business Startup and People-Readiness Dashboard">
-<meta property="og:description" content="A fictional 48-person Fresno employer plans for 2027: California outside-environment scan, a live-counting 2027 calendar, launch steps and break-even math, a people-and-AI readiness self-check set beside published Gallup research, and a dated decision record.">
+<meta property="og:description" content="A fictional 48-person Fresno employer plans for 2027: California outside-environment scan, a live-counting 2027 calendar, launch steps and break-even math, a people-and-AI readiness self-check set beside published research, and a dated decision record.">
 <meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/california-startup-people-readiness-dashboard.html">
 <meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/california-startup-people-readiness-dashboard.png">
 <meta property="og:image:width" content="1200">
@@ -139,7 +139,7 @@ steps:[
  checks:["The total is a planning count, not a grade or an engagement score."]},
 {target:"#t4r-h",title:"Read the gaps beside the research",
  before:function(){showTab(4)},
- text:"Each gap shows a published research figure with its source and date, and the kind of help that fits. Gallup figures describe U.S. or global workers, not this employer.",
+ text:"Each gap shows published research figures with their source, date and population, and the kind of help that fits. These figures describe U.S., global or non-U.S. workers and firms, not this employer.",
  checks:["Each figure names its source and date.","A national figure is context, not a finding about this employer."],
  gate:"I will not present the national research as this employer's results, and I will not reproduce any survey's items."},
 {target:"#t5-h",title:"Save a dated decision record",
@@ -285,7 +285,9 @@ steps:[
 
       <h3 style="margin-top:22px">What the research says (published figures, U.S. or global workers)</h3>
       <div id="stats"></div>
-      <p class="smallprint">Figures are quoted as published with their source and date. They describe national or global workers, not this employer. Gallup survey items are copyrighted and are not reproduced here.</p>
+      <h3 style="margin-top:22px">Other published research on AI value, training and use</h3>
+      <div id="stats2"></div>
+      <p class="smallprint">Figures are quoted as published with their source, date and population; several are global or non-U.S., and none describes this employer. Gallup survey items are copyrighted and are not reproduced here.</p>
     </section>
 
     <!-- TAB 5 -->
@@ -427,17 +429,25 @@ steps:[
     eng: {n: "31%", t: "of U.S. employees were engaged in the first half of 2026, unchanged from 2025; 18% were actively disengaged.", s: "Gallup, Jul 21, 2026"},
     expect: {n: "49%", t: "strongly agree they know what is expected of them at work; 27% strongly agree their opinions count.", s: "Gallup, February 2026 data, in Employee Engagement Strategies for 2026"},
     global: {n: "20%", t: "global engagement in 2025 (down from 23% in 2022); low engagement cost about $10 trillion, 9% of global GDP.", s: "Gallup, State of the Global Workplace 2026"},
+    bcg: {n: "5%", t: "of companies are achieving AI value at scale; 60% report no material value despite substantial investment. The top 5% upskill more than half of their internal workforce.", s: "BCG, The Widening AI Value Gap, Sept 2025; 1,250+ firms worldwide"},
+    deloitte: {n: "6%", t: "of organizations reported payback on a typical AI use case in under a year, though 85% increased AI investment in the past year; most said two to four years.", s: "Deloitte, AI ROI: The paradox of rising investment and elusive returns, Oct 22, 2025; 1,854 executives, Europe and Middle East (not U.S.)"},
+    oecd: {n: "23.6%", t: "of small and mid-size firms using generative AI reported employee AI training; 28.6% had staff-use guidelines.", s: "OECD, Generative AI and the SME Workforce, Nov 5, 2025; 5,000+ SMEs in 7 countries, no U.S. sample (as quoted from the OECD page)"},
+    marsh: {n: "78% vs. 20%", t: "Employers offered AI training to 78% of executives but only 20% of hourly workers.", s: "Marsh, 2026 HR Technology's Impact on the Workforce"},
+    marsh2: {n: "1 in 3", t: "employees say no one has discussed AI's impact on their role; only 21% heard about it from their direct manager.", s: "Marsh, 2026 HR Technology's Impact on the Workforce"},
+    shadow: {n: "67%", t: "of users reach AI tools through non-corporate accounts on corporate devices (shadow AI).", s: "Verizon, 2026 Data Breach Investigations Report, Executive Summary"},
+    mck: {n: "24%", t: "of employees report no training at all in the past year; only 11% of organizations plan their workforce long term.", s: "McKinsey, HR Monitor 2026, June 2026; Europe, U.S. and China"},
+    shrm: {n: "52%", t: "of organizations do not involve HR directly in AI strategy; HR leads AI upskilling at only 28%.", s: "SHRM, State of AI in HR 2026"},
     mit: {n: "95%", t: "of organizations saw zero measurable profit impact from about $40 billion in enterprise generative-AI investment (MIT study, 2025, as cited by Gallup; secondary).", s: "Cited in Gallup, State of the Global Workplace 2026"}
   };
   const Q = [
-    ["Does every employee know who to ask about approved AI tools?", "plan", "AI-at-work training and a written AI-use plan"],
-    ["Do managers have written guidance and training on AI use?", "mgr", "Manager training on coaching AI use"],
-    ["Is there a written AI-use policy that employees have seen?", "policy", "AI-use policy and acknowledgment records"],
+    ["Does every employee know who to ask about approved AI tools?", ["plan", "shadow"], "AI-at-work training and a written AI-use plan"],
+    ["Do managers have written guidance and training on AI use?", ["mgr", "marsh2"], "Manager training on coaching AI use"],
+    ["Is there a written AI-use policy that employees have seen?", ["policy", "oecd"], "AI-use policy and acknowledgment records"],
     ["Does a person review AI output before it affects pay, discipline or hiring?", null, "Human-review design and sign-off records", "California rules: CPPA automated decisionmaking rules from Jan 1, 2027; SB 947 human corroboration from Jul 1, 2027 (see tab 2)."],
-    ["Do employees know how to raise a concern, and does someone answer?", "expect", "A concern-reporting path and a dated response log"],
+    ["Do employees know how to raise a concern, and does someone answer?", ["expect"], "A concern-reporting path and a dated response log"],
     ["Is the workplace violence prevention plan current, with training records?", null, "Plan, training and records setup", "Labor Code 6401.9: written plan, training and records are in force for most California employers."],
-    ["Does each role have current written expectations?", "expect", "Role expectation documents and onboarding packets"],
-    ["Do employees get a way to give input before tools change?", "trans", "An employee-input step in each tool rollout"]
+    ["Does each role have current written expectations?", ["mck", "marsh"], "Role expectation documents and onboarding packets"],
+    ["Do employees get a way to give input before tools change?", ["trans", "bcg"], "An employee-input step in each tool rollout"]
   ];
   const ans = {};
   byId("qs").innerHTML = Q.map((q, k) => "<div class=\"q\"><label for=\"q" + k + "\" style=\"margin:0;font-weight:400;color:var(--text-primary);font-size:0.93rem\">" + (k + 1) + ". " + esc(q[0]) + "</label><select id=\"q" + k + "\" data-q=\"" + k + "\"><option value=\"\">Choose</option><option value=\"0\">0 = No</option><option value=\"1\">1 = Partly</option><option value=\"2\">2 = Yes</option></select></div>").join("");
@@ -455,12 +465,13 @@ steps:[
     byId("r-gaps").textContent = gaps.length;
     byId("gaps").innerHTML = n === 0 ? "<p class=\"smallprint\">Answer the questions to see gaps.</p>" :
       (gaps.length === 0 ? "<p class=\"smallprint\">No gaps in the answered questions. Keep the dated records that show it.</p>" :
-      gaps.map((k) => { const q = Q[k]; return "<div class=\"gap\"><p><strong>Gap: " + esc(q[0]) + "</strong> (scored " + byId("q" + k).value + ")</p>" + (q[1] ? statHtml(q[1]) : "<p>" + esc(q[3]) + "</p>") + "<p class=\"smallprint\" style=\"margin:4px 0 0\">Type of help that fits: " + esc(q[2]) + ".</p></div>"; }).join(""));
+      gaps.map((k) => { const q = Q[k]; return "<div class=\"gap\"><p><strong>Gap: " + esc(q[0]) + "</strong> (scored " + byId("q" + k).value + ")</p>" + (q[1] ? q[1].map(statHtml).join("") : "<p>" + esc(q[3]) + "</p>") + "<p class=\"smallprint\" style=\"margin:4px 0 0\">Type of help that fits: " + esc(q[2]) + ".</p></div>"; }).join(""));
     return n;
   }
   window.__answered = () => Q.filter((_, k) => byId("q" + k).value !== "").length;
   Q.forEach((_, k) => byId("q" + k).addEventListener("change", score));
   byId("stats").innerHTML = ["eng", "global", "plan", "trans", "policy", "mgr", "expect", "mit"].map((k) => "<div class=\"stat\">" + statHtml(k) + "</div>").join("");
+  byId("stats2").innerHTML = ["bcg", "deloitte", "oecd", "marsh", "marsh2", "mck", "shrm", "shadow"].map((k) => "<div class=\"stat\">" + statHtml(k) + "</div>").join("");
 
   // Decision record
   const recs = [];
