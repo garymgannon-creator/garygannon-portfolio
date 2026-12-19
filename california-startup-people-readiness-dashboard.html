@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>California Small-Business Startup and People-Readiness Dashboard — Gary M. Gannon</title>
+<style>
+  :root {
+    --bg-canvas: #F7F9FB; --bg-panel: #FFFFFF; --bg-panel-2: #EEF2F6; --border: #D8E0E8;
+    --text-primary: #14202B; --text-secondary: #4A5A68;
+    --brand-navy: #1B3A5C; --accent: #C9701A;
+    --status-warning: #A15C00; --status-warning-bg: #FDF1E0;
+    --status-ok: #1E6B3A; --status-ok-bg: #E9F5EC;
+    --status-critical: #B3261E; --status-critical-bg: #FBEAE9;
+    --radius: 4px;
+    --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:var(--bg-canvas); color:var(--text-primary); font-family:var(--sans); font-size:17px; line-height:1.6; }
+  h1, h2, h3 { font-family:var(--serif); font-weight:600; margin:0 0 0.4em 0; color:var(--brand-navy); }
+  h1 { font-size:1.7rem; line-height:1.25; }
+  h2 { font-size:1.2rem; }
+  h3 { font-size:1.02rem; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 30px 20px 90px; }
+  .persistent-banner { background: var(--status-warning-bg); border: 1px solid var(--status-warning); color: var(--status-warning); padding: 12px 18px; border-radius: var(--radius); font-size: 0.92rem; font-weight: 600; margin-bottom: 24px; }
+  .persistent-banner span { display:block; }
+  .kicker { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 8px; }
+  header p.sub { color: var(--text-secondary); margin: 8px 0 18px; max-width: 760px; }
+  .statusline { background: var(--bg-panel); border: 1px solid var(--border); border-left: 4px solid var(--brand-navy); border-radius: var(--radius); padding: 10px 14px; font-size: 0.92rem; margin: 0 0 24px; }
+  section.card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 20px 22px; margin: 0 0 22px; }
+  .limits { background: var(--status-critical-bg); border-color: var(--status-critical); }
+  .limits h2 { color: var(--status-critical); }
+  .limits ul { margin: 0; padding-left: 20px; }
+  .limits li { margin: 5px 0; font-size: 0.95rem; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin: 0 0 14px; border-bottom: 2px solid var(--brand-navy); }
+  .tabs button { font: 600 0.92rem var(--sans); background: var(--bg-panel-2); color: var(--brand-navy); border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; padding: 9px 14px; cursor: pointer; min-height: 42px; }
+  .tabs button[aria-selected="true"] { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+  .tabs button:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  table.t { width:100%; border-collapse:collapse; font-size:0.86rem; margin-top:8px; }
+  table.t th, table.t td { border:1px solid var(--border); padding:7px 8px; text-align:left; vertical-align:top; }
+  table.t th { background:var(--bg-panel-2); font-size:0.8rem; }
+  table.t td.num, table.t th.num { text-align:right; font-family: var(--mono); }
+  .scroll { overflow-x:auto; }
+  .tag { display:inline-block; font-family:var(--mono); font-size:0.72rem; font-weight:600; padding:2px 7px; border-radius:3px; border:1px solid var(--border); background:var(--bg-panel-2); color:var(--brand-navy); white-space:nowrap; }
+  .tag.ok { background:var(--status-ok-bg); color:var(--status-ok); border-color:var(--status-ok); }
+  .tag.draft { background:var(--status-warning-bg); color:var(--status-warning); border-color:var(--status-warning); }
+  .tag.verify { background:var(--status-critical-bg); color:var(--status-critical); border-color:var(--status-critical); }
+  .src { display:block; font-size:0.76rem; color:var(--text-secondary); margin-top:3px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 18px; }
+  @media (max-width: 700px) { .grid, .grid3 { grid-template-columns: 1fr; } }
+  label, .lbl { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); margin: 14px 0 6px; }
+  input[type="text"], input[type="number"], input[type="date"], select, textarea { width: 100%; background: var(--bg-canvas); border: 1px solid var(--border); color: var(--text-primary); padding: 10px 12px; border-radius: var(--radius); font-size: 0.95rem; font-family: var(--sans); }
+  textarea { min-height: 70px; resize: vertical; }
+  input:focus, select:focus, textarea:focus, button:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button.action { background: var(--accent); color: #fff; border: none; padding: 11px 20px; border-radius: var(--radius); font-weight: 600; font-size: 0.95rem; cursor: pointer; font-family: var(--sans); min-height: 42px; }
+  button.action:hover { background: #DB8330; }
+  button.ghost { background: #fff; color: var(--brand-navy); border: 1px solid var(--brand-navy); padding: 10px 16px; border-radius: var(--radius); font-weight: 600; font-size: 0.92rem; cursor: pointer; font-family: var(--sans); min-height: 42px; }
+  .result { background: var(--bg-panel-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-top: 14px; font-size: 0.95rem; }
+  .result b.big { font-family: var(--mono); font-size: 1.25rem; color: var(--brand-navy); }
+  .aidraft { border: 2px dashed var(--status-warning); background: var(--status-warning-bg); border-radius: var(--radius); padding: 12px 14px; margin-top: 14px; font-size: 0.95rem; }
+  .aidraft .lbl2 { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--status-warning); letter-spacing: 0.04em; }
+  .reveal { border-left: 4px solid var(--status-ok); background: var(--status-ok-bg); padding: 10px 14px; margin-top: 10px; border-radius: var(--radius); font-size: 0.93rem; }
+  .q { display:grid; grid-template-columns: 1fr 190px; gap: 10px; align-items:center; padding: 8px 0; border-top: 1px dashed var(--border); font-size: 0.93rem; }
+  .q:first-of-type { border-top: 0; }
+  @media (max-width:640px){ .q { grid-template-columns: 1fr; } }
+  .tally { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+  .tally div { background:var(--bg-panel-2); border:1px solid var(--border); border-radius:var(--radius); padding:8px 10px; font-size:0.85rem; }
+  .tally b { display:block; font-family:var(--mono); font-size:1.15rem; color:var(--brand-navy); }
+  .gap { border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:var(--radius); padding:10px 14px; margin:10px 0 0; font-size:0.92rem; }
+  .gap p { margin: 4px 0; }
+  .stat { border-top: 1px dashed var(--border); padding: 8px 0; font-size: 0.92rem; }
+  .stat:first-of-type { border-top: 0; }
+  .stat b { font-family: var(--mono); color: var(--brand-navy); }
+  .smallprint { font-size: 0.82rem; color: var(--text-secondary); margin: 10px 0 0; }
+  .daychip { font-family: var(--mono); font-weight: 600; }
+  .past { color: var(--text-secondary); }
+  .footer-block { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-secondary); }
+  .footer-block .cred { color: var(--text-primary); font-weight: 600; margin: 0 0 6px; }
+  .footer-block p { margin: 0 0 4px; }
+  @media print {
+    .tabs, .noprint, button { display: none !important; }
+    section.tab[hidden] { display: block !important; }
+    body { font-size: 12px; }
+    section.card { break-inside: avoid; }
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="California Small-Business Startup and People-Readiness Dashboard">
+<meta property="og:description" content="A fictional 48-person Fresno employer plans for 2027: California outside-environment scan, a live-counting 2027 calendar, launch steps and break-even math, a people-and-AI readiness self-check set beside published Gallup research, and a dated decision record.">
+<meta property="og:url" content="https://garymgannon-creator.github.io/garygannon-portfolio/california-startup-people-readiness-dashboard.html">
+<meta property="og:image" content="https://garymgannon-creator.github.io/garygannon-portfolio/images/og/california-startup-people-readiness-dashboard.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/review-status.js" defer></script>
+<script src="assets/proof-record.js" defer></script>
+<script>
+function showTab(n){ if (window.__showTab) window.__showTab(n); }
+window.WALKTHROUGH={
+title:"California Small-Business Startup and People-Readiness Dashboard",
+minutes:10,
+summary:"You scanned California's 2027 environment for a fictional Fresno employer, checked a source and its label, confirmed that every date is counted live and rechecked before use, caught an AI assistant's break-even error, scored a people-and-AI readiness check beside published research, and saved a dated decision record.",
+steps:[
+{target:"#limits-h",title:"Read the banners and limits",
+ before:function(){showTab(1)},
+ text:"Sample Valley Services Co. is fictional. This page is a planning prototype: it does not decide what law applies, and every figure carries its source, date and label.",
+ checks:["The company and every entry are fictional.","This page is not legal advice, and a person reviews anything before it is used."]},
+{target:"#t1-h",title:"Check one row's source and label",
+ before:function(){showTab(1)},
+ text:"Pick any row in the outside-environment scan. Read its source and its label. 'Proposed/Draft' means a rule is not final; 'Verify before use' means the item is not confirmed and must not be repeated as fact.",
+ checks:["I read one row's source and date.","I can tell a Verified fact from a Proposed/Draft row."]},
+{target:"#t2-h",title:"Dates count from today",
+ before:function(){showTab(2)},
+ text:"The days column is computed from your device's date each time the page opens. Nothing is hard-coded. Each row still says to recheck the agency page before anyone relies on it.",
+ checks:["The days column changes with today's date.","Every date is rechecked on the agency page before use."]},
+{target:"#t3m-h",title:"Size the market",
+ before:function(){showTab(3)},
+ text:"California's EDD counts employers by size. Nearly 40,000 employers with 10 to 499 staff sit in nine Central Valley counties (Q3 2025, suppressed cells counted as zero, so the counts are floors).",
+ checks:["These counts are floors, not estimates of buyers."]},
+{target:"#t3b-h",title:"Break-even: catch the AI error",
+ before:function(){showTab(3)},
+ text:"An AI assistant drafted the break-even answer. Before the owner relies on it, check the math. A $1,800 monthly floor with 25% set aside for taxes.",
+ catchIt:{prompt:"Which is the right way to find the gross income needed?",
+  draft:"AI draft: Gross needed = $1,800 ÷ 1.25 = $1,440 a month.",
+  options:[
+   {t:"$1,800 ÷ 1.25 = $1,440 (the AI draft)",correct:false,why:"$1,440 is less than the $1,800 floor itself, so it cannot cover the floor and the taxes."},
+   {t:"$1,800 ÷ (1 − 0.25) = $2,400",correct:true,why:"If 25% of gross goes to taxes, 75% is left. $2,400 × 0.75 = $1,800. Dividing by 1.25 is a common slip that looks right at a glance; a person checks the math before anyone relies on it."},
+   {t:"$1,800 × 1.25 = $2,250",correct:false,why:"$2,250 × 0.75 = $1,687.50, short of the floor. Adding 25% on top is not the same as keeping 75%."}]},
+ requires:{test:function(){return document.getElementById('be-reveal')&&!document.getElementById('be-reveal').hidden},hint:"Press 'Check the AI draft' on the page"},
+ gate:"I will use the human-checked $2,400 figure, not the AI draft, and I checked it by multiplying back."},
+{target:"#t4-h",title:"Score the people-and-AI readiness check",
+ before:function(){showTab(4)},
+ text:"Answer all eight questions for the fictional employer. These are Gary M. Gannon's own planning questions. They are not Gallup's survey items and they produce no engagement score.",
+ requires:{test:function(){return window.__answered&&window.__answered()===8},hint:"Answer all eight questions"},
+ checks:["The total is a planning count, not a grade or an engagement score."]},
+{target:"#t4r-h",title:"Read the gaps beside the research",
+ before:function(){showTab(4)},
+ text:"Each gap shows a published research figure with its source and date, and the kind of help that fits. Gallup figures describe U.S. or global workers, not this employer.",
+ checks:["Each figure names its source and date.","A national figure is context, not a finding about this employer."],
+ gate:"I will not present the national research as this employer's results, and I will not reproduce any survey's items."},
+{target:"#t5-h",title:"Save a dated decision record",
+ before:function(){showTab(5)},
+ text:"Record one decision: date, what was decided, the sources checked, who reviewed it and what is still open. Then print or save it as a PDF if your organization chooses to keep one; your counsel advises what to keep.",
+ requires:{test:function(){return window.__records&&window.__records()>0},hint:"Add at least one decision to the record"},
+ checks:["Nothing is saved or sent by this page; the record exists only on screen or in a PDF I save."],
+ gate:"Before any client use: Gary M. Gannon sets up the plan, records and review steps with the owner; counsel decides what law applies."}
+]};
+</script>
+<script src="assets/walkthrough.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="persistent-banner" role="note">
+    <span>Fictional data. Prototype, not a live system. Human review required before any use.</span>
+    <span>Not legal advice. Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126).</span>
+    <span>Version 2026-12-19. Released for the portfolio only after owner review by Gary M. Gannon.</span>
+  </div>
+
+  <header>
+    <div class="kicker">GARY M. GANNON · ILLUSTRATIVE PROTOTYPE</div>
+    <h1>California Small-Business Startup and People-Readiness Dashboard <span style="font-family:var(--sans);font-size:1rem;color:var(--text-secondary);font-weight:400;">(prototype)</span></h1>
+    <p class="sub">The planning method a California small-business owner can use for 2027, shown on a fictional Fresno employer: scan the outside environment, count down the dates that matter, check the launch steps and the break-even math, look at whether people are ready for AI at work, and keep a dated record of each decision.</p>
+    <div class="statusline">Fictional employer: <strong>Sample Valley Services Co. (fictional)</strong>, Fresno, California, 48 employees, office staff plus field crews. It buys software with AI features and builds none. Figures on this page were read from the cited sources on December 19, 2026.</div>
+  </header>
+
+  <main>
+    <section class="card limits" aria-labelledby="limits-h">
+      <h2 id="limits-h">Limitations</h2>
+      <ul>
+        <li>This page does not decide whether any law applies to an employer. The employer's counsel decides that.</li>
+        <li>Rule dates and amounts are labeled and must be rechecked on the agency's own page before anyone relies on them.</li>
+        <li>The readiness check uses Gary M. Gannon's own planning questions. It is not Gallup's survey, gives no engagement score and is not a clinical, safety or threat assessment.</li>
+        <li>No legal opinion, compliance certification, technical AI testing or promise of results.</li>
+        <li>In-memory only: this page makes no network calls and uses no cookies or browser storage. Reloading clears every entry.</li>
+      </ul>
+    </section>
+
+    <div class="tabs noprint" role="tablist" aria-label="Dashboard sections">
+      <button type="button" role="tab" id="tab-1" aria-controls="p1" aria-selected="true">1. Outside environment</button>
+      <button type="button" role="tab" id="tab-2" aria-controls="p2" aria-selected="false" tabindex="-1">2. 2027 calendar</button>
+      <button type="button" role="tab" id="tab-3" aria-controls="p3" aria-selected="false" tabindex="-1">3. Market and launch</button>
+      <button type="button" role="tab" id="tab-4" aria-controls="p4" aria-selected="false" tabindex="-1">4. People and AI readiness</button>
+      <button type="button" role="tab" id="tab-5" aria-controls="p5" aria-selected="false" tabindex="-1">5. Decision record</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <section class="card tab" id="p1" role="tabpanel" aria-labelledby="t1-h">
+      <h2 id="t1-h">1. Outside environment (PESTLE, California first)</h2>
+      <p class="smallprint" style="margin-top:0">Labels: <span class="tag ok">Verified fact</span> read in the source; <span class="tag ok">Verified Current Requirement</span> a rule in force; <span class="tag">Official Guidance</span> an agency or official statement; <span class="tag draft">Proposed/Draft</span> not final; <span class="tag verify">Verify before use</span> not confirmed, do not repeat as fact.</p>
+      <div class="scroll"><table class="t">
+        <thead><tr><th>Force</th><th>What the source says</th><th>Label</th><th>Why it matters to Sample Valley (fictional)</th></tr></thead>
+        <tbody>
+<tr><td>Political</td><td>Xavier Becerra elected Governor with 65.7% and takes office Jan 4, 2027. The Legislature reconvenes Jan 4; the Governor's budget is due Jan 10.<span class="src">California Secretary of State, Statement of Vote, Nov 2026 general election (final results, Dec 2026); legislative calendar</span></td><td><span class="tag ok">Verified fact</span> (vote) <span class="tag">Official Guidance</span> (dates)</td><td>New AI and workplace bills usually appear January to February. Watch, do not act yet.</td></tr>
+<tr><td>Political (federal)</td><td>Executive Order 14365 (Dec 11, 2025) directs federal challenges to state AI laws. It does not preempt state law by itself; how far it has been carried out is not confirmed.<span class="src">Federal Register, EO 14365</span></td><td><span class="tag">Official Guidance</span> <span class="tag verify">Verify before use</span> (implementation)</td><td>California's AI rules still apply until a court or Congress says otherwise. Counsel decides preemption questions.</td></tr>
+<tr><td>Economic</td><td>California unemployment 5.0% (Nov 2026, seasonally adjusted); Fresno County 7.3%.<span class="src">California EDD, labor market release, Dec 18, 2026</span></td><td><span class="tag ok">Verified fact</span></td><td>Hiring is easier than in 2022, but turnover still costs training time.</td></tr>
+<tr><td>Economic</td><td>39,354 employers with 10 to 499 staff in nine Central Valley counties; Fresno County 6,925 (Q3 2025).<span class="src">California EDD, size of business data by county, Q3 2025 (counts computed; suppressed cells as zero)</span></td><td><span class="tag ok">Verified fact</span></td><td>The market for small-employer readiness help is large and local (see tab 3).</td></tr>
+<tr><td>Social and AI sentiment</td><td>56% of Californians view AI unfavorably; 23% of workers say they have been trained on AI and 40% want training; 38% of employed Californians worry about losing a job or hours to AI.<span class="src">PPIC Statewide Survey, Dec 2026 (Nov 16 to Dec 1, 2026, n=2,331)</span></td><td><span class="tag ok">Verified fact</span></td><td>Staff fear is real. Training and a clear "people stay in charge" message come before new tools.</td></tr>
+<tr><td>Social and AI sentiment</td><td>72% of Americans say AI is moving too fast.<span class="src">Pew Research Center, Oct 2026</span></td><td><span class="tag ok">Verified fact</span></td><td>Trust is earned with plain explanations and human sign-offs.</td></tr>
+<tr><td>Technology</td><td>CPPA automated decisionmaking technology (ADMT) rules apply to significant decisions, employment included, from Jan 1, 2027 (11 CCR 7200).<span class="src">California Privacy Protection Agency regulations</span></td><td><span class="tag ok">Verified Current Requirement</span></td><td>List every tool that ranks, screens or schedules people. Privacy assessments go to a qualified specialist.</td></tr>
+<tr><td>Technology</td><td>SB 947 (Ch. 859, Stats. 2026): human corroboration when an employer relies mainly on an automated decision system for discipline or firing, from Jul 1, 2027.<span class="src">leginfo.legislature.ca.gov, chaptered text</span></td><td><span class="tag ok">Verified Current Requirement</span></td><td>Design who checks what before an AI-assisted discipline decision.</td></tr>
+<tr><td>Legal</td><td>Minimum wage $17.40 an hour and exempt salary floor $72,384 a year from Jan 1, 2027 (2 × $17.40 × 2,080).<span class="src">California DIR minimum wage page (recheck on the day used)</span></td><td><span class="tag ok">Verified Current Requirement</span></td><td>Payroll setup and salary review before January payroll.</td></tr>
+<tr><td>Legal</td><td>SB 294 workers' rights notice due Feb 1 each year (Labor Code 1558). California pay data report due the second Wednesday of May: May 12, 2027 (Government Code section 12999).<span class="src">Labor Code 1558; Government Code 12999 (statute text)</span></td><td><span class="tag ok">Verified Current Requirement</span></td><td>Two fixed dates on the 2027 calendar. Pay data applies at 100 or more employees, so it does not apply to a 48-person employer; counsel confirms.</td></tr>
+<tr><td>Legal</td><td>PAGA regulations: further modified text noticed Dec 15, 2026; comments close Dec 30, 2026.<span class="src">Labor and Workforce Development Agency rulemaking page</span></td><td><span class="tag draft">Proposed/Draft</span></td><td>Keep wage records tidy now; the final text decides the details.</td></tr>
+<tr><td>Legal</td><td>Labor Code 6401.9 written workplace violence prevention plan, training and records: in force. The Cal/OSHA general-industry standard (8 CCR 3343) is still a draft.<span class="src">Labor Code 6401.9; Cal/OSHA</span></td><td><span class="tag ok">Verified Current Requirement</span> (6401.9) <span class="tag draft">Proposed/Draft</span> (standard)</td><td>Plan, annual training and the incident log must be current.</td></tr>
+<tr><td>Environmental</td><td>Heat illness and wildfire smoke rules (8 CCR 3395 and 5141.1) are existing rules. A silica emergency item was on the Dec 17, 2026 Standards Board agenda; adoption is not confirmed.<span class="src">Cal/OSHA; OSHSB business meeting agenda, Dec 17, 2026</span></td><td><span class="tag ok">Verified Current Requirement</span> (heat, smoke) <span class="tag verify">Verify before use</span> (silica)</td><td>Field crews need current heat and smoke plans and training records. Engineering questions go to a safety professional.</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section class="card tab" id="p2" role="tabpanel" aria-labelledby="t2-h" hidden>
+      <h2 id="t2-h">2. 2027 calendar (days counted from today)</h2>
+      <p class="smallprint" style="margin-top:0" id="today-line"></p>
+      <div class="scroll"><table class="t" id="cal">
+        <thead><tr><th>Date</th><th class="num">Days from today</th><th>Item</th><th>Label</th><th>Owner / record saved?</th></tr></thead>
+        <tbody></tbody></table></div>
+      <p class="smallprint">Recheck every date on the agency's own page before anyone relies on it. The owner column and checkboxes stay on this screen only.</p>
+    </section>
+
+    <!-- TAB 3 -->
+    <section class="card tab" id="p3" role="tabpanel" aria-labelledby="t3-h" hidden>
+      <h2 id="t3-h">3. Market and launch</h2>
+      <h3 id="t3m-h">Market size: employers by county (California EDD, Q3 2025)</h3>
+      <div class="scroll"><table class="t">
+        <thead><tr><th>Area</th><th class="num">All businesses</th><th class="num">10 to 499 employees</th><th class="num">20 to 499 employees</th></tr></thead>
+        <tbody id="mkt"></tbody></table></div>
+      <p class="smallprint">Source: California EDD size of business data by county, third quarter 2025. Counts computed from the workbook; suppressed cells counted as zero, so each count is a floor. Nine Central Valley counties: Fresno, Kern, Kings, Madera, Merced, Sacramento, San Joaquin, Stanislaus, Tulare.</p>
+
+      <h3 style="margin-top:22px">Launch steps (California Office of the Small Business Advocate, 8 setup steps)</h3>
+      <p class="smallprint" style="margin-top:0">Sample Valley (fictional) is opening a new commercial-cleaning division in Fresno and reruns the 8 steps for it.</p>
+      <div class="scroll"><table class="t">
+        <thead><tr><th>Step</th><th>Status for the new division (fictional)</th><th>Next action</th></tr></thead>
+        <tbody>
+<tr><td>1. Choose a location</td><td>Existing Fresno office</td><td>Confirm zoning allows the new use</td></tr>
+<tr><td>2. Choose a business structure</td><td>Existing corporation</td><td>Ask the CPA whether a new entity is needed (a CPA question)</td></tr>
+<tr><td>3. Choose a business name</td><td>New division name chosen</td><td>Fictitious business name filing if the name differs</td></tr>
+<tr><td>4. Register the business</td><td>Done for the corporation</td><td>No new filing unless a new entity is formed</td></tr>
+<tr><td>5. Get tax ID numbers</td><td>Existing federal and state IDs</td><td>None</td></tr>
+<tr><td>6. Licenses and permits</td><td>Not started</td><td>City business tax certificate update; any trade permits</td></tr>
+<tr><td>7. Open a business bank account</td><td>Existing account</td><td>Separate cost center for the division</td></tr>
+<tr><td>8. Insurance</td><td>Not started</td><td>Broker review of coverage for the new work</td></tr>
+        </tbody></table></div>
+      <div class="result">
+        <strong>Fresno example: a one-person, home-based start.</strong> Zone clearance (home occupation) $27; business tax certificate application $20 plus a $4 state fee; total before the first invoice $51. Business tax: Option 1 is $19 a quarter plus 0.3% of gross; Option 2 is $97 a quarter flat.
+        <span class="src">City of Fresno forms and Master Fee Schedule (Finance 590), read Dec 19, 2026. Recheck the city's page before filing.</span>
+        <div class="grid noprint" style="margin-top:6px">
+          <div><label for="tax-gross">Expected gross a year ($)</label><input type="number" id="tax-gross" value="60000" min="0" step="1000"></div>
+          <div><label>Cheaper option at that gross</label><div id="tax-out" class="result" style="margin-top:0"></div></div>
+        </div>
+      </div>
+
+      <h3 id="t3b-h" style="margin-top:22px">Break-even calculator</h3>
+      <div class="grid3">
+        <div><label for="be-floor">Monthly floor ($)</label><input type="number" id="be-floor" value="1800" min="0" step="50"></div>
+        <div><label for="be-tax">Tax set-aside (%)</label><input type="number" id="be-tax" value="25" min="0" max="90" step="1"></div>
+        <div><label for="be-rate">Hourly rate or job price ($)</label><input type="number" id="be-rate" value="50" min="1" step="5"></div>
+      </div>
+      <div class="aidraft" id="be-draft">
+        <div class="lbl2">UNCHECKED AI DRAFT</div>
+        <div id="be-draft-text"></div>
+        <p style="margin:10px 0 0"><button class="ghost" type="button" id="be-check">Check the AI draft</button></p>
+      </div>
+      <div class="reveal" id="be-reveal" hidden>
+        <div id="be-right"></div>
+        <p style="margin:8px 0 0">The AI draft divided the floor by 1.25. Setting aside 25% of gross leaves 75%, so the floor must be divided by (1 − 0.25). The draft looked reasonable at a glance and was short of the floor itself. That is why a person checks the math, by multiplying back, before anyone relies on it.</p>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section class="card tab" id="p4" role="tabpanel" aria-labelledby="t4-h" hidden>
+      <h2 id="t4-h">4. People and AI readiness self-check (fictional employer)</h2>
+      <p class="smallprint" style="margin-top:0">Gary M. Gannon's own planning questions. They are not Gallup's survey items and give no engagement score. Score each: 0 = No, 1 = Partly, 2 = Yes.</p>
+      <div id="qs"></div>
+      <div class="tally">
+        <div><b id="r-total">0 / 16</b>Planning count</div>
+        <div><b id="r-ans">0 of 8</b>Questions answered</div>
+        <div><b id="r-gaps">0</b>Gaps (scored 0 or 1)</div>
+      </div>
+      <h3 id="t4r-h" style="margin-top:20px">Gaps beside the published research</h3>
+      <div id="gaps"><p class="smallprint">Answer the questions to see gaps.</p></div>
+
+      <h3 style="margin-top:22px">What the research says (published figures, U.S. or global workers)</h3>
+      <div id="stats"></div>
+      <p class="smallprint">Figures are quoted as published with their source and date. They describe national or global workers, not this employer. Gallup survey items are copyrighted and are not reproduced here.</p>
+    </section>
+
+    <!-- TAB 5 -->
+    <section class="card tab" id="p5" role="tabpanel" aria-labelledby="t5-h" hidden>
+      <h2 id="t5-h">5. Dated decision record</h2>
+      <p class="smallprint" style="margin-top:0">"Document, document, document." Record each decision as it is made. Printing is optional and is the organization's decision; ask your counsel what to keep, how often and where.</p>
+      <div class="grid noprint">
+        <div><label for="d-date">Date</label><input type="date" id="d-date"></div>
+        <div><label for="d-who">Who reviewed it (role, fictional)</label><input type="text" id="d-who" placeholder="e.g., Owner (fictional)"></div>
+      </div>
+      <div class="noprint">
+        <label for="d-what">Decision</label>
+        <textarea id="d-what">Use $2,400 a month (human-checked) as the gross needed, not the AI draft figure.</textarea>
+        <label for="d-src">Sources checked</label>
+        <textarea id="d-src">Break-even calculator, multiplied back: $2,400 × 0.75 = $1,800.</textarea>
+        <label for="d-open">Still open</label>
+        <textarea id="d-open">Ask the CPA to confirm the tax set-aside percentage.</textarea>
+        <p style="margin-top:14px"><button class="action" type="button" id="d-add">Add to record</button> <button class="ghost" type="button" id="d-print">Print or save as PDF</button> <span id="d-msg" class="smallprint" role="status"></span></p>
+      </div>
+      <div class="scroll"><table class="t" id="rec">
+        <thead><tr><th>Date</th><th>Decision</th><th>Sources checked</th><th>Reviewed by</th><th>Still open</th><th>Entered</th></tr></thead>
+        <tbody><tr><td colspan="6" class="smallprint">No entries yet.</td></tr></tbody></table></div>
+      <p class="smallprint">The record exists only on this screen and in any PDF you save. Nothing is saved or sent anywhere by this page. Sell it as what it is: a dated record your counsel can review.</p>
+    </section>
+    <noscript><p>This prototype needs JavaScript for the tabs, dates and calculators; tab 1 remains readable without it.</p></noscript>
+  </main>
+
+  <div class="footer-block">
+    <p class="cred">Gary M. Gannon, MBA, CPP®, PSP®, SHRM-SCP, SHRM California Law HR Specialty Credential, SHRM People Analytics Specialty Credential — Gannon Compliance Group (launching)</p>
+    <p>Gary M. Gannon provides non-legal operational-readiness, documentation, workflow-design, training-support and human-review design services. Not legal advice, a legal opinion, a compliance certification or technical AI testing. Contact: gary.m.gannon@gmail.com · <a href="index.html">Back to the portfolio</a></p>
+    <p>Release review: version 2026-12-19, owner review by Gary M. Gannon before release. Sources read December 19, 2026.</p>
+    <p><em>Strategic Intelligence - Not Legal Counsel (CA B&amp;P Sections 6125-6126)</em></p>
+  </div>
+
+</div>
+<script>
+(() => {
+  "use strict";
+  const byId = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+  const money2 = (n) => "$" + n.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+  // Tabs
+  const tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(n) {
+    tabs.forEach((t, k) => {
+      const on = k + 1 === n;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      byId("p" + (k + 1)).hidden = !on;
+    });
+  }
+  window.__showTab = select;
+  tabs.forEach((t, k) => {
+    t.addEventListener("click", () => select(k + 1));
+    t.addEventListener("keydown", (e) => {
+      let j = null;
+      if (e.key === "ArrowRight") j = (k + 1) % tabs.length;
+      if (e.key === "ArrowLeft") j = (k - 1 + tabs.length) % tabs.length;
+      if (j !== null) { e.preventDefault(); select(j + 1); tabs[j].focus(); }
+    });
+  });
+
+  // Calendar (days computed from the viewer's date)
+  const CAL = [
+    ["2026-12-30", "PAGA regulation comments close (LWDA)", "Proposed/Draft", "draft"],
+    ["2027-01-01", "Minimum wage $17.40; exempt floor $72,384; CPPA automated decisionmaking rules; SDI 1.4%", "Verified Current Requirement", "ok"],
+    ["2027-01-04", "Governor takes office; Legislature reconvenes", "Official Guidance", ""],
+    ["2027-01-10", "Governor's budget due", "Official Guidance", ""],
+    ["2027-01-15", "First-aid rule comments close (OSHSB)", "Proposed/Draft", "draft"],
+    ["2027-01-22", "U.S. Department of Labor independent-contractor rule effective (California's ABC test still governs California workers)", "Verified fact", "ok"],
+    ["2027-02-01", "SB 294 annual workers' rights notice due (Labor Code 1558)", "Verified Current Requirement", "ok"],
+    ["2027-02-08", "NIST SI RMF 2.0 draft comments close", "Proposed/Draft", "draft"],
+    ["2027-02-09", "EEO-1 to EEO-6 report rescission effective (federal)", "Verified fact", "ok"],
+    ["2027-05-12", "California pay data report due, 100 or more employees (Government Code 12999)", "Verified Current Requirement", "ok"],
+    ["2027-07-01", "SB 947 human corroboration for automated discipline and firing decisions", "Verified Current Requirement", "ok"],
+    ["2027-12-31", "CPPA risk assessments for processing begun before 2026 due", "Verified Current Requirement", "ok"]
+  ];
+  const DAY = 86400000;
+  const now = new Date();
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  function days(iso) { const p = iso.split("-").map(Number); return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - today) / DAY); }
+  function nice(iso) { const p = iso.split("-").map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2])).toLocaleDateString("en-US", {timeZone: "UTC", month: "short", day: "numeric", year: "numeric"}); }
+  byId("today-line").textContent = "Today on this device: " + now.toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric"}) + ". Days are counted from this date each time the page opens.";
+  byId("cal").tBodies[0].innerHTML = CAL.map((r, k) => {
+    const d = days(r[0]);
+    const chip = d > 0 ? d : (d === 0 ? "Today" : "Passed");
+    return "<tr" + (d < 0 ? ' class="past"' : "") + "><td>" + nice(r[0]) + "</td><td class=\"num daychip\">" + chip + "</td><td>" + esc(r[1]) + "<span class=\"src\">Recheck the agency page before use.</span></td><td><span class=\"tag " + r[3] + "\">" + esc(r[2]) + "</span></td>" +
+      "<td><input type=\"text\" aria-label=\"Owner for " + esc(r[1]) + "\" placeholder=\"Owner (fictional)\" style=\"padding:6px 8px;font-size:0.85rem\"><label class=\"smallprint\" style=\"margin:4px 0 0;font-weight:400\"><input type=\"checkbox\"> Record saved</label></td></tr>";
+  }).join("");
+
+  // Market table
+  const MKT = [
+    ["Nine Central Valley counties", 226633, 39354, 21670],
+    ["Fresno County", 45035, 6925, 3897],
+    ["Sacramento County", 75753, 12733, 6886],
+    ["Kern County", 29326, 5525, 3102],
+    ["San Joaquin County", 23049, 4495, 2495],
+    ["Stanislaus County", 18195, 3513, 1875],
+    ["Tulare County", 15128, 2930, 1611],
+    ["Merced County", 8771, 1463, 809],
+    ["Madera County", 5868, 914, 512],
+    ["Kings County", 5508, 856, 483]
+  ];
+  byId("mkt").innerHTML = MKT.map((r, k) => "<tr" + (k === 0 ? ' style="font-weight:600"' : "") + "><td>" + r[0] + "</td>" + r.slice(1).map((n) => "<td class=\"num\">" + n.toLocaleString("en-US") + "</td>").join("") + "</tr>").join("");
+
+  // Fresno business tax options
+  function taxCalc() {
+    const g = Math.max(0, Number(byId("tax-gross").value) || 0);
+    const o1 = Math.min(76 + 0.003 * g, 6230);
+    const o2 = 388;
+    const cross = (o2 - 76) / 0.003;
+    byId("tax-out").innerHTML = "Option 1: " + money2(o1) + " a year; Option 2: " + money2(o2) + " a year. <b>" + (o1 <= o2 ? "Option 1" : "Option 2") + "</b> is cheaper. Crossover: " + money(cross) + " gross a year.";
+  }
+  byId("tax-gross").addEventListener("input", taxCalc);
+  taxCalc();
+
+  // Break-even (planted AI error shown as an unchecked draft; the human-checked figure appears on review)
+  function be() {
+    const floor = Math.max(0, Number(byId("be-floor").value) || 0);
+    const pct = Math.min(90, Math.max(0, Number(byId("be-tax").value) || 0)) / 100;
+    const rate = Math.max(1, Number(byId("be-rate").value) || 1);
+    const wrong = floor / (1 + pct);
+    const right = floor / (1 - pct);
+    byId("be-draft-text").innerHTML = "Gross needed = floor ÷ " + (1 + pct).toFixed(2) + " = <b class=\"big\">" + money(wrong) + "</b> a month, or " + Math.ceil(wrong / rate) + " hours or jobs at " + money(rate) + ".";
+    byId("be-right").innerHTML = "<strong>Human-checked:</strong> gross needed = floor ÷ (1 − " + pct.toFixed(2) + ") = <b class=\"big\">" + money(right) + "</b> a month. That is " + Math.ceil(right / rate) + " hours or jobs at " + money(rate) + ". Check: " + money(right) + " × " + (1 - pct).toFixed(2) + " = " + money(right * (1 - pct)) + ".";
+  }
+  ["be-floor", "be-tax", "be-rate"].forEach((id) => byId(id).addEventListener("input", be));
+  byId("be-check").addEventListener("click", () => { byId("be-reveal").hidden = false; byId("be-check").disabled = true; byId("be-check").textContent = "Checked"; });
+  be();
+
+  // Readiness self-check
+  const S = {
+    plan: {n: "25%", t: "of U.S. workers strongly agree their organization has communicated a clear plan for integrating AI.", s: "Gallup, Employee Engagement Strategies for 2026 and People-First AI Adoption page"},
+    mgr: {n: "50%", t: "of CHROs in Gallup's roundtable survey are not confident in managers' ability to guide employees' AI use; 57% now provide AI training for people managers.", s: "Gallup, \u201CAI's Effect on Workplace Culture,\u201D Aug 16, 2026"},
+    policy: {n: "68% vs. 47%", t: "frequent AI use where the organization has clear AI policies, versus where it does not. Also 78% vs. 44% with active manager support and 72% vs. 44% where experimenting is supported.", s: "Gallup, Feb 4 to 19, 2026, n=23,717 U.S. employees (published Apr 2026)"},
+    trans: {n: "12%", t: "of employees in AI-implemented organizations strongly agree AI has transformed how work gets done in their organization.", s: "Gallup, State of the Global Workplace 2026"},
+    eng: {n: "31%", t: "of U.S. employees were engaged in the first half of 2026, unchanged from 2025; 18% were actively disengaged.", s: "Gallup, Jul 21, 2026"},
+    expect: {n: "49%", t: "strongly agree they know what is expected of them at work; 27% strongly agree their opinions count.", s: "Gallup, February 2026 data, in Employee Engagement Strategies for 2026"},
+    global: {n: "20%", t: "global engagement in 2025 (down from 23% in 2022); low engagement cost about $10 trillion, 9% of global GDP.", s: "Gallup, State of the Global Workplace 2026"},
+    mit: {n: "95%", t: "of organizations saw zero measurable profit impact from about $40 billion in enterprise generative-AI investment (MIT study, 2025, as cited by Gallup; secondary).", s: "Cited in Gallup, State of the Global Workplace 2026"}
+  };
+  const Q = [
+    ["Does every employee know who to ask about approved AI tools?", "plan", "AI-at-work training and a written AI-use plan"],
+    ["Do managers have written guidance and training on AI use?", "mgr", "Manager training on coaching AI use"],
+    ["Is there a written AI-use policy that employees have seen?", "policy", "AI-use policy and acknowledgment records"],
+    ["Does a person review AI output before it affects pay, discipline or hiring?", null, "Human-review design and sign-off records", "California rules: CPPA automated decisionmaking rules from Jan 1, 2027; SB 947 human corroboration from Jul 1, 2027 (see tab 2)."],
+    ["Do employees know how to raise a concern, and does someone answer?", "expect", "A concern-reporting path and a dated response log"],
+    ["Is the workplace violence prevention plan current, with training records?", null, "Plan, training and records setup", "Labor Code 6401.9: written plan, training and records are in force for most California employers."],
+    ["Does each role have current written expectations?", "expect", "Role expectation documents and onboarding packets"],
+    ["Do employees get a way to give input before tools change?", "trans", "An employee-input step in each tool rollout"]
+  ];
+  const ans = {};
+  byId("qs").innerHTML = Q.map((q, k) => "<div class=\"q\"><label for=\"q" + k + "\" style=\"margin:0;font-weight:400;color:var(--text-primary);font-size:0.93rem\">" + (k + 1) + ". " + esc(q[0]) + "</label><select id=\"q" + k + "\" data-q=\"" + k + "\"><option value=\"\">Choose</option><option value=\"0\">0 = No</option><option value=\"1\">1 = Partly</option><option value=\"2\">2 = Yes</option></select></div>").join("");
+  function statHtml(key) { const s = S[key]; return "<p><b>" + s.n + "</b> " + esc(s.t) + "<span class=\"src\">" + esc(s.s) + "</span></p>"; }
+  function score() {
+    let total = 0, n = 0; const gaps = [];
+    Q.forEach((q, k) => {
+      const v = byId("q" + k).value;
+      if (v === "") return;
+      n++; total += Number(v); ans[k] = Number(v);
+      if (Number(v) < 2) gaps.push(k);
+    });
+    byId("r-total").textContent = total + " / 16";
+    byId("r-ans").textContent = n + " of 8";
+    byId("r-gaps").textContent = gaps.length;
+    byId("gaps").innerHTML = n === 0 ? "<p class=\"smallprint\">Answer the questions to see gaps.</p>" :
+      (gaps.length === 0 ? "<p class=\"smallprint\">No gaps in the answered questions. Keep the dated records that show it.</p>" :
+      gaps.map((k) => { const q = Q[k]; return "<div class=\"gap\"><p><strong>Gap: " + esc(q[0]) + "</strong> (scored " + byId("q" + k).value + ")</p>" + (q[1] ? statHtml(q[1]) : "<p>" + esc(q[3]) + "</p>") + "<p class=\"smallprint\" style=\"margin:4px 0 0\">Type of help that fits: " + esc(q[2]) + ".</p></div>"; }).join(""));
+    return n;
+  }
+  window.__answered = () => Q.filter((_, k) => byId("q" + k).value !== "").length;
+  Q.forEach((_, k) => byId("q" + k).addEventListener("change", score));
+  byId("stats").innerHTML = ["eng", "global", "plan", "trans", "policy", "mgr", "expect", "mit"].map((k) => "<div class=\"stat\">" + statHtml(k) + "</div>").join("");
+
+  // Decision record
+  const recs = [];
+  window.__records = () => recs.length;
+  const iso = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  byId("d-date").value = iso;
+  byId("d-add").addEventListener("click", () => {
+    const r = {date: byId("d-date").value, what: byId("d-what").value.trim(), src: byId("d-src").value.trim(), who: byId("d-who").value.trim(), open: byId("d-open").value.trim(), at: new Date().toLocaleString("en-US")};
+    if (!r.date || !r.what || !r.who) { byId("d-msg").textContent = "Enter a date, a decision and who reviewed it."; return; }
+    recs.push(r);
+    byId("rec").tBodies[0].innerHTML = recs.map((x) => "<tr><td>" + esc(x.date) + "</td><td>" + esc(x.what) + "</td><td>" + esc(x.src || "(none entered)") + "</td><td>" + esc(x.who) + "</td><td>" + esc(x.open || "None") + "</td><td>" + esc(x.at) + "</td></tr>").join("");
+    byId("d-msg").textContent = recs.length + " decision" + (recs.length === 1 ? "" : "s") + " on the record.";
+  });
+  byId("d-print").addEventListener("click", () => window.print());
+})();
+</script>
+</body>
+</html>
